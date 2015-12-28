@@ -1,0 +1,31 @@
+1. In front of you, there will appear four decks of cards: A, B, C, D.
+
+2. Using the number pad to your right [Right Handed] or the row of numbers to your left [Left Handed],
+   select one card at a time by pressing 1, 2, 3, or 4, from any deck you choose; 1=A, 2=B, 3=C, 4=D.
+
+3. At the beginning of each trial, you will have 4 seconds to select a card; this time
+   is normally more than enough time to make a card selection. If you notice a card being randomly
+   selected, that means you took more than the 4 seconds and must try to select a card more quickly next trial.
+
+4. Each time you select a card from a deck, the color of the card turns red or black, and
+   the computer will tell you that you won some money. You will find out how much you will win
+   along the way. Every time you win, there will be a green bar at the top that will get longer.
+
+5. Every so often, however, when you select a card, the computer will tell you that you won some money,
+   but also that you lost some money. You will find out along the way when you will lose and how much
+   you will lose. Every time you lose, the green bar at the top will get shorter.
+
+6. You are absolutely free to switch from one deck to another any time you wish.
+
+7. The goal of the game is to win as much money as possible and, if you find yourself unable to win,
+   make sure you avoid losing money as much as possible.
+
+8. You will start the game with $2000. There will be a red bar below the green bar to remind you of how much money you started the game with.
+
+9. It is important that you know the following:
+   1 - The colors of the cards are irrelevant to the game.
+   2 - The computer does not make you lose money at random or make you lose money based on the last card you picked,
+		however there is no way for you to figure out when the computer will make you lose. 
+   3 - You may find yourself losing money on all of the decks, but some decks will make you lose more than otehrs.
+		You can win if you stay away from the worst decks.
+
