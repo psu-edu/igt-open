@@ -1,0 +1,27 @@
+Iowa_Gambling_Task
+==================
+This code was written by Christopher L. Dancy II while he was at Penn State,
+   University Park working on his PhD in IST (CogSci/AI focus).
+
+
+This code is the implementation of IGT from Bechara et al(2000) paper:
+ "Characterization of the decision-making deficit of patients with ventromedial prefrontal cortex lesions"
+
+The visual stimuli used in the experiment that this was originally created
+for are from the IAPS and the numbers of the specific pictures used can be
+currently found in the dissertation that describes that work (this will
+likely be updated in the future to account for any related pubs). Chris
+Dancy's Dissertation can be found at http://www.etd.psu.edu/
+
+This code assumes you have the psychtoolbox library setup to run w/ Matlab
+(or Octave)
+
+This is written for a windows system, but should work with Linux also (If
+you use it and can't get it to work, please let me know and I will try to
+get you the older linux version I wrote previously).
+
+If you use this code, please let me know so I can update my records accordingly (and I can give you a proper research
+reference once it is available)
+
+This code is licensed under GNU GPL (V3) <br />
+<img src="http://www.gnu.org/graphics/gplv3-127x51.png" />
