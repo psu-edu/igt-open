@@ -1,7 +1,14 @@
-Iowa_Gambling_Task
+IGT Open
 ==================
 This code was written by Christopher L. Dancy II while he was at Penn State,
    University Park working on his PhD in IST (CogSci/AI focus).
+   
+## It is still being maintained and updated with improvements by:
+ Christopher L. Dancy II
+ cld028@bucknell.edu
+ Assistant Professor
+ Department of Computer Science
+ Bucknell University
 
 
 This code is the implementation of IGT from Bechara et al(2000) paper:
