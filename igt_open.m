@@ -2,7 +2,7 @@
    %This code was written by Christopher L. Dancy II while he was at Penn State,
    %University Park working on his PhD in IST (CogSci/AI focus).
    
-   %Copyright 2014 Christopher L. Dancy II
+   %Copyright 2016 Christopher L. Dancy II
 %    This program is free software: you can redistribute it and/or modify
 %     it under the terms of the GNU General Public License as published by
 %     the Free Software Foundation, either version 3 of the License, or
@@ -66,10 +66,10 @@
 %functionality)
 
 % Group 1 is Negative images, 2 is Neutral, 3 is Positive (Using defaullt
-%  settings
+%  settings)
 % mORf (Male or Female) 'm' - Male, 'f' - Female
 % penaltyFunStr - A string that specifies the function name for the penalty
-% distrbution desired for each deck
+%  distrbution desired for each deck
 % igtHomeDir - directory for IGT function files
 % imageDir - directory with images used for decks and/or images presented
 %  with decks
@@ -86,9 +86,11 @@
 %   -Think about loading all textures into struct at once at beginning
 %of game and then just pass that struct to relevant functions
 %   -Add more penalty function files
-%   -Make it so user can specify number of decks
+%   -Make it so user can specify number of decks (will be specified in
+%   penalty function
 %   -Add GUI front-end
-function igt_open(group, sid, savePath, mORf, penaltyFunStr, igtHomeDir, imageDir, breaksLength, comPort, simulation, maxTrial)
+function igt_open(group, sid, savePath, mORf, penaltyFunStr, igtHomeDir, ...
+                   imageDir, breaksLength, comPort, simulation, maxTrial)
     deckAColor = '';
     deckBColor = '';
     deckCColor = '';

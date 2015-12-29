@@ -22,7 +22,7 @@ function varargout = start_up(varargin)
 
 % Edit the above text to modify the response to help start_up
 
-% Last Modified by GUIDE v2.5 28-Dec-2015 16:58:58
+% Last Modified by GUIDE v2.5 29-Dec-2015 11:01:28
 
 % Begin initialization code - DO NOT EDIT
 gui_Singleton = 1;
@@ -75,8 +75,8 @@ varargout{1} = handles.output;
 
 
 % --- Executes during object creation, after setting all properties.
-function density_CreateFcn(hObject, eventdata, handles)
-% hObject    handle to density (see GCBO)
+function sid_CreateFcn(hObject, eventdata, handles)
+% hObject    handle to sid (see GCBO)
 % eventdata  reserved - to be defined in a future version of MATLAB
 % handles    empty - handles not created until after all CreateFcns called
 
@@ -88,20 +88,20 @@ end
 
 
 
-function density_Callback(hObject, eventdata, handles)
-% hObject    handle to density (see GCBO)
+function sid_Callback(hObject, eventdata, handles)
+% hObject    handle to sid (see GCBO)
 % eventdata  reserved - to be defined in a future version of MATLAB
 % handles    structure with handles and user data (see GUIDATA)
 
-% Hints: get(hObject,'String') returns contents of density as text
-%        str2double(get(hObject,'String')) returns contents of density as a double
+% Hints: get(hObject,'String') returns contents of sid as text
+%        str2double(get(hObject,'String')) returns contents of sid as a double
 density = str2double(get(hObject, 'String'));
 if isnan(density)
     set(hObject, 'String', 0);
     errordlg('Input must be a number','Error');
 end
 
-% Save the new density value
+% Save the new sid value
 handles.metricdata.density = density;
 guidata(hObject,handles)
 
@@ -181,7 +181,7 @@ end
 handles.metricdata.density = 0;
 handles.metricdata.volume  = 0;
 
-set(handles.density, 'String', handles.metricdata.density);
+set(handles.sid, 'String', handles.metricdata.density);
 set(handles.volume,  'String', handles.metricdata.volume);
 set(handles.mass, 'String', 0);
 
@@ -193,3 +193,141 @@ set(handles.text6, 'String', 'lb');
 
 % Update handles structure
 guidata(handles.figure1, handles);
+
+
+
+function group_Callback(hObject, eventdata, handles)
+% hObject    handle to group (see GCBO)
+% eventdata  reserved - to be defined in a future version of MATLAB
+% handles    structure with handles and user data (see GUIDATA)
+
+% Hints: get(hObject,'String') returns contents of group as text
+%        str2double(get(hObject,'String')) returns contents of group as a double
+
+
+% --- Executes during object creation, after setting all properties.
+function group_CreateFcn(hObject, eventdata, handles)
+% hObject    handle to group (see GCBO)
+% eventdata  reserved - to be defined in a future version of MATLAB
+% handles    empty - handles not created until after all CreateFcns called
+
+% Hint: edit controls usually have a white background on Windows.
+%       See ISPC and COMPUTER.
+if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+    set(hObject,'BackgroundColor','white');
+end
+
+
+% --- Executes on selection change in mORf.
+function mORf_Callback(hObject, eventdata, handles)
+% hObject    handle to mORf (see GCBO)
+% eventdata  reserved - to be defined in a future version of MATLAB
+% handles    structure with handles and user data (see GUIDATA)
+
+% Hints: contents = cellstr(get(hObject,'String')) returns mORf contents as cell array
+%        contents{get(hObject,'Value')} returns selected item from mORf
+
+
+% --- Executes during object creation, after setting all properties.
+function mORf_CreateFcn(hObject, eventdata, handles)
+% hObject    handle to mORf (see GCBO)
+% eventdata  reserved - to be defined in a future version of MATLAB
+% handles    empty - handles not created until after all CreateFcns called
+
+% Hint: listbox controls usually have a white background on Windows.
+%       See ISPC and COMPUTER.
+if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+    set(hObject,'BackgroundColor','white');
+end
+
+
+% --- Executes on selection change in penaltyFunStr.
+function penaltyFunStr_Callback(hObject, eventdata, handles)
+% hObject    handle to penaltyFunStr (see GCBO)
+% eventdata  reserved - to be defined in a future version of MATLAB
+% handles    structure with handles and user data (see GUIDATA)
+
+% Hints: contents = cellstr(get(hObject,'String')) returns penaltyFunStr contents as cell array
+%        contents{get(hObject,'Value')} returns selected item from penaltyFunStr
+
+
+% --- Executes during object creation, after setting all properties.
+function penaltyFunStr_CreateFcn(hObject, eventdata, handles)
+% hObject    handle to penaltyFunStr (see GCBO)
+% eventdata  reserved - to be defined in a future version of MATLAB
+% handles    empty - handles not created until after all CreateFcns called
+
+% Hint: listbox controls usually have a white background on Windows.
+%       See ISPC and COMPUTER.
+if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+    set(hObject,'BackgroundColor','white');
+end
+
+
+
+function edit10_Callback(hObject, eventdata, handles)
+% hObject    handle to edit10 (see GCBO)
+% eventdata  reserved - to be defined in a future version of MATLAB
+% handles    structure with handles and user data (see GUIDATA)
+
+% Hints: get(hObject,'String') returns contents of edit10 as text
+%        str2double(get(hObject,'String')) returns contents of edit10 as a double
+
+
+% --- Executes during object creation, after setting all properties.
+function edit10_CreateFcn(hObject, eventdata, handles)
+% hObject    handle to edit10 (see GCBO)
+% eventdata  reserved - to be defined in a future version of MATLAB
+% handles    empty - handles not created until after all CreateFcns called
+
+% Hint: edit controls usually have a white background on Windows.
+%       See ISPC and COMPUTER.
+if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+    set(hObject,'BackgroundColor','white');
+end
+
+
+
+function edit11_Callback(hObject, eventdata, handles)
+% hObject    handle to edit11 (see GCBO)
+% eventdata  reserved - to be defined in a future version of MATLAB
+% handles    structure with handles and user data (see GUIDATA)
+
+% Hints: get(hObject,'String') returns contents of edit11 as text
+%        str2double(get(hObject,'String')) returns contents of edit11 as a double
+
+
+% --- Executes during object creation, after setting all properties.
+function edit11_CreateFcn(hObject, eventdata, handles)
+% hObject    handle to edit11 (see GCBO)
+% eventdata  reserved - to be defined in a future version of MATLAB
+% handles    empty - handles not created until after all CreateFcns called
+
+% Hint: edit controls usually have a white background on Windows.
+%       See ISPC and COMPUTER.
+if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+    set(hObject,'BackgroundColor','white');
+end
+
+
+
+function edit12_Callback(hObject, eventdata, handles)
+% hObject    handle to edit12 (see GCBO)
+% eventdata  reserved - to be defined in a future version of MATLAB
+% handles    structure with handles and user data (see GUIDATA)
+
+% Hints: get(hObject,'String') returns contents of edit12 as text
+%        str2double(get(hObject,'String')) returns contents of edit12 as a double
+
+
+% --- Executes during object creation, after setting all properties.
+function edit12_CreateFcn(hObject, eventdata, handles)
+% hObject    handle to edit12 (see GCBO)
+% eventdata  reserved - to be defined in a future version of MATLAB
+% handles    empty - handles not created until after all CreateFcns called
+
+% Hint: edit controls usually have a white background on Windows.
+%       See ISPC and COMPUTER.
+if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+    set(hObject,'BackgroundColor','white');
+end
