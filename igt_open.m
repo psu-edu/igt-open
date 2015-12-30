@@ -236,7 +236,7 @@ function igt_open(group, sid, savePath, mORf, penaltyFunStr, igtHomeDir, ...
     autoSelect = zeros(1, maxTrial); %used to record any automatic deck selections (due to time)
     if( myPort ~= -1 )
         WaitForStart(wPtr);
-        [deckParam deckAColor deckBColor deckCColor deckDColor] = ShowDecks(wPtr, decks, imageDir, '', maxCards);
+        [deckParam, deckColors] = ShowDecks(wPtr, decks, imageDir, '', maxCards);
         stimBoxParam = ShowStimBox(wPtr, deckParam, imageDir);
         ShowRewardBar(wPtr, acc_reward, acc_punish, trial);
         
@@ -251,10 +251,9 @@ function igt_open(group, sid, savePath, mORf, penaltyFunStr, igtHomeDir, ...
         end
 
         IGTMsg = [];
-        [deckParam deckAColor deckBColor deckCColor deckDColor] = ShowDecks(wPtr, decks, imageDir, modelCommID, maxCards);
+        [deckParam, deckColors] = ShowDecks(wPtr, decks, imageDir, modelCommID, maxCards);
         
-        UpdateDisplayMsg(modelCommID, deckParam, [cellstr(deckAColor) ...
-            cellstr(deckBColor) cellstr(deckCColor) cellstr(deckDColor)], 'IGT', 'true');
+        UpdateDisplayMsg(modelCommID, deckParam, deckColors, 'IGT', 'true');
         
         SyncMsg(modelCommID);
         mpMsgCount = 0;
@@ -276,6 +275,7 @@ function igt_open(group, sid, savePath, mORf, penaltyFunStr, igtHomeDir, ...
         while( isempty(IGTMsg) )
             IGTMsg = pnet(modelCommID, 'read', 'noblock');
         end
+        
         disp(IGTMsg);
         SyncMsg(modelCommID);
         msgTimer = timer;
@@ -288,7 +288,7 @@ function igt_open(group, sid, savePath, mORf, penaltyFunStr, igtHomeDir, ...
         
         start(msgTimer);
         stimBoxParam = ShowStimBox(wPtr, deckParam, imageDir, modelCommID, ...
-            [cellstr(deckAColor) cellstr(deckBColor) cellstr(deckCColor) cellstr(deckDColor)]);
+            deckColors);
         if(~isempty(pnet(modelCommID, 'read', 'noblock', 'view')))
             pnet(modelCommID, 'read', 'noblock');
             SyncMsg(modelCommID);
@@ -333,9 +333,9 @@ function igt_open(group, sid, savePath, mORf, penaltyFunStr, igtHomeDir, ...
         
 		ShowRewardBar(wPtr, acc_reward, acc_punish, trial);
         if( myPort ~= -1 )
-            [deckParam, deckAColor, deckBColor, deckCColor, deckDColor] = ShowDecks(wPtr, decks, imageDir, '', maxCards);
+            [deckParam, deckColors] = ShowDecks(wPtr, decks, imageDir, '', maxCards);
         else
-            [deckParam, deckAColor, deckBColor, deckCColor, deckDColor] = ShowDecks(wPtr, decks, imageDir, modelCommID, maxCards);
+            [deckParam, deckColors] = ShowDecks(wPtr, decks, imageDir, modelCommID, maxCards);
             
             if(~isempty(pnet(modelCommID, 'read', 'noblock', 'view')))
                 pnet(modelCommID, 'read', 'noblock');
