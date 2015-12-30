@@ -20,8 +20,8 @@ function [deckLocSize, deckColors] = ShowDecks(wPtr, decks, imageDir, modelCommI
     
     deckLocSize = [posX posY cardWidth cardHeight];
     
-    imgs = cell(size(decks.index, 2));
-    deckColors = cell(size(decks.index, 2));
+    imgs = cell(1, size(decks.index, 2));
+    deckColors = cell(1, size(decks.index, 2));
     textures = cell(size(decks.index, 2));
     deckParam = [posX, posY, posX + cardWidth, posY + cardHeight];
     
@@ -33,7 +33,7 @@ function [deckLocSize, deckColors] = ShowDecks(wPtr, decks, imageDir, modelCommI
         else
             deckColors{i} = 'blue';
         end
-        textures{i} = Screen('MakeTexture', wPtr, double(img{i}));
+        textures{i} = Screen('MakeTexture', wPtr, double(imgs{i}));
         Screen('DrawTextures', wPtr, textures{i}, [], deckParam');
         deckParam = deckParam + [posX + cardWidth, 0, posX + cardWidth, 0];
     end

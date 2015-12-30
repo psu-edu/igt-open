@@ -1,7 +1,7 @@
 function [wPtr, wRect] = InitScreen(simulation)
     AssertOpenGL;
-    v = Screen('Preference', 'verbosity', 10)
-    screenID = max(Screen('Screens'))
+    v = Screen('Preference', 'verbosity', 3);
+    screenID = max(Screen('Screens'));
     screenSize = Screen('Resolution', screenID);
     HideCursor();
     if( isempty(simulation) || ~simulation )

@@ -1,10 +1,14 @@
 
-function [wonTex lostTex] = ShowMsg(wPtr, imageDir, reward, punish, deck, stimBoxParam, isRed, condition, stim, stimIndex, myPort, modelCommID, deckData, mORf, dPLength, rlPLength, sPLength)
+function [wonTex lostTex] = ShowMsg(wPtr, imageDir, reward, punish, deck, ...
+                                     stimBoxParam, isRed, condition, stim, ...
+                                     stimIndex, myPort, modelCommID, ...
+                                     deckData, mORf, dPLength, rlPLength, sPLength)
     
     slack = Screen('GetFlipInterval', wPtr)/2;
     %Mark the deck that was selected w/ a green or red card (i.e., "flip"
     %the card over)
-    mDeckTex = MarkSelectedDeck(wPtr, imageDir, deck, isRed, 1, myPort, modelCommID, [deckData(2) deckData(3) deckData(4) deckData(5)], dPLength);
+    deckColors = deckData(2);
+    mDeckTex = MarkSelectedDeck(wPtr, imageDir, deck, isRed, 1, myPort, modelCommID, deckColors, dPLength);
     disp('before flip');
     offset = 40;
     offsetW = 80;
@@ -170,7 +174,6 @@ function [wonTex lostTex] = ShowMsg(wPtr, imageDir, reward, punish, deck, stimBo
             end
             
             deckParam = deckData{1};
-            deckColors = [deckData(2) deckData(3) deckData(4) deckData(5)];
             UpdateDisplayMsg(modelCommID, deckParam, deckColors, ...
                 'IGT', 'false', [], {stimBoxParam, stimImg});
             %StimBoxMsg(modelCommID, stimBoxParam, 'bowl', 'IGT');

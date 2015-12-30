@@ -17,16 +17,12 @@
 %     along with this program.  If not, see <http://www.gnu.org/licenses/>.
 %%****
 
-%%c.l.dancy@gmail.com is currently the most reliable way to contact Chris
-%%Dancy
+%%The current maintainer of the code is Chris Dancy @ Bucknell University
+%  - christopher.dancy@bucknell.edu
 
 %This "clean" version of the code needs to be tested more, so if you find
-%any error, please let me know and I likely can fix it fast   (or let
+%any error, please let me know and I likely can fix it fast (or let
 %me know if you actually have already fixed the problem
-
-%%A future to do for this research is making it easy to modulate the number
-%%of decks used (so we can better understand the processes used while
-%%completing the IGT)
 
 %I do not pretend that this code is currently optimized, but I hope to
 %continuously improve it and if you have any suggestions, let me know.
@@ -104,42 +100,42 @@ function igt_open(group, sid, savePath, mORf, penaltyFunStr, igtHomeDir, ...
     %Set default values for missing required parameters
     switch nargin
         case 0
-            group = '1';
+            group = 1;
             sid = '999';
             savePath = '';
             mORf = 'm';
             penaltyFunStr = 'PenaltyDist';
-            igtHomeDir = '';
+            igtHomeDir = '.';
             imageDir = 'images';
             breaksLength = [0,0,0];
         case 1
             sid = '999';
-            savePath = '';
+            savePath = 'save';
             mORf = 'm';
             penaltyFunStr = 'PenaltyDist';
-            igtHomeDir = '';
+            igtHomeDir = '.';
             imageDir = 'images';
             breaksLength = [0,0,0];
         case 2
             savePath = '';
             mORf = 'm';
             penaltyFunStr = 'PenaltyDist';
-            igtHomeDir = '';
+            igtHomeDir = '.';
             imageDir = 'images';
             breaksLength = [0,0,0];
         case 3
             mORf = 'm';
             penaltyFunStr = 'PenaltyDist';
-            igtHomeDir = '';
+            igtHomeDir = '.';
             imageDir = 'images';
             breaksLength = [0,0,0];
         case 4
             penaltyFunStr = 'PenaltyDist';
-            igtHomeDir = '';
+            igtHomeDir = '.';
             imageDir = 'images';
             breaksLength = [0,0,0];
         case 5
-            igtHomeDir = '';
+            igtHomeDir = '.';
             imageDir = 'images';
             breaksLength = [0,0,0];
         case 6
@@ -158,6 +154,8 @@ function igt_open(group, sid, savePath, mORf, penaltyFunStr, igtHomeDir, ...
         tBPLength = breaksLength(3);
         if( length(breaksLength) == 4 )
             sPLength = breaksLength(4);
+        else
+            sPLength = 0;
         end
     end
     
@@ -175,6 +173,7 @@ function igt_open(group, sid, savePath, mORf, penaltyFunStr, igtHomeDir, ...
     else
         simulation = 0;
         modelCommID = -1;
+        disp('NOPE!')
     end
     KbName('UnifyKeyNames');
     cd(igtHomeDir);
@@ -183,7 +182,7 @@ function igt_open(group, sid, savePath, mORf, penaltyFunStr, igtHomeDir, ...
     
     subjFile = fopen(fullfile(savePath, strcat(mORf,'-', num2str(group), '-', num2str(sid),'.txt')), 'w');
     serialFile = fopen(fullfile(savePath, 'Serial-', strcat(mORf, '-', num2str(group), '-', num2str(sid),'.txt')), 'w');
-    [wPtr, wRect, old_pref] = InitScreen(simulation);
+    [wPtr, wRect] = InitScreen(simulation);
     Screen('Preference', 'VBLTimestampingMode', 1);
     global meanLum;
     meanLum = 0;
@@ -199,10 +198,10 @@ function igt_open(group, sid, savePath, mORf, penaltyFunStr, igtHomeDir, ...
     
     if( myPort ~= -1 )
         %First we Calibrate
-        Calibrate(wPtr);
+        %Calibrate(wPtr);
     
         %Give the user instructions
-        Instructions(wPtr);	
+        %Instructions(wPtr);	
 
         %We practice before starting the game
         %PracticeRun(wPtr, decks);
@@ -379,6 +378,7 @@ function igt_open(group, sid, savePath, mORf, penaltyFunStr, igtHomeDir, ...
                 SyncMsg(modelCommID);
             end
         end
+        disp(selectedDeck)
         current_reward = 0;
         current_punish = 0;
         isRed = 0;
@@ -418,9 +418,9 @@ function igt_open(group, sid, savePath, mORf, penaltyFunStr, igtHomeDir, ...
             
             %update decks struct for card selected (& set selectedDeck
             % variable
-            if( strcmpi(KbName(fP), char(i+96)) || ...
-                 strcmpi(KbName(fP), keyGlyphTest) || ...
-                 strcmpi(KbName(fP), num2str(i)) )
+            if( strcmpi(selectedDeck, char(i+96)) || ...
+                 strcmpi(selectedDeck, keyGlyphTest) || ...
+                 strcmpi(selectedDeck, num2str(i)) )
              
                 if( decks.index(1,i) <= 40 )
                     current_reward = decks.reward(i,decks.index(1,i));
@@ -433,12 +433,12 @@ function igt_open(group, sid, savePath, mORf, penaltyFunStr, igtHomeDir, ...
                 end
             end
         end
-        
         respTimes(trial) = respTime;
         respTimesGetSecs(trial) = respTime;
+        
         ShowMsg(wPtr, imageDir, current_reward, current_punish, selectedDeck, ...
             stimBoxParam, isRed, group, myStim, stimOrder(sIndex), ...
-            myPort, modelCommID, [deckParam deckColors], mORf, dPLength, rlPLength, sPLength);
+            myPort, modelCommID, [{deckParam} deckColors], mORf, dPLength, rlPLength, sPLength);
         acc_reward = acc_reward + current_reward;
         acc_punish = acc_punish + current_punish;
         gameOrder(:,trial) = [str2num(selectedDeck) current_reward acc_reward current_punish acc_punish];
