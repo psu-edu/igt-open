@@ -19,12 +19,6 @@ function [deckLocSize, deckColors] = ShowDecks(wPtr, decks, imageDir, modelCommI
     cardHeight = 278;
     
     deckLocSize = [posX posY cardWidth cardHeight];
-
-    % deck with labels
-    imgA = imread(fullfile(imageDir, 'a.jpeg'), 'JPG');
-    imgB = imread(fullfile(imageDir, 'b.jpeg'), 'JPG');
-    imgC = imread(fullfile(imageDir, 'c.jpeg'), 'JPG');
-    imgD = imread(fullfile(imageDir, 'd.jpeg'), 'JPG');
     
     imgs = cell(size(decks.index, 2));
     deckColors = cell(size(decks.index, 2));
@@ -32,7 +26,7 @@ function [deckLocSize, deckColors] = ShowDecks(wPtr, decks, imageDir, modelCommI
     deckParam = [posX, posY, posX + cardWidth, posY + cardHeight];
     
     for i = 1:size(decks.index, 2)
-        imgs{i} = imread(fullfile(imageDir, strcat(i, '.jpeg')), 'JPG');
+        imgs{i} = imread(fullfile(imageDir, strcat(num2str(i), '.jpeg')), 'JPG');
         if( decks.index(1,i) > maxCards )
             imgs{i} = imread(fullfile(imageDir, 'exhaustedDeck.jpeg'), 'JPG');
             deckColors{i} = 'white';

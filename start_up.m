@@ -142,7 +142,7 @@ function calculate_Callback(hObject, eventdata, handles)
 % eventdata  reserved - to be defined in a future version of MATLAB
 % handles    structure with handles and user data (see GUIDATA)
 
-mass = handles.metricdata.density * handles.metricdata.volume;
+%mass = handles.metricdata.density * handles.metricdata.volume;
 set(handles.mass, 'String', mass);
 
 % --- Executes on button press in reset.

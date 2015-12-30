@@ -82,13 +82,18 @@
 %  running (defaults to 101)
 % 101)
 
+%%Finished
+% -Multi-deck functionality added (reflected implicitly in Penalty Function)
+%  Images must reflect # of decks (see sample images or manual for an
+%  example)
+
+%%In progress
+% -GUI front-end
+
 %%To do:
 %   -Think about loading all textures into struct at once at beginning
 %of game and then just pass that struct to relevant functions
 %   -Add more penalty function files
-%   -Make it so user can specify number of decks (will be specified in
-%   penalty function
-%   -Add GUI front-end
 function igt_open(group, sid, savePath, mORf, penaltyFunStr, igtHomeDir, ...
                    imageDir, breaksLength, comPort, simulation, maxTrial)
     deckAColor = '';
@@ -355,7 +360,7 @@ function igt_open(group, sid, savePath, mORf, penaltyFunStr, igtHomeDir, ...
         end
         if(myPort ~= -1)
             stimBoxParam = ShowStimBox(wPtr, deckParam, imageDir);
-            [selectedDeck, respTimeGetSecs, respTime, autoSelect(trial)] = GetResp(decks, myPort);
+            [selectedDeck, respTime, autoSelect(trial)] = GetResp(decks, myPort);
         else
             if(~isempty(pnet(modelCommID, 'read', 'noblock', 'view')))
                 pnet(modelCommID, 'read', 'noblock');
@@ -367,7 +372,7 @@ function igt_open(group, sid, savePath, mORf, penaltyFunStr, igtHomeDir, ...
                 pnet(modelCommID, 'read', 'noblock');
                 SyncMsg(modelCommID);
             end
-            [selectedDeck, ~, respTime, autoSelect(trial)] = GetResp(decks, myPort, modelCommID);
+            [selectedDeck, respTime, autoSelect(trial)] = GetResp(decks, myPort, modelCommID);
             
             if(~isempty(pnet(modelCommID, 'read', 'noblock', 'view')))
                 pnet(modelCommID, 'read', 'noblock');
@@ -377,6 +382,7 @@ function igt_open(group, sid, savePath, mORf, penaltyFunStr, igtHomeDir, ...
         current_reward = 0;
         current_punish = 0;
         isRed = 0;
+        deckSize = size(decks.index, 2);
 
         if( strcmpi(selectedDeck, 'escape') )
             break;
@@ -386,57 +392,53 @@ function igt_open(group, sid, savePath, mORf, penaltyFunStr, igtHomeDir, ...
             Calibrate(wPtr);
             continue;
         end
-
-        if( strcmpi(selectedDeck, 'a') || strcmpi(selectedDeck, '1') || ...
-                strcmpi(selectedDeck, '1!') )
-            if (decks.index(1,1) <= 40)
-                current_reward = decks.reward(1,decks.index(1,1));
-                current_punish = decks.punish(1,decks.index(1,1));
-                isRed = decks.redCard(1,decks.index(1,1));
-                decks.index(1,1) = decks.index(1,1) + 1;
-                selectedDeck = '1';
-            else
-                continue;
+        
+        %Test for selections from any other number of decks (up to 9)
+        for i = 1:(deckSize)
+            switch i
+                case 1
+                    keyGlyphTest = strcat(num2str(i), '!');
+                case 2
+                    keyGlyphTest = strcat(num2str(i), '@');
+                case 3
+                    keyGlyphTest = strcat(num2str(i), '#');
+                case 4
+                    keyGlyphTest = strcat(num2str(i), '$');
+                case 5
+                    keyGlyphTest = strcat(num2str(i), '%');
+                case 6
+                    keyGlyphTest = strcat(num2str(i), '^');
+                case 7
+                    keyGlyphTest = strcat(num2str(i), '&');
+                case 8
+                    keyGlyphTest = strcat(num2str(i), '*');
+                case 9
+                    keyGlyphTest = strcat(num2str(i), '(');
             end
-        elseif( strcmpi(selectedDeck, 'b') || strcmpi(selectedDeck, '2') || ...
-                strcmpi(selectedDeck, '2@') )
-            if (decks.index(1,2) <= 40)
-                current_reward = decks.reward(2,decks.index(1,2));
-                current_punish = decks.punish(2,decks.index(1,2));
-                isRed = decks.redCard(2,decks.index(1,2));
-                decks.index(1,2) = decks.index(1,2) + 1;
-                selectedDeck = '2';
-            else
-                continue;
-            end
-        elseif( strcmpi(selectedDeck, 'c') || strcmpi(selectedDeck, '3') || ...
-                strcmpi(selectedDeck, '3#') )
-            if (decks.index(1,3) <= 40)
-                current_reward = decks.reward(3,decks.index(1,3));
-                current_punish = decks.punish(3,decks.index(1,3));
-                isRed = decks.redCard(3,decks.index(1,3));
-                decks.index(1,3) = decks.index(1,3) + 1;
-                selectedDeck = '3';
-            else
-                continue;
-            end
-        elseif( strcmpi(selectedDeck, 'd') || strcmpi(selectedDeck, '4') || ...
-                strcmpi(selectedDeck, '4$') )
-            if (decks.index(1,4) <= 40)
-                current_reward = decks.reward(4,decks.index(1,4));
-                current_punish = decks.punish(4,decks.index(1,4));
-                isRed = decks.redCard(4,decks.index(1,4));
-                decks.index(1,4) = decks.index(1,4) + 1;
-                selectedDeck = '4';
-            else
-                continue;
+            
+            %update decks struct for card selected (& set selectedDeck
+            % variable
+            if( strcmpi(KbName(fP), char(i+96)) || ...
+                 strcmpi(KbName(fP), keyGlyphTest) || ...
+                 strcmpi(KbName(fP), num2str(i)) )
+             
+                if( decks.index(1,i) <= 40 )
+                    current_reward = decks.reward(i,decks.index(1,i));
+                    current_punish = decks.punish(i,decks.index(1,i));
+                    isRed = decks.redCard(i,decks.index(1,i));
+                    decks.index(1,i) = decks.index(1,i) + 1;
+                    selectedDeck = num2str(i);
+                else
+                    continue;
+                end
             end
         end
+        
         respTimes(trial) = respTime;
         respTimesGetSecs(trial) = respTime;
         ShowMsg(wPtr, imageDir, current_reward, current_punish, selectedDeck, ...
             stimBoxParam, isRed, group, myStim, stimOrder(sIndex), ...
-            myPort, modelCommID, [deckParam [cellstr(deckAColor) cellstr(deckBColor) cellstr(deckCColor) cellstr(deckDColor)]], mORf, dPLength, rlPLength, sPLength);
+            myPort, modelCommID, [deckParam deckColors], mORf, dPLength, rlPLength, sPLength);
         acc_reward = acc_reward + current_reward;
         acc_punish = acc_punish + current_punish;
         gameOrder(:,trial) = [str2num(selectedDeck) current_reward acc_reward current_punish acc_punish];
@@ -446,9 +448,9 @@ function igt_open(group, sid, savePath, mORf, penaltyFunStr, igtHomeDir, ...
             sIndex = sIndex+1;
         end
    
-       trial=trial+ 1;
-       ShowRewardBar(wPtr, acc_reward, acc_punish, trial);
-       if(exist('modelCommID', 'var') && ~isempty(modelCommID) && modelCommID ~= -1 )
+        trial=trial+ 1;
+        ShowRewardBar(wPtr, acc_reward, acc_punish, trial);
+        if(exist('modelCommID', 'var') && ~isempty(modelCommID) && modelCommID ~= -1 )
            UpdateDisplayMsg(modelCommID, deckParam, [cellstr(deckAColor) ...
                 cellstr(deckBColor) cellstr(deckCColor) cellstr(deckDColor)], 'IGT', 'false', [], [], [], 1);
            disp('start next trial');
@@ -464,8 +466,9 @@ function igt_open(group, sid, savePath, mORf, penaltyFunStr, igtHomeDir, ...
            end
            SyncMsg(modelCommID);
            disp(trial);
-       end
+        end
     end
+    
     if( myPort ~= -1 && myPort )
         %Signify the task has finished
         IOPort('Write', myPort, uint8(255));

@@ -1,8 +1,7 @@
-function [selectedDeck, respTimeGetSecs, respTime, randomSelect] = GetResp(decks, myPort, modelCommID)
+function [selectedDeck, respTime, randomSelect] = GetResp(decks, myPort, modelCommID)
     %disp('In GetResp');
     selectedDeck = [];
     randomSelect = 0;
-    respTimeGetSecs = [];
     respTime = [];
     startTime = [];
     tempDeck = [];
@@ -61,38 +60,67 @@ function [selectedDeck, respTimeGetSecs, respTime, randomSelect] = GetResp(decks
             else
                 continue;
             end
-
-            if( strcmpi(tempDeck, '1') )
-                if( decks.index(1,1) > 40 )
-                    continue;
-                else
-                    selectedDeck = tempDeck;
+            
+            if( size(decks.index, 2) >= 4 )
+                if( strcmpi(tempDeck, 'a') || strcmpi(tempDeck,'1!') || strcmpi(tempDeck, '1')  )
+                    if( decks.index(1,1) > 40 )
+                        continue;
+                    else
+                        selectedDeck = tempDeck;
+                        break;
+                    end
+                elseif( strcmpi(tempDeck, 'b') || strcmpi(tempDeck, '2@') || strcmpi(tempDeck, '2') )
+                    if( decks.index(1,2) > 40 )
+                        continue;
+                    else
+                        selectedDeck = tempDeck;
+                        break;
+                    end
+                elseif( strcmpi(tempDeck, 'c') || strcmpi(tempDeck, '3#') || strcmpi(tempDeck, '3') )
+                    if( decks.index(1,3) > 40 )
+                        continue;
+                    else
+                        selectedDeck = tempDeck;
+                        break;
+                    end
+                elseif( strcmpi(tempDeck, 'd') || strcmpi(tempDeck, '4$') || strcmpi(tempDeck, '4') )
+                    if( decks.index(1,4) > 40 )
+                        continue;
+                    else
+                        selectedDeck = tempDeck;
+                        break;
+                    end
                 end
-            elseif( strcmpi(tempDeck, '2') )
-                if( decks.index(1,2) > 40 )
-                    continue;
-                else
-                    selectedDeck = tempDeck;
-                end
-            elseif( strcmpi(tempDeck, '3') )
-                if( decks.index(1,3) > 40 )
-                    continue;
-                else
-                    selectedDeck = tempDeck;
-                end
-            elseif( strcmpi(tempDeck, '4') )
-                if( decks.index(1,4) > 40 )
-                    continue;
-                else
-                    selectedDeck = tempDeck;
+                %Get key values for any other number of decks (up to 9)
+                for i = 1:(size(decks.index, 2) - 4)
+                    keyTest = i + 4;
+                    switch i
+                        case 1
+                            keyGlyphTest = strcat(num2str(keyTest), '%');
+                        case 2
+                            keyGlyphTest = strcat(num2str(keyTest), '^');
+                        case 3
+                            keyGlyphTest = strcat(num2str(keyTest), '&');
+                        case 4
+                            keyGlyphTest = strcat(num2str(keyTest), '*');
+                        case 5
+                            keyGlyphTest = strcat(num2str(keyTest), '(');
+                    end
+                    if( strcmpi(tempDeck, keyGlyphTest) || strcmpi(tempDeck, num2str(keyTest)) )
+                        if( decks.index(1,keyTest) > 40 )
+                            continue
+                        else
+                            selectedDeck = tempDeck;
+                            break;
+                        end
+                    end
                 end
             end
         end
     else
-        while( (GetSecs() - startRespTime) < 3.5 )
+        while( respTime < 3.5 )
             [ keyIsDown fP fR lP lR ] = KbQueueCheck();
             respTime = toc;
-            respTimeGetSecs = GetSecs();
 
 
             if( isempty(KbName(fP)) || length(find(fP)) ~= 1)
@@ -100,66 +128,47 @@ function [selectedDeck, respTimeGetSecs, respTime, randomSelect] = GetResp(decks
             end
             
             if( keyIsDown )
-                %First we test the case of being at or above our normal
-                % number of decks (for the IGT)
-                if( size(decks.index, 2) >= 4 )
-                    if( strcmpi(KbName(fP), 'a') || strcmpi(KbName(fP),'1!') || strcmpi(KbName(fP), '1')  )
-                        if( decks.index(1,1) > 40 )
-                            continue;
-                        else
-                            selectedDeck = KbName(fP);
-                            break;
-                        end
-                    elseif( strcmpi(KbName(fP), 'b') || strcmpi(KbName(fP), '2@') || strcmpi(KbName(fP), '2') )
-                        if( decks.index(1,2) > 40 )
-                            continue;
-                        else
-                            selectedDeck = KbName(fP);
-                            break;
-                        end
-                    elseif( strcmpi(KbName(fP), 'c') || strcmpi(KbName(fP), '3#') || strcmpi(KbName(fP), '3') )
-                        if( decks.index(1,3) > 40 )
-                            continue;
-                        else
-                            selectedDeck = KbName(fP);
-                            break;
-                        end
-                    elseif( strcmpi(KbName(fP), 'd') || strcmpi(KbName(fP), '4$') || strcmpi(KbName(fP), '4') )
-                        if( decks.index(1,4) > 40 )
-                            continue;
-                        else
-                            selectedDeck = KbName(fP);
-                            break;
-                        end
-                    elseif( strcmpi(KbName(fP), 'escape') )
-                        selectedDeck = KbName(fP);
-                        break;
+                %Get key values for any other number of decks (up to 9)
+                for i = 1:(size(decks.index, 2))
+                    switch i
+                        case 1
+                            keyGlyphTest = strcat(num2str(i), '!');
+                        case 2
+                            keyGlyphTest = strcat(num2str(i), '@');
+                        case 3
+                            keyGlyphTest = strcat(num2str(i), '#');
+                        case 4
+                            keyGlyphTest = strcat(num2str(i), '$');
+                        case 5
+                            keyGlyphTest = strcat(num2str(i), '%');
+                        case 6
+                            keyGlyphTest = strcat(num2str(i), '^');
+                        case 7
+                            keyGlyphTest = strcat(num2str(i), '&');
+                        case 8
+                            keyGlyphTest = strcat(num2str(i), '*');
+                        case 9
+                            keyGlyphTest = strcat(num2str(i), '(');
                     end
-                    
-                    %Get key values for any other number of decks (up to 9)
-                    for i = 1:(size(decks.index, 2) - 4)
-                        keyTest = i + 4;
-                        switch i
-                            case 1
-                                keyGlyphTest = strcat(num2str(keyTest), '%');
-                            case 2
-                                keyGlyphTest = strcat(num2str(keyTest), '^');
-                            case 3
-                                keyGlyphTest = strcat(num2str(keyTest), '&');
-                            case 4
-                                keyGlyphTest = strcat(num2str(keyTest), '*');
-                            case 5
-                                keyGlyphTest = strcat(num2str(keyTest), '(');
-                        end
-                        if( strcmpi(KbName(fP), keyGlyphTest) || strcmpi(KbName(fP), num2str(keyTest)) )
-                            if( decks.index(1,keyTest) > 40 )
-                                continue
-                            else
-                                selectedDeck = KbName(fP);
-                                break;
-                            end
+                    if( strcmpi(KbName(fP), num2str(i)) || ...
+                         strcmpi(KbName(fP), char(i+96)) || ...
+                         strcmpi(KbName(fP), keyGlyphTest) )
+                     
+                        if( decks.index(1,i) > 40 )
+                            continue
+                        else
+                            selectedDeck = KbName(fP);
+                            break;
                         end
                     end
+                end
+
+                if( strcmpi(KbName(fP), 'escape') )
+                    selectedDeck = KbName(fP);
+                    break;
+                elseif( strcmpi(KbName(fP), '\') )
+                    selectedDeck = KbName(fP);
+                    break;
                 end    
             end
         end

@@ -1,4 +1,4 @@
-%%
+%
 %JSON Message Function
 function UpdateDisplayMsg(modelCommID, deckParam, deckColors, modelName, ...
             clearDisplay, markDeck, stimBox, rewLoss, nextTrial)
@@ -15,14 +15,10 @@ function UpdateDisplayMsg(modelCommID, deckParam, deckColors, modelName, ...
         nextTrialObjStr = [];
         
         if(exist('markDeck', 'var') && ~isempty(markDeck) )
-            if( markDeck{1} <= (deckParam(1) + deckParam(3)) )
-                deckColors(1) = cellstr(markDeck{2});
-            elseif( markDeck{1} <= ((deckParam(1) + deckParam(3))*2))
-                deckColors(2) = cellstr(markDeck{2});
-            elseif( markDeck{1} <= ((deckParam(1) + deckParam(3))*3))
-                deckColors(3) = cellstr(markDeck{2});
-            else
-                deckColors(4) = cellstr(markDeck{2});
+            for i = 1:size(deckColors, 2)
+                if( markDeck{1} <= (deckParam(1) + (deckParam(3)*i)) )
+                    deckColors(i) = cellstr(markDeck{2});
+                end
             end
         end
         
