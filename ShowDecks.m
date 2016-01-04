@@ -1,4 +1,4 @@
-function [deckLocSize, deckColors] = ShowDecks(wPtr, decks, imageDir, modelCommID, maxCards)
+function [deckLocSize, deckColors, textures] = ShowDecks(wPtr, decks, imageDir, modelCommID, maxCards)
     %disp('In ShowDecks');
     screenSize = Screen('Resolution', wPtr);
     
@@ -22,7 +22,7 @@ function [deckLocSize, deckColors] = ShowDecks(wPtr, decks, imageDir, modelCommI
     
     imgs = cell(1, size(decks.index, 2));
     deckColors = cell(1, size(decks.index, 2));
-    textures = cell(size(decks.index, 2));
+    textures = cell(1, size(decks.index, 2));
     deckParam = [posX, posY, posX + cardWidth, posY + cardHeight];
     
     for i = 1:size(decks.index, 2)
@@ -32,11 +32,12 @@ function [deckLocSize, deckColors] = ShowDecks(wPtr, decks, imageDir, modelCommI
             deckColors{i} = 'white';
         else
             deckColors{i} = 'blue';
-        end
+        end 
         textures{i} = Screen('MakeTexture', wPtr, double(imgs{i}));
         Screen('DrawTextures', wPtr, textures{i}, [], deckParam');
         deckParam = deckParam + [posX + cardWidth, 0, posX + cardWidth, 0];
     end
+    disp(textures)
 %     if (decks.index(1,1) > maxCards)
 %         imgA = imread(fullfile(imageDir, 'exhaustedDeck.jpeg'), 'JPG');
 %         deckAColor = 'white';

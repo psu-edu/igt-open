@@ -87,6 +87,7 @@
 % -GUI front-end
 
 %%To do:
+%   -Update MarkSelectedDeck to reflect the option of 1-9 decks
 %   -Think about loading all textures into struct at once at beginning
 %of game and then just pass that struct to relevant functions
 %   -Add more penalty function files
@@ -96,6 +97,9 @@ function igt_open(group, sid, savePath, mORf, penaltyFunStr, igtHomeDir, ...
     deckBColor = '';
     deckCColor = '';
     deckDColor = '';
+    
+    disp(nargin)
+    disp(breaksLength)
     
     %Set default values for missing required parameters
     switch nargin
@@ -239,7 +243,7 @@ function igt_open(group, sid, savePath, mORf, penaltyFunStr, igtHomeDir, ...
     autoSelect = zeros(1, numTrials); %used to record any automatic deck selections (due to time)
     if( myPort ~= -1 )
         WaitForStart(wPtr);
-        [deckParam, deckColors] = ShowDecks(wPtr, decks, imageDir, '', maxCards);
+        [deckParam, deckColors, deckTextures] = ShowDecks(wPtr, decks, imageDir, '', maxCards);
         stimBoxParam = ShowStimBox(wPtr, deckParam, imageDir);
         ShowRewardBar(wPtr, acc_reward, acc_punish, trial);
         
@@ -254,7 +258,7 @@ function igt_open(group, sid, savePath, mORf, penaltyFunStr, igtHomeDir, ...
         end
 
         IGTMsg = [];
-        [deckParam, deckColors] = ShowDecks(wPtr, decks, imageDir, modelCommID, maxCards);
+        [deckParam, deckColors, deckTex] = ShowDecks(wPtr, decks, imageDir, modelCommID, maxCards);
         
         UpdateDisplayMsg(modelCommID, deckParam, deckColors, 'IGT', 'true');
         
@@ -336,9 +340,9 @@ function igt_open(group, sid, savePath, mORf, penaltyFunStr, igtHomeDir, ...
         
 		ShowRewardBar(wPtr, acc_reward, acc_punish, trial);
         if( myPort ~= -1 )
-            [deckParam, deckColors] = ShowDecks(wPtr, decks, imageDir, '', maxCards);
+            [deckParam, deckColors, deckTex] = ShowDecks(wPtr, decks, imageDir, '', maxCards);
         else
-            [deckParam, deckColors] = ShowDecks(wPtr, decks, imageDir, modelCommID, maxCards);
+            [deckParam, deckColors, deckTex] = ShowDecks(wPtr, decks, imageDir, modelCommID, maxCards);
             
             if(~isempty(pnet(modelCommID, 'read', 'noblock', 'view')))
                 pnet(modelCommID, 'read', 'noblock');
@@ -465,6 +469,12 @@ function igt_open(group, sid, savePath, mORf, penaltyFunStr, igtHomeDir, ...
            end
            SyncMsg(modelCommID);
            disp(trial);
+        end
+        for j = 1:size(deckTex, 2)
+            disp(deckTex{j})
+            Screen('Close', deckTex{j});
+            disp('closed')
+
         end
     end
     

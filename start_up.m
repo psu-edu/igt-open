@@ -107,18 +107,21 @@ function sid_Callback(hObject, eventdata, handles)
 
 % Hints: get(hObject,'String') returns contents of sid as text
 %        str2double(get(hObject,'String')) returns contents of sid as a double
-paramStruct.sid = str2double(get(hObject, 'String'));
-if isnan(paramStruct.sid)
-    set(hObject, 'String', 999);
-    errordlg('Input must be a number','Error');
-end
+ global paramStruct
+ paramStruct.sid = str2double(get(hObject, 'String'));
+ if isnan(paramStruct.sid)
+     set(hObject, 'String', 999);
+     errordlg('Input must be a number','Error');
+ end
+ disp(paramStruct)
 
 % --- Executes on button press in runIGT.
 function runIGT_Callback(hObject, eventdata, handles)
 % hObject    handle to runIGT (see GCBO)
 % eventdata  reserved - to be defined in a future version of MATLAB
 % handles    structure with handles and user data (see GUIDATA)
-global paramStruct
+ global paramStruct
+ disp(paramStruct)
  igt_open(paramStruct.group, paramStruct.sid, paramStruct.savePath, ...
            paramStruct.mORf, paramStruct.penaltyFunStr, paramStruct.igtHomeDir, ...
            paramStruct.imageDir, paramStruct.breaksLength, ...
@@ -155,6 +158,7 @@ function group_Callback(hObject, eventdata, handles)
 
 % Hints: get(hObject,'String') returns contents of group as text
 %        str2double(get(hObject,'String')) returns contents of group as a double
+ global paramStruct
  paramStruct.group = str2num(get(hObject, 'String'));
 
 
@@ -179,6 +183,7 @@ function mORf_Callback(hObject, eventdata, handles)
 
 % Hints: contents = cellstr(get(hObject,'String')) returns mORf contents as cell array
 %        contents{get(hObject,'Value')} returns selected item from mORf
+ global paramStruct
  contents = cellstr(get(hObject,'String'));
  paramStruct.mORf = contents{get(hObject, 'Value')};
 
@@ -200,6 +205,7 @@ function penaltyFunStr_Callback(hObject, eventdata, handles)
 % hObject    handle to penaltyFunStr (see GCBO)
 % eventdata  reserved - to be defined in a future version of MATLAB
 % handles    structure with handles and user data (see GUIDATA)
+ global paramStruct
  paramStruct.penaltyFunStr = get(hObject, 'String');
 
 
@@ -224,7 +230,9 @@ function dPLength_Callback(hObject, eventdata, handles)
 
 % Hints: get(hObject,'String') returns contents of dPLength as text
 %        str2double(get(hObject,'String')) returns contents of dPLength as a double
+ global paramStruct
  paramStruct.breaksLength(1) = str2num(get(hObject, 'String'));
+ disp(paramStruct)
 
 
 % --- Executes during object creation, after setting all properties.
@@ -248,6 +256,7 @@ function rlPLength_Callback(hObject, eventdata, handles)
 
 % Hints: get(hObject,'String') returns contents of rlPLength as text
 %        str2double(get(hObject,'String')) returns contents of rlPLength as a double
+ global paramStruct
  paramStruct.breaksLength(2) = str2num(get(hObject, 'String'));
 
 
@@ -272,6 +281,7 @@ function tBLength_Callback(hObject, eventdata, handles)
 
 % Hints: get(hObject,'String') returns contents of tBLength as text
 %        str2double(get(hObject,'String')) returns contents of tBLength as a double
+ global paramStruct
  paramStruct.breaksLength(3) = str2num(get(hObject, 'String'));
 
 
@@ -296,6 +306,7 @@ function sPLength_Callback(hObject, eventdata, handles)
 
 % Hints: get(hObject,'String') returns contents of sPLength as text
 %        str2double(get(hObject,'String')) returns contents of sPLength as a double
+ global paramStruct
  paramStruct.breaksLength(4) = str2num(get(hObject, 'String'));
 
 
@@ -320,6 +331,7 @@ function simulation_Callback(hObject, eventdata, handles)
 
 % Hints: get(hObject,'String') returns contents of simulation as text
 %        str2double(get(hObject,'String')) returns contents of simulation as a double
+ global paramStruct
  contents = cellstr(get(hObject,'String'));
  paramStruct.simulation = contents{get(hObject, 'Value')};
 
@@ -368,7 +380,8 @@ function numTrials_Callback(hObject, eventdata, handles)
 
 % Hints: get(hObject,'String') returns contents of numTrials as text
 %        str2double(get(hObject,'String')) returns contents of numTrials as a double
-paramStruct.numTrials = str2double(get(hObject, 'String'));
+ global paramStruct
+ paramStruct.numTrials = str2double(get(hObject, 'String'));
 
 
 % --- Executes during object creation, after setting all properties.
@@ -389,7 +402,8 @@ function igtHomeDir_Callback(hObject, eventdata, handles)
 % hObject    handle to igtHomeDir (see GCBO)
 % eventdata  reserved - to be defined in a future version of MATLAB
 % handles    structure with handles and user data (see GUIDATA)
-    paramStruct.igtHomeDir = uigetdir();
+ global paramStruct
+ paramStruct.igtHomeDir = uigetdir();
 
 % --- Executes during object creation, after setting all properties.
 function igtHomeDir_CreateFcn(hObject, eventdata, handles)
@@ -403,6 +417,7 @@ function imageDir_Callback(hObject, eventdata, handles)
 % hObject    handle to imageDir (see GCBO)
 % eventdata  reserved - to be defined in a future version of MATLAB
 % handles    structure with handles and user data (see GUIDATA)
+ global paramStruct
  paramStruct.imageDir = uigetdir();
 
 
@@ -411,6 +426,7 @@ function savePath_Callback(hObject, eventdata, handles)
 % hObject    handle to savePath (see GCBO)
 % eventdata  reserved - to be defined in a future version of MATLAB
 % handles    structure with handles and user data (see GUIDATA)
+ global paramStruct
  paramStruct.savePath = uigetdir();
 
  function popupmenu1_CreateFcn(hObject, eventdata, handles)

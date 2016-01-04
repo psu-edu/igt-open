@@ -9,7 +9,6 @@ function [wonTex lostTex] = ShowMsg(wPtr, imageDir, reward, punish, deck, ...
     %the card over)
     deckColors = deckData(2);
     mDeckTex = MarkSelectedDeck(wPtr, imageDir, deck, isRed, 1, myPort, modelCommID, deckColors, dPLength);
-    disp('before flip');
     offset = 40;
     offsetW = 80;
     textX = stimBoxParam(1) + ((stimBoxParam(3)-stimBoxParam(1))*0.25);
@@ -208,8 +207,9 @@ function [wonTex lostTex] = ShowMsg(wPtr, imageDir, reward, punish, deck, ...
         Screen('TextFont', wPtr, char('Helvetica'));
         Screen('TextStyle', wPtr, 1);
         Screen('TextSize', wPtr, 30);
+        
+        
 
-        %Keep the stim box the same if use has not selected from decks A or B
         Screen('DrawTextures', wPtr, stimBoxTex, [], stimBoxParam');
         Screen('DrawTextures', wPtr, wonTex, [], [textX textY-94 textX+250, textY+94]);
 
@@ -221,7 +221,6 @@ function [wonTex lostTex] = ShowMsg(wPtr, imageDir, reward, punish, deck, ...
         %Used for timing testing
         flip2E = t2E - flip2B;
         flipTE = GetSecs() - tE;
-        disp('after flip');
         
 
     elseif(exist('modelCommID', 'var') && ~isempty(modelCommID) && modelCommID ~= -1 )
@@ -329,6 +328,10 @@ function [wonTex lostTex] = ShowMsg(wPtr, imageDir, reward, punish, deck, ...
     if( exist('stimTex', 'var') )
         Screen('Close', stimTex);
     end
+    if( exist('lostTex', 'var') )
+        Screen('Close', lostTex);
+    end
+    Screen('Close', wonTex);
     Screen('Close', stimBoxTex);
     Screen('Close', mDeckTex);
 end
