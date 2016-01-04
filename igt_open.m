@@ -74,7 +74,7 @@
 %  length, Stimulus-Presentation Length]
 % comPort - Used if one wishes to connect to eye-tracker
 % simulation - 1 or 0 representing true or false (respectively)
-% maxTrial - Specifies the trial at which the experiment should halt before 
+% numTrials - Specifies the trial at which the experiment should halt before 
 %  running (defaults to 101)
 % 101)
 
@@ -91,7 +91,7 @@
 %of game and then just pass that struct to relevant functions
 %   -Add more penalty function files
 function igt_open(group, sid, savePath, mORf, penaltyFunStr, igtHomeDir, ...
-                   imageDir, breaksLength, comPort, simulation, maxTrial)
+                   imageDir, breaksLength, comPort, simulation, numTrials)
     deckAColor = '';
     deckBColor = '';
     deckCColor = '';
@@ -173,7 +173,6 @@ function igt_open(group, sid, savePath, mORf, penaltyFunStr, igtHomeDir, ...
     else
         simulation = 0;
         modelCommID = -1;
-        disp('NOPE!')
     end
     KbName('UnifyKeyNames');
     cd(igtHomeDir);
@@ -196,7 +195,7 @@ function igt_open(group, sid, savePath, mORf, penaltyFunStr, igtHomeDir, ...
         end
     end
     
-    if( myPort ~= -1 )
+    if( ~simulation )
         %First we Calibrate
         %Calibrate(wPtr);
     
@@ -228,16 +227,16 @@ function igt_open(group, sid, savePath, mORf, penaltyFunStr, igtHomeDir, ...
     acc_reward = 0;
     acc_punish = 0;
     
-    if(~exist('maxTrial', 'var'))
-        maxTrial = 101;
+    if(~exist('numTrials', 'var'))
+        numTrials = 101;
     end
     
     trial= 1;
-    gameOrder = zeros(5,maxTrial); 
-    respTimes = zeros(maxTrial,6);
-    respTimesGetSecs = zeros(maxTrial);
+    gameOrder = zeros(5,numTrials); 
+    respTimes = zeros(numTrials,6);
+    respTimesGetSecs = zeros(numTrials);
     
-    autoSelect = zeros(1, maxTrial); %used to record any automatic deck selections (due to time)
+    autoSelect = zeros(1, numTrials); %used to record any automatic deck selections (due to time)
     if( myPort ~= -1 )
         WaitForStart(wPtr);
         [deckParam, deckColors] = ShowDecks(wPtr, decks, imageDir, '', maxCards);
@@ -318,7 +317,7 @@ function igt_open(group, sid, savePath, mORf, penaltyFunStr, igtHomeDir, ...
     
     
     %%%Actual experiment (minus the initial practice) starts here
-    while( trial < maxTrial ) % iteration of card selection by subject
+    while( trial < (numTrials + 1) ) % iteration of card selection by subject
         
         %Write to eye-tracker so we know this data should be associated
         %with a break (intertrial or 20-trial block)
