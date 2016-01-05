@@ -114,7 +114,7 @@ function igt_open(group, sid, savePath, mORf, penaltyFunStr, igtHomeDir, ...
             breaksLength = [0,0,0];
         case 1
             sid = '999';
-            savePath = 'save';
+            savePath = '';
             mORf = 'm';
             penaltyFunStr = 'PenaltyDist';
             igtHomeDir = '.';
