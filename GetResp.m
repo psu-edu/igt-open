@@ -126,7 +126,7 @@ function [selectedDeck, respTime, randomSelect] = GetResp(decks, myPort, modelCo
                         case 9
                             keyGlyphTest = strcat(num2str(i), '(');
                     end
-                    KbName(fP)
+
                     if( strcmpi(KbName(fP), num2str(i)) || ...
                          strcmpi(KbName(fP), char(i+96)) || ...
                          strcmpi(KbName(fP), keyGlyphTest) )

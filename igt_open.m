@@ -98,9 +98,6 @@ function igt_open(group, sid, savePath, mORf, penaltyFunStr, igtHomeDir, ...
     deckCColor = '';
     deckDColor = '';
     
-    disp(nargin)
-    disp(breaksLength)
-    
     %Set default values for missing required parameters
     switch nargin
         case 0
@@ -381,7 +378,6 @@ function igt_open(group, sid, savePath, mORf, penaltyFunStr, igtHomeDir, ...
                 SyncMsg(modelCommID);
             end
         end
-        disp(selectedDeck)
         current_reward = 0;
         current_punish = 0;
         isRed = 0;
@@ -471,9 +467,7 @@ function igt_open(group, sid, savePath, mORf, penaltyFunStr, igtHomeDir, ...
            disp(trial);
         end
         for j = 1:size(deckTex, 2)
-            disp(deckTex{j})
             Screen('Close', deckTex{j});
-            disp('closed')
 
         end
     end

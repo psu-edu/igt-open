@@ -70,7 +70,6 @@ handles.numTrials = 100;
 
 % Update handles structure
 guidata(hObject, handles);
-disp(handles)
 
 initialize_gui(hObject, handles, false);
 
@@ -165,6 +164,7 @@ function group_Callback(hObject, eventdata, handles)
 %        str2double(get(hObject,'String')) returns contents of group as a double
  
  handles.group = str2num(get(hObject, 'String'));
+ guidata(hObject, handles);
 
 
 % --- Executes during object creation, after setting all properties.
@@ -191,6 +191,7 @@ function mORf_Callback(hObject, eventdata, handles)
  
  contents = cellstr(get(hObject,'String'));
  handles.mORf = contents{get(hObject, 'Value')};
+ guidata(hObject, handles);
 
 % --- Executes during object creation, after setting all properties.
 function mORf_CreateFcn(hObject, eventdata, handles)
@@ -212,6 +213,7 @@ function penaltyFunStr_Callback(hObject, eventdata, handles)
 % handles    structure with handles and user data (see GUIDATA)
  
  handles.penaltyFunStr = get(hObject, 'String');
+ guidata(hObject, handles);
 
 
 
@@ -237,7 +239,7 @@ function dPLength_Callback(hObject, eventdata, handles)
 %        str2double(get(hObject,'String')) returns contents of dPLength as a double
  
  handles.breaksLength(1) = str2num(get(hObject, 'String'));
- disp(handles)
+ guidata(hObject, handles);
 
 
 % --- Executes during object creation, after setting all properties.
@@ -263,6 +265,7 @@ function rlPLength_Callback(hObject, eventdata, handles)
 %        str2double(get(hObject,'String')) returns contents of rlPLength as a double
  
  handles.breaksLength(2) = str2num(get(hObject, 'String'));
+ guidata(hObject, handles);
 
 
 % --- Executes during object creation, after setting all properties.
@@ -288,6 +291,7 @@ function tBLength_Callback(hObject, eventdata, handles)
 %        str2double(get(hObject,'String')) returns contents of tBLength as a double
  
  handles.breaksLength(3) = str2num(get(hObject, 'String'));
+ guidata(hObject, handles);
 
 
 % --- Executes during object creation, after setting all properties.
@@ -313,6 +317,7 @@ function sPLength_Callback(hObject, eventdata, handles)
 %        str2double(get(hObject,'String')) returns contents of sPLength as a double
  
  handles.breaksLength(4) = str2num(get(hObject, 'String'));
+ guidata(hObject, handles);
 
 
 % --- Executes during object creation, after setting all properties.
@@ -339,6 +344,7 @@ function simulation_Callback(hObject, eventdata, handles)
  
  contents = cellstr(get(hObject,'String'));
  handles.simulation = contents{get(hObject, 'Value')};
+ guidata(hObject, handles);
 
 
 % --- Executes during object creation, after setting all properties.
@@ -387,6 +393,7 @@ function numTrials_Callback(hObject, eventdata, handles)
 %        str2double(get(hObject,'String')) returns contents of numTrials as a double
  
  handles.numTrials = str2double(get(hObject, 'String'));
+ guidata(hObject, handles);
 
 
 % --- Executes during object creation, after setting all properties.
@@ -409,6 +416,7 @@ function igtHomeDir_Callback(hObject, eventdata, handles)
 % handles    structure with handles and user data (see GUIDATA)
  
  handles.igtHomeDir = uigetdir();
+ guidata(hObject, handles);
 
 % --- Executes during object creation, after setting all properties.
 function igtHomeDir_CreateFcn(hObject, eventdata, handles)
@@ -424,6 +432,7 @@ function imageDir_Callback(hObject, eventdata, handles)
 % handles    structure with handles and user data (see GUIDATA)
  
  handles.imageDir = uigetdir();
+ guidata(hObject, handles);
 
 
 % --- Executes on button press in savePath.
@@ -433,6 +442,7 @@ function savePath_Callback(hObject, eventdata, handles)
 % handles    structure with handles and user data (see GUIDATA)
  
  handles.savePath = uigetdir();
+ guidata(hObject, handles);
 
  function popupmenu1_CreateFcn(hObject, eventdata, handles)
 % hObject    handle to sPLength (see GCBO)
