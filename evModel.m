@@ -10,15 +10,20 @@ function choice = evModel(params, decks, numTrials)
      
      %Find random numbers from a multinomial distribution based on the
      %number of decks
-     deckNums = mnrnd(1000, deckProbs);
+     deckNums = mnrnd(10, deckProbs);
      
      %Select the first deck with the highest number (which will normally be
      %the high
-     deckSelection = find(deckNums == max(deckNums, 1));
-     deck1Valence = (1 - params.weight ) * deckHistory.win[1] + ...
-                ( params.weight ) * deckHistory.loss[1];
+     dS = find(deckNums == max(deckNums), 1);
+     
+     deckValence  = (1 - params.weight) * decks.reward(dS, i) + ...
+                (params.weight) * deckHistory.punish(ds, i);
             
      %Update expentancy values to make deck selection next trial
+     deckExp(dS) = (1 - params.alpha) * deckExp(dS) + ...
+                    params.alpha * deckValence;
+                
+            
      
  end
 end
