@@ -1,4 +1,4 @@
-function [maxCards decks] = PenaltyDist()
+function [maxCards, decks] = PenaltyDist()
 
 decks.reward = zeros(4,40);
 decks.punish = zeros(4,40);
