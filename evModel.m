@@ -105,7 +105,7 @@ function evModel(decks, maxNCards, params, numTrials, outFileName, numRuns)
          deckPropSave(i, dS) = deckPropSave(i,dS) + 1;
      end
  end
- deckExpSave
+
  totalScoreSave = totalScoreSave / numRuns;
  
  %write results to file
