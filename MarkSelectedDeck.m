@@ -5,50 +5,89 @@ function texture = MarkSelectedDeck(wPtr, imageDir, selectedDeck, isRed, waitFla
     end
     screenSize = Screen('Resolution', wPtr);
     if(exist('modelCommID', 'var') && ~isempty(modelCommID) && modelCommID ~= -1)
-        wSpace = 1680 / 1.8;
+        wSpace = 1680 / 1.2;
         hSpace = 1050;
     else
-        wSpace = (screenSize.width / 1.8);
+        wSpace = (screenSize.width/1.2);
         hSpace = screenSize.height;
     end
-    
-    posX = (wSpace / 5);
+    deckSize = size(deckColors, 2);
+    posX = (screenSize.width - wSpace)/2;
     posY = ((hSpace / 2) - 245);
     cardWidth = 200;
     cardHeight = 278;
+    
+    xShift = (wSpace - deckSize*200)/(deckSize - 1);
      
-    deckA = [posX, posY, posX + cardWidth, posY + cardHeight];
-    deckB = deckA + [posX + cardWidth, 0, posX + cardWidth, 0];
-    deckC = deckB + [posX + cardWidth, 0, posX + cardWidth, 0];
-    deckD = deckC + [posX + cardWidth, 0, posX + cardWidth, 0];
+%     deckA = [posX, posY, posX + cardWidth, posY + cardHeight];
+%     deckB = deckA + [posX + cardWidth, 0, posX + cardWidth, 0];
+%     deckC = deckB + [posX + cardWidth, 0, posX + cardWidth, 0];
+%     deckD = deckC + [posX + cardWidth, 0, posX + cardWidth, 0];
     
     deckParam = [posX, posY, cardWidth, cardHeight];
-
-    if( strcmpi(selectedDeck, 'a') || strcmpi(selectedDeck, '1') || ...
-            strcmpi(selectedDeck, '1!') )
+    
+    deckPos = [posX, posY, posX + cardWidth, posY + cardHeight];
+    
+    for i = 1:(deckSize)
+        if( i ~= 1 )
+            deckPos = deckPos + [xShift + cardWidth, 0, xShift + cardWidth, 0];
+        end
         
-        deckPos = deckA;
-        deckVal = 'a';
-
-    elseif( strcmpi(selectedDeck, 'b') || strcmpi(selectedDeck, '2') || ...
-            strcmpi(selectedDeck, '2@') )
-        
-        deckPos = deckB;
-        deckVal = 'b';
-
-    elseif( strcmpi(selectedDeck, 'c') || strcmpi(selectedDeck, '3') || ...
-            strcmpi(selectedDeck, '3#') )
-        
-        deckPos = deckC;
-        deckVal = 'c';
-
-    elseif( strcmpi(selectedDeck, 'd') || strcmpi(selectedDeck, '4') || ...
-            strcmpi(selectedDeck, '4$') )
-        
-        deckPos = deckD;
-        deckVal = 'd';
-        
+        switch i
+            case 1
+                keyGlyphTest = strcat(num2str(i), '!');
+            case 2
+                keyGlyphTest = strcat(num2str(i), '@');
+            case 3
+                keyGlyphTest = strcat(num2str(i), '#');
+            case 4
+                keyGlyphTest = strcat(num2str(i), '$');
+            case 5
+                keyGlyphTest = strcat(num2str(i), '%');
+            case 6
+                keyGlyphTest = strcat(num2str(i), '^');
+            case 7
+                keyGlyphTest = strcat(num2str(i), '&');
+            case 8
+                keyGlyphTest = strcat(num2str(i), '*');
+            case 9
+                keyGlyphTest = strcat(num2str(i), '(');
+        end
+            
+        %update decks struct for card selected (& set selectedDeck
+        % variable
+        if( strcmpi(selectedDeck, char(i+96)) || ...
+             strcmpi(selectedDeck, keyGlyphTest) || ...
+             strcmpi(selectedDeck, num2str(i)) )
+         break
+        end
     end
+
+%     if( strcmpi(selectedDeck, 'a') || strcmpi(selectedDeck, '1') || ...
+%             strcmpi(selectedDeck, '1!') )
+%         
+%         deckPos = deckA;
+%         deckVal = 'a';
+% 
+%     elseif( strcmpi(selectedDeck, 'b') || strcmpi(selectedDeck, '2') || ...
+%             strcmpi(selectedDeck, '2@') )
+%         
+%         deckPos = deckB;
+%         deckVal = 'b';
+% 
+%     elseif( strcmpi(selectedDeck, 'c') || strcmpi(selectedDeck, '3') || ...
+%             strcmpi(selectedDeck, '3#') )
+%         
+%         deckPos = deckC;
+%         deckVal = 'c';
+% 
+%     elseif( strcmpi(selectedDeck, 'd') || strcmpi(selectedDeck, '4') || ...
+%             strcmpi(selectedDeck, '4$') )
+%         
+%         deckPos = deckD;
+%         deckVal = 'd';
+%         
+%     end
     
     if( ~isRed )
         img = imread(fullfile(imageDir, 'blackBack.jpeg'), 'JPG');

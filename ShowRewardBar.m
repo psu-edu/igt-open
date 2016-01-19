@@ -4,11 +4,11 @@ function ShowRewardBar(wPtr, rewAcc, punAcc, count)
     rewX = 150;
     rewY = 50;
     if(exist('modelCommID', 'var') && ~isempty(modelCommID) && modelCommID ~= -1)
-        scale = 1/(6750/(1680-300));
+        scale = 1/(4750/(1680-300));
         widthReward = ((rewAcc-punAcc)*scale) + (2000*scale);
         rewMax = (1680-300);
     else
-        scale = 1/(6750/(screenSize.width-300));
+        scale = 1/(4750/(screenSize.width-300));
         widthReward = ((rewAcc-punAcc)*scale) + (2000*scale);
         rewMax = (screenSize.width-300);
     end

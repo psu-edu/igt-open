@@ -7,16 +7,19 @@ function [deckLocSize, deckColors, textures] = ShowDecks(wPtr, decks, imageDir, 
     end
     
     if( exist('modelCommID', 'var') && ~isempty(modelCommID) && modelCommID ~= -1)
-        wSpace = (1680 / 1.8); % width space
+        wSpace = (1680 / 1.2); % width space
         hSpace = 1050;
     else
-        wSpace = (screenSize.width / 1.8);
+        wSpace = (screenSize.width / 1.2);
         hSpace = screenSize.height;
     end
-    posX = (wSpace / 5);
+    deckSize = size(decks.index, 2);
+    posX = (screenSize.width - wSpace)/2;
     posY = ((hSpace / 2) - 245);
     cardWidth = 200;
     cardHeight = 278;
+    
+    xShift = (wSpace - deckSize*200)/(deckSize - 1);
     
     deckLocSize = [posX posY cardWidth cardHeight];
     
@@ -25,7 +28,7 @@ function [deckLocSize, deckColors, textures] = ShowDecks(wPtr, decks, imageDir, 
     textures = cell(1, size(decks.index, 2));
     deckParam = [posX, posY, posX + cardWidth, posY + cardHeight];
     
-    for i = 1:size(decks.index, 2)
+    for i = 1:deckSize
         imgs{i} = imread(fullfile(imageDir, strcat(num2str(i), '.jpeg')), 'JPG');
         if( decks.index(1,i) > maxCards )
             imgs{i} = imread(fullfile(imageDir, 'exhaustedDeck.jpeg'), 'JPG');
@@ -35,9 +38,8 @@ function [deckLocSize, deckColors, textures] = ShowDecks(wPtr, decks, imageDir, 
         end 
         textures{i} = Screen('MakeTexture', wPtr, double(imgs{i}));
         Screen('DrawTextures', wPtr, textures{i}, [], deckParam');
-        deckParam = deckParam + [posX + cardWidth, 0, posX + cardWidth, 0];
+        deckParam = deckParam + [xShift + cardWidth, 0, xShift + cardWidth, 0];
     end
-    disp(textures)
 %     if (decks.index(1,1) > maxCards)
 %         imgA = imread(fullfile(imageDir, 'exhaustedDeck.jpeg'), 'JPG');
 %         deckAColor = 'white';

@@ -7,7 +7,7 @@ function [wonTex lostTex] = ShowMsg(wPtr, imageDir, reward, punish, deck, ...
     slack = Screen('GetFlipInterval', wPtr)/2;
     %Mark the deck that was selected w/ a green or red card (i.e., "flip"
     %the card over)
-    deckColors = deckData(2);
+    deckColors = deckData(2:(size(deckData,2)));
     mDeckTex = MarkSelectedDeck(wPtr, imageDir, deck, isRed, 1, myPort, modelCommID, deckColors, dPLength);
     offset = 40;
     offsetW = 80;
@@ -221,7 +221,6 @@ function [wonTex lostTex] = ShowMsg(wPtr, imageDir, reward, punish, deck, ...
         %Used for timing testing
         flip2E = t2E - flip2B;
         flipTE = GetSecs() - tE;
-        
 
     elseif(exist('modelCommID', 'var') && ~isempty(modelCommID) && modelCommID ~= -1 )
         TimeMsg(modelCommID);
@@ -241,7 +240,6 @@ function [wonTex lostTex] = ShowMsg(wPtr, imageDir, reward, punish, deck, ...
             SyncMsg(modelCommID);
         end
         deckParam = deckData{1};
-        deckColors = [deckData(2) deckData(3) deckData(4) deckData(5)];
         UpdateDisplayMsg(modelCommID, deckParam, deckColors, ...
             'IGT', 'false', [], {stimBoxParam, 'bowl'});
         %StimBoxMsg(modelCommID, stimBoxParam, 'bowl', 'IGT');
