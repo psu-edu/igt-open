@@ -23,9 +23,8 @@ Dancy's Dissertation can be found at http://www.etd.psu.edu/
 This code assumes you have the psychtoolbox library setup to run w/ Matlab
 (or Octave)
 
-This is written for a windows system, but should work with Linux also (If
-you use it and can't get it to work, please let me know and I will try to
-get you the older linux version I wrote previously).
+This is written originally for a windows system, but should work on both Linux and Mac (If
+you use it and can't get it to work, please let me know and I will try to figure out possible issues). I've tested this on Mac OSX 10.11, Ubuntu LTS (12.04 & 14.04), & Windows 7
 
 If you use this code, please let me know so I can update my records accordingly (and I can give you a proper research
 reference once it is available)
