@@ -1,18 +1,18 @@
 %%****
    %This code was written by Christopher L. Dancy II while he was at Penn State,
    %University Park working on his PhD in IST (CogSci/AI focus).
-   
+
    %Copyright 2016 Christopher L. Dancy II
 %    This program is free software: you can redistribute it and/or modify
 %     it under the terms of the GNU General Public License as published by
 %     the Free Software Foundation, either version 3 of the License, or
 %     (at your option) any later version.
-% 
+%
 %     This program is distributed in the hope that it will be useful,
 %     but WITHOUT ANY WARRANTY; without even the implied warranty of
 %     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 %     GNU General Public License for more details.
-% 
+%
 %     You should have received a copy of the GNU General Public License
 %     along with this program.  If not, see <http://www.gnu.org/licenses/>.
 %%****
@@ -74,7 +74,7 @@
 %  length, Stimulus-Presentation Length]
 % comPort - Used if one wishes to connect to eye-tracker
 % simulation - 1 or 0 representing true or false (respectively)
-% numTrials - Specifies the trial at which the experiment should halt before 
+% numTrials - Specifies the trial at which the experiment should halt before
 %  running (defaults to 101)
 % 101)
 
@@ -97,7 +97,7 @@ function igt_open(group, sid, savePath, mORf, penaltyFunStr, igtHomeDir, ...
     deckBColor = '';
     deckCColor = '';
     deckDColor = '';
-    
+
     %Set default values for missing required parameters
     switch nargin
         case 0
@@ -145,10 +145,10 @@ function igt_open(group, sid, savePath, mORf, penaltyFunStr, igtHomeDir, ...
         case 7
             breaksLength = [0,0,0];
     end
-        
-    
+
+
     penaltyFun = str2func(penaltyFunStr);
-    
+
     if((length(breaksLength) == 3 || length(breaksLength) == 4))
         dPLength = breaksLength(1);
         rlPLength = breaksLength(2);
@@ -159,7 +159,7 @@ function igt_open(group, sid, savePath, mORf, penaltyFunStr, igtHomeDir, ...
             sPLength = 0;
         end
     end
-    
+
     if(exist('simulation', 'var') && simulation)
         maxComponents = 0;
         myPort = -1;
@@ -179,14 +179,15 @@ function igt_open(group, sid, savePath, mORf, penaltyFunStr, igtHomeDir, ...
     cd(igtHomeDir);
     %give decks the penalty distribution
     [maxCards, decks] = penaltyFun();
-    
+
+    %open output files
     subjFile = fopen(fullfile(savePath, strcat(mORf,'-', num2str(group), '-', num2str(sid),'.txt')), 'w');
     serialFile = fopen(fullfile(savePath, 'Serial-', strcat(mORf, '-', num2str(group), '-', num2str(sid),'.txt')), 'w');
     [wPtr, wRect] = InitScreen(simulation);
     Screen('Preference', 'VBLTimestampingMode', 1);
     global meanLum;
     meanLum = 0;
-    
+
     if(~exist('simulation', 'var') || isempty(simulation) || ~simulation)
         if(exist('comPort', 'var') && comPort)
             [numDataOut maxComponents myPort] = SetupEyeTracker(wPtr, comPort);
@@ -195,57 +196,61 @@ function igt_open(group, sid, savePath, mORf, penaltyFunStr, igtHomeDir, ...
             myPort = 0;
         end
     end
-    
+
+    %Practice and calibraration code is here.
+    % external users will likely want to keep the instructins and practice
+    % run, but not use the calibrate (which is a custom function for a
+    % specific eye-tracker)
     if( ~simulation )
         %First we Calibrate
         %Calibrate(wPtr);
-    
+
         %Give the user instructions
-        %Instructions(wPtr);	
+        %Instructions(wPtr);
 
         %We practice before starting the game
         %PracticeRun(wPtr, decks);
     end
-    
+
     %Check for a supplied image directory
     if(~exist('imageDir', 'var'))
         error('No image directory specified!!!');
     end
-    
+
     if( strcmpi(mORf, 'm') )
         myStim = GetStimuli(fullfile(imageDir, 'stim', 'Male'));
     else
         myStim = GetStimuli(fullfile(imageDir, 'stim', 'Female'));
     end
-    
+
     Screen('Preference', 'VBLTimestampingMode', 1);
     global sIndex;
     sIndex = 1;
-    
+
     %specify order for image stimuli (randomize the starting image)
     stimOrder = randperm(length(myStim)-1);
     stimOrder = stimOrder + 1;
     acc_reward = 0;
     acc_punish = 0;
-    
+
     if(~exist('numTrials', 'var'))
         numTrials = 101;
     end
-    
+
     trial= 1;
-    gameOrder = zeros(5,numTrials); 
+    gameOrder = zeros(5,numTrials);
     respTimes = zeros(numTrials,6);
     respTimesGetSecs = zeros(numTrials);
-    
+
     autoSelect = zeros(1, numTrials); %used to record any automatic deck selections (due to time)
     if( myPort ~= -1 )
         WaitForStart(wPtr);
         [deckParam, deckColors, deckTextures] = ShowDecks(wPtr, decks, imageDir, '', maxCards);
         stimBoxParam = ShowStimBox(wPtr, deckParam, imageDir);
         ShowRewardBar(wPtr, acc_reward, acc_punish, trial);
-        
-    elseif(exist('modelCommID', 'var') && ~isempty(modelCommID) && modelCommID ~= -1 )        
-        %We will just update the display (in ACT-R w/out clearing it from
+
+    elseif(exist('modelCommID', 'var') && ~isempty(modelCommID) && modelCommID ~= -1 )
+        %We will just update the display (in ACT-R) w/out clearing it from
         %now on and thus we don't have to update in show decks everytime
         %just below the showdecks funtion in the trial loop below (this
         %follows w/ all the other display changes as well).
@@ -256,20 +261,20 @@ function igt_open(group, sid, savePath, mORf, penaltyFunStr, igtHomeDir, ...
 
         IGTMsg = [];
         [deckParam, deckColors, deckTex] = ShowDecks(wPtr, decks, imageDir, modelCommID, maxCards);
-        
+
         UpdateDisplayMsg(modelCommID, deckParam, deckColors, 'IGT', 'true');
-        
+
         SyncMsg(modelCommID);
         mpMsgCount = 0;
         while( isempty(IGTMsg) || ~isempty(strfind(IGTMsg, 'set-mp-time')) )
             IGTMsg = pnet(modelCommID, 'read', 'noblock');
-            
+
             if( ~isempty(strfind(IGTMsg, 'set-mp-time')) )
                 disp(IGTMsg);
                 SyncMsg(modelCommID);
                 mpMsgCount = mpMsgCount + 1;
             end
-            
+
             %Once we encounter two set-mp-time Msgs in a row, break from this
             %loop
             if( mpMsgCount > 1 )
@@ -279,7 +284,7 @@ function igt_open(group, sid, savePath, mORf, penaltyFunStr, igtHomeDir, ...
         while( isempty(IGTMsg) )
             IGTMsg = pnet(modelCommID, 'read', 'noblock');
         end
-        
+
         disp(IGTMsg);
         SyncMsg(modelCommID);
         msgTimer = timer;
@@ -287,9 +292,9 @@ function igt_open(group, sid, savePath, mORf, penaltyFunStr, igtHomeDir, ...
         set(msgTimer, 'StartDelay', 0);
         set(msgTimer, 'ExecutionMode', 'fixedDelay');
         set(msgTimer, 'Period', 0.002);
-        
+
         modelMsg = [];
-        
+
         start(msgTimer);
         stimBoxParam = ShowStimBox(wPtr, deckParam, imageDir, modelCommID, ...
             deckColors);
@@ -308,45 +313,45 @@ function igt_open(group, sid, savePath, mORf, penaltyFunStr, igtHomeDir, ...
         startTimeT = GetSecs();
         fprintf(subjFile, 'Start: %d %d %d %d %d %.6f - %.6f\n', startTime(1), startTime(2), ...
         startTime(3), startTime(4), startTime(5), startTime(6), startTimeT); %Record Start time to subject file
-    
-    
-    
+
+
+
     if( myPort ~= -1 && myPort )
         fprintf(serialFile, 'Start: %d %d %d %d %d %.6f - %.6f\n', startTime(1), startTime(2), ...
             startTime(3), startTime(4), startTime(5), startTime(6), startTimeT);
     end
-    
-    
+
+
     %%%Actual experiment (minus the initial practice) starts here
     while( trial < (numTrials + 1) ) % iteration of card selection by subject
-        
+
         %Write to eye-tracker so we know this data should be associated
         %with a break (intertrial or 20-trial block)
         if(myPort ~= -1 && myPort)
             IOPort('Write', myPort, uint8(254));
         end
-        
+
         startTimeT = GetSecs();
-        
+
         %Every 20 trials we give the participant an opportunity for a break
         if( mod(trial, 20) == 0 && trial ~= 100 && myPort ~= -1 )
             TakeABreak(wPtr, serialFile, myPort, maxComponents, startTimeT);
         elseif( trial ~= 1 )
             InterTrialBreak(wPtr, tBPLength, stimBoxParam, serialFile, myPort, maxComponents, startTimeT);
         end
-        
+
 		ShowRewardBar(wPtr, acc_reward, acc_punish, trial);
         if( myPort ~= -1 )
             [deckParam, deckColors, deckTex] = ShowDecks(wPtr, decks, imageDir, '', maxCards);
         else
             [deckParam, deckColors, deckTex] = ShowDecks(wPtr, decks, imageDir, modelCommID, maxCards);
-            
+
             if(~isempty(pnet(modelCommID, 'read', 'noblock', 'view')))
                 pnet(modelCommID, 'read', 'noblock');
                 SyncMsg(modelCommID);
             end
         end
-        
+
         %Write trial number to IOPort (for data collection purposes)
         % & avoid potential conflict in data analysis with trial #68 (we sub
         % #68 for #250)
@@ -372,7 +377,7 @@ function igt_open(group, sid, savePath, mORf, penaltyFunStr, igtHomeDir, ...
                 SyncMsg(modelCommID);
             end
             [selectedDeck, respTime, autoSelect(trial)] = GetResp(decks, myPort, modelCommID);
-            
+
             if(~isempty(pnet(modelCommID, 'read', 'noblock', 'view')))
                 pnet(modelCommID, 'read', 'noblock');
                 SyncMsg(modelCommID);
@@ -386,12 +391,12 @@ function igt_open(group, sid, savePath, mORf, penaltyFunStr, igtHomeDir, ...
         if( strcmpi(selectedDeck, 'escape') )
             break;
         end
-        
+
         if( strcmpi(selectedDeck, '\') && myPort ~= -1 )
             Calibrate(wPtr);
             continue;
         end
-        
+
         %Test for selections from any other number of decks (up to 9)
         for i = 1:(deckSize)
             switch i
@@ -414,13 +419,13 @@ function igt_open(group, sid, savePath, mORf, penaltyFunStr, igtHomeDir, ...
                 case 9
                     keyGlyphTest = strcat(num2str(i), '(');
             end
-            
+
             %update decks struct for card selected (& set selectedDeck
             % variable
             if( strcmpi(selectedDeck, char(i+96)) || ...
                  strcmpi(selectedDeck, keyGlyphTest) || ...
                  strcmpi(selectedDeck, num2str(i)) )
-             
+
                 if( decks.index(1,i) <= 40 )
                     current_reward = decks.reward(i,decks.index(1,i));
                     current_punish = decks.punish(i,decks.index(1,i));
@@ -434,7 +439,7 @@ function igt_open(group, sid, savePath, mORf, penaltyFunStr, igtHomeDir, ...
         end
         respTimes(trial) = respTime;
         respTimesGetSecs(trial) = respTime;
-        
+
         ShowMsg(wPtr, imageDir, current_reward, current_punish, selectedDeck, ...
             stimBoxParam, isRed, group, myStim, stimOrder(sIndex), ...
             myPort, modelCommID, [{deckParam} deckColors], mORf, dPLength, rlPLength, sPLength);
@@ -446,7 +451,7 @@ function igt_open(group, sid, savePath, mORf, penaltyFunStr, igtHomeDir, ...
         else
             sIndex = sIndex+1;
         end
-   
+
         trial=trial+ 1;
         ShowRewardBar(wPtr, acc_reward, acc_punish, trial);
         if(exist('modelCommID', 'var') && ~isempty(modelCommID) && modelCommID ~= -1 )
@@ -471,7 +476,7 @@ function igt_open(group, sid, savePath, mORf, penaltyFunStr, igtHomeDir, ...
 
         end
     end
-    
+
     if( myPort ~= -1 && myPort )
         %Signify the task has finished
         IOPort('Write', myPort, uint8(255));
@@ -481,12 +486,12 @@ function igt_open(group, sid, savePath, mORf, penaltyFunStr, igtHomeDir, ...
         pnet(modelCommID, 'write', sprintf(char(strcat('{"model":"IGT",',...
                     '"method":"schedule-model-break","params":{"event":"(matlab-stop)"}}\n'))));
     end
-    
+
     for i=1:(trial-1)
         fprintf(subjFile, '%d\t%.6f\t%.6f\t%d\t%d\t%d\t%d\t%d\n', i, respTimesGetSecs(i),respTimes(i), gameOrder(1,i), ...
                    gameOrder(2,i), gameOrder(3,i), gameOrder(4,i) , gameOrder(5,i));
     end
-    
+
     fclose(subjFile);
     Finished(wPtr, myPort, modelCommID);
     if( myPort ~= -1 && myPort )

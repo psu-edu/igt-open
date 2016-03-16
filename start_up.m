@@ -138,7 +138,10 @@ function reset_Callback(hObject, eventdata, handles)
 % hObject    handle to reset (see GCBO)
 % eventdata  reserved - to be defined in a future version of MATLAB
 % handles    structure with handles and user data (see GUIDATA)
- initialize_gui(gcbf, handles, true);
+ %quick fix to reset GUI (close & open it up again), may want to make this
+ % more efficient in the future
+ delete(handles.figure1)
+ start_up()
  
  
 % --------------------------------------------------------------------
