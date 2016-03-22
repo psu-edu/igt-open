@@ -1,12 +1,11 @@
-%%By Chris Dancy
+%%By Chris Dancy, Assistant professor in Computer Science @ Bucknell University
 %%To do - Make a 3-d matrix in place of count variables (e.g.,
 %%aCountAfterLossBad)
 function retVal = AnalyzeBehavior(wildCard, dirName, numBlocks)
     pattern = fullfile(dirName, wildCard);
     files = dir(pattern);
     retVal = {};
-    %retVal = {'SID', 'Group', 'Sex', 'A Response Time', 'B Response Time', ...
-    %    'C Response Time', 'D Response Time', 'A', 'B', 'C', 'D'};
+    
     
     %Use NumBlocks
     countSkip = 0;
@@ -276,6 +275,9 @@ function retVal = AnalyzeBehavior(wildCard, dirName, numBlocks)
             
             numel(tempSel(tempTrialMon > 0 & tempSel == 2))
             numel(tempSel(tempTrialMon <= 0 & tempSel == 2))
+            
+            %retVal = {'sid', 'group', 'sex', 'block',  'A Response Time', 'B Response Time', ...
+        %'C Response Time', 'D Response Time', 'A', 'B', 'C', 'D'};
             
             retVal = [retVal; {str2double(files(i).name(5:end-4)) str2double(files(i).name(3)) ...
                 sex j d1RespMean d2RespMean d3RespMean d4RespMean goodRespMean badRespMean ...
