@@ -40,45 +40,4 @@ function [deckLocSize, deckColors, textures] = ShowDecks(wPtr, decks, imageDir, 
         Screen('DrawTextures', wPtr, textures{i}, [], deckParam');
         deckParam = deckParam + [xShift + cardWidth, 0, xShift + cardWidth, 0];
     end
-%     if (decks.index(1,1) > maxCards)
-%         imgA = imread(fullfile(imageDir, 'exhaustedDeck.jpeg'), 'JPG');
-%         deckAColor = 'white';
-%     else
-%         deckAColor = 'blue';
-%     end
-%     if (decks.index(1,2) > maxCards)
-%         imgB = imread(fullfile(imageDir, 'exhaustedDeck.jpeg'), 'JPG');
-%         deckBColor = 'white';
-%     else
-%         deckBColor = 'blue';
-%     end
-%     if (decks.index(1,3) > maxCards)
-%         imgC = imread(fullfile(imageDir, 'exhaustedDeck.jpeg'), 'JPG');
-%         deckCColor = 'white';
-%     else
-%        deckCColor = 'blue';
-%     end
-%     if (decks.index(1,4) > maxCards)
-%         imgD = imread(fullfile(imageDir, 'exhaustedDeck.jpeg'), 'JPG');
-%         deckDColor = 'white';
-%     else
-%         deckDColor = 'blue';
-%     end
-
-%     textureA = Screen('MakeTexture', wPtr, double(imgA));
-%     textureB = Screen('MakeTexture', wPtr, double(imgB));
-%     textureC = Screen('MakeTexture', wPtr, double(imgC));
-%     textureD = Screen('MakeTexture', wPtr, double(imgD));
-% 
-%     deckA = [posX, posY, posX + cardWidth, posY + cardHeight];
-%     deckB = deckA + [posX + cardWidth, 0, posX + cardWidth, 0];
-%     deckC = deckB + [posX + cardWidth, 0, posX + cardWidth, 0];
-%     deckD = deckC + [posX + cardWidth, 0, posX + cardWidth, 0];
-%     
-%     Screen('DrawTextures', wPtr, textureA, [], deckA');
-%     Screen('DrawTextures', wPtr, textureB, [], deckB');
-%     Screen('DrawTextures', wPtr, textureC, [], deckC');
-%     Screen('DrawTextures', wPtr, textureD, [], deckD');
-    
-%     decks = [deckA, deckB, deckC, deckD, textureA, textureB, textureC, textureD];
 end

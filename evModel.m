@@ -7,66 +7,40 @@
 %  params is a struct that contains all the parameters needed for the given
 %   utility function and updating function
 
-function evModel(decks, maxNCards, params, numTrials, outFileName, numRuns, ...
-                 utilFunStr, updateFunStr )
+function evModel(decks, maxNCards, params, numTrials, outFileName, ...
+    outFileNameSubjSim, numRuns, utilFunStr, updateFunStr, choiceRuleFunStr)
 
  %Make sure we have the required params
- switch nargin
-     case 0
-         
-     %Default params, numTrials, and outFile
-     case 1
-         maxNCards = 40;
-         params.c = 0.32;
-         params.uWeight = 0.35;
-         params.alpha = 0.34;
-         numTrials = 100;
-         outFileName = 'evModelOut.csv';
-         numRuns = 10;
-         utilFunStr = 'e';
-         updateFunStr = 'delta';
-         choiceRuleFunStr = 't-d';
-     case 2
-         %default parameters for expectancy, delta/decay, & e functions
-         params.c = 0.32;
-         params.uWeight = 0.35;
-         params.alpha = 0.34;
-         numTrials = 100;
-         outFileName = 'evModelOut.csv';
-         numRuns = 100;
-         utilFunStr = 'e';
-         updateFunStr = 'delta';
-         choiceRuleFunStr = 't-d';
-     case 3
-         numTrials = 100;
-         outFileName = 'evModelOut.csv';
-         numRuns = 100;
-         utilFunStr = 'e';
-         updateFunStr = 'delta';
-         choiceRuleFunStr = 't-d';
-     case 4
-         outFileName = 'evModelOut.csv';
-         numRuns = 100;
-         utilFunStr = 'e';
-         updateFunStr = 'delta';
-         choiceRuleFunStr = 't-d';
-     case 5
-         numRuns = 100;
-         utilFunStr = 'e';
-         updateFunStr = 'delta';
-         choiceRuleFunStr = 't-d';
-     case 6
-         %defaul expectancy utility function
-         utilFunStr = 'e';
-         updateFunStr = 'delta';
-         choiceRuleFunStr = 't-d';
-     case 7
-         %default delta-learning update function
-         updateFunStr = 'delta';
-         choiceRuleFunStr = 't-d';
-     case 8
-         %default trial dependent choice rule
-         choiceRuleFunStr = 't-d';
+ for i = (9-nargin):-1:0
+     switch i
+         %Default for input
+         case 0
+             [maxNCards, decks] = PenaltyDist();
+         case 1
+             maxNCards = 40;
+         case 2
+             %default parameters for expectancy, delta/decay, & e functions
+             params.c = 0.32;
+             params.uWeight = 0.35;
+             params.alpha = 0.34;
+         case 3
+             numTrials = 100;
+         case 4
+             outFileName = 'simModelOut.csv';
+         case 5
+             outFileNameSubjSim = 'subjSimModelOut';
+         case 6
+             numRuns = 100;
+         case 7
+             %defaul expectancy utility function
+             utilFunStr = 'e';
+         case 8
+             %default delta-learning update function
+             updateFunStr = 'delta';
+         case 9
+             %default trial dependent choice rule
+             choiceRuleFunStr = 't-d';
+     end
  end
  
  %If we have a nonsensical utilFunStr parameter, set the parameter to the
@@ -92,11 +66,30 @@ function evModel(decks, maxNCards, params, numTrials, outFileName, numRuns, ...
  deckExpSave = zeros(numTrials, numDecks);
  totalScoreSave = zeros(numTrials, 1);
  deckPropSave = zeros(numTrials, numDecks);
+ 
+ %Construct simulaterd subject file header string (which gives params used
+ %for run)
+ paramFieldNames = fieldnames(params);
+ subjFileHeaderStr = strcat(paramFieldNames{1}, ':', num2str(params.(paramFieldNames{1})));
+ for i=2:numel(paramFieldNames)
+     subjFileHeaderStr = strcat(subjFileHeaderStr, '\t', paramFieldNames{i}, ':', num2str(params.(paramFieldNames{i})));
+ end
+ 
+ subjFileHeaderStr = strcat(subjFileHeaderStr, '\n');
+ disp(subjFileHeaderStr);
+ 
  for k = 1:numRuns
      deckExp = zeros(1, numDecks);
      totalScore = 0;
+     totalReward = 0;
+     totalPunishment = 0;
      deckProbs = zeros(1, numDecks);
      nCardsSelected = zeros(1, numDecks);
+     
+     outFileFullNameSubjSim = fullfile('sim', strcat(outFileNameSubjSim, num2str(k), '.txt'));
+     %disp(outFileFullNameSubjSim);
+     outFileSubjSim = fopen(outFileFullNameSubjSim, 'w+');
+     fprintf(outFileSubjSim, subjFileHeaderStr);     
 
      for i = 1:numTrials
          dS = 0;
@@ -106,10 +99,10 @@ function evModel(decks, maxNCards, params, numTrials, outFileName, numRuns, ...
          
          %calculate phi based on number of trials and user supplied (or
          % default) c parameter which
-         if( strcmp(choiceRuleFun, 't-d') )
+         if( strcmp(choiceRuleFunStr, 't-d') )
              params.phi = power((i/10), params.c);
          %trial independent choice rule (Ahn et al., 2008)
-         elseif( strcmp(choiceRuleFun, 't-i') )
+         elseif( strcmp(choiceRuleFunStr, 't-i') )
              params.phi = power(3, params.c) - 1;
          end
          
@@ -135,10 +128,17 @@ function evModel(decks, maxNCards, params, numTrials, outFileName, numRuns, ...
              %Select the deck that was selected
              dS = find(deckNums == 1, 1);
          end
+         
          nCardsSelected(dS) = nCardsSelected(dS) + 1;
+         
+         currReward = decks.reward(dS, nCardsSelected(dS));
+         totalReward = currReward + totalReward;
+         
+         currPunish = decks.punish(dS, nCardsSelected(dS));
+         totalPunishment = currPunish + totalPunishment;
+         
          %Update total score and (selected deck) valence
-         totalScore = totalScore + decks.reward(dS, nCardsSelected(dS)) ...
-                       - decks.punish(dS, nCardsSelected(dS));
+         totalScore = totalScore + currReward - currPunish;
          totalScoreSave(i) = totalScoreSave(i) + totalScore;
                  
          %calculate the deck utility (either expectancy or propsect (see
@@ -164,7 +164,7 @@ function evModel(decks, maxNCards, params, numTrials, outFileName, numRuns, ...
              return
          end
                         
-         if( strcamp(updateFunStr, 'delta') )
+         if( strcmp(updateFunStr, 'delta') )
              %Update expentancy values to make deck selection next trial
              % using delta-learning rule
              deckExp(dS) = deckExp(dS) + ...
@@ -179,7 +179,12 @@ function evModel(decks, maxNCards, params, numTrials, outFileName, numRuns, ...
          end
          %Update deck count for proportion calculation
          deckPropSave(i, dS) = deckPropSave(i,dS) + 1;
+         
+         fprintf(outFileSubjSim, '%d\t%.6f\t%.6f\t%d\t%d\t%d\t%d\t%d\n', i, -1, -1, dS, ...
+									 currReward, totalReward, currPunish , totalPunishment);
      end
+     
+     fclose(outFileSubjSim);
  end
 
  totalScoreSave = totalScoreSave / numRuns;

@@ -15,6 +15,7 @@ function TakeABreak(wPtr, serialFile, myPort, maxComponents, eyeStartTime)
 	KbQueueFlush();
     while( 1 )
 		[ isDown fP fR lP lR ] = KbQueueCheck();
+        %disp(isDown)
         if( (isempty(KbName(fP)) || length(find(fP)) ~= 1) && myPort ~= -1 && myPort)
 			InterTrialDataCollect(serialFile, myPort, maxComponents, eyeStartTime);
             continue;

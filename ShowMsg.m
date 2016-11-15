@@ -25,10 +25,10 @@ function [wonTex lostTex] = ShowMsg(wPtr, imageDir, reward, punish, deck, ...
         rewLossStr = num2str(reward);
     end
     
-    OSName = computer;
-    %Dont need this for linux as octave imread parses image as MXNX2 matrix
+    %Check whether we have Octave or Matlab as Octave imread parses image as MXNX2 matrix
     %where one of the 3rd-dimension columns represents the image alpha
-    if( strcmpi(OSName, 'pcwin') || strcmpi(OSName, 'pcwin64') )
+    interpApp = ver('Octave');
+    if( isempty(interpApp) )
         wonImg(:,:,4) = wonAlpha(:,:);
     else
         wonImg(:,:,2) = abs(255-wonImg(:,:,2));
@@ -37,7 +37,8 @@ function [wonTex lostTex] = ShowMsg(wPtr, imageDir, reward, punish, deck, ...
     wonTex = Screen('MakeTexture', wPtr, double(wonImg));
     if (punish ~= 0)
         [lostImg map lostAlpha] = imread(fullfile(imageDir, strcat('Lost', num2str(punish),'.png')), 'PNG');
-        if( strcmpi(OSName, 'pcwin') || strcmpi(OSName, 'pcwin64'))
+        interpApp = ver('Octave');
+        if (isempty(interpApp))
             lostImg(:,:,4) = lostAlpha(:,:);
         else
             lostImg(:,:,2) = abs(255-lostImg(:,:,2));
@@ -45,7 +46,7 @@ function [wonTex lostTex] = ShowMsg(wPtr, imageDir, reward, punish, deck, ...
         lostTex = Screen('MakeTexture', wPtr, double(lostImg));
     end
     
-    if( myPort == -1 )
+    if (myPort == -1)
             rewLossStr = strcat(rewLossStr, '-', num2str(punish));
     end
     
