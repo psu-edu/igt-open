@@ -46,7 +46,7 @@ function [wonTex lostTex] = ShowMsg(wPtr, imageDir, reward, punish, deck, ...
         lostTex = Screen('MakeTexture', wPtr, double(lostImg));
     end
     
-    if (myPort == -1)
+    if (myPort == -1)6
             rewLossStr = strcat(rewLossStr, '-', num2str(punish));
     end
     

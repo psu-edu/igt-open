@@ -1,10 +1,10 @@
 IGT Open
 ==================
-This code was written by Christopher L. Dancy II while he was at Penn State,
+This code was written by Christopher L. Dancy while he was at Penn State,
    University Park working on his PhD in IST (CogSci/AI focus).
    
 ## It is still being maintained and updated with improvements by:
- Christopher L. Dancy II
+ Christopher L. Dancy 
  cld028@bucknell.edu
  Assistant Professor
  Department of Computer Science
@@ -26,8 +26,11 @@ This code assumes you have the psychtoolbox library setup to run w/ Matlab
 This is written originally for a windows system, but should work on both Linux and Mac (If
 you use it and can't get it to work, please let me know and I will try to figure out possible issues). I've tested this on Mac OSX 10.11, Ubuntu LTS (12.04 & 14.04), & Windows 7
 
-If you use this code, please let me know so I can update my records accordingly (and I can give you a proper research
-reference once it is available)
+If you use this code, please let me know so I can update my records accordingly
+
+Use the following reference for this software:
+Dancy, C. L., & Ritter, F. E. (2016). IGT-Open: An open-source, computerized version of the Iowa Gambling Task. Behavior research methods, 1-7.
+
 
 This code is licensed under GNU GPL (V3) <br />
 <img src="http://www.gnu.org/graphics/gplv3-127x51.png" />
