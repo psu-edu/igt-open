@@ -1,8 +1,8 @@
 %%****
-	 %This code was written by Christopher L. Dancy II while he was at Penn State,
+	 %This code was written by Christopher L. Dancy while he was at Penn State,
 	 %University Park working on his PhD in IST (CogSci/AI focus).
 
-	 %Copyright 2016 Christopher L. Dancy II
+	 %Copyright 2016 Christopher L. Dancy
 %		This program is free software: you can redistribute it and/or modify
 %		 it under the terms of the GNU General Public License as published by
 %		 the Free Software Foundation, either version 3 of the License, or
@@ -305,9 +305,9 @@ function igt_open(group, sid, numTrials, savePath, mORf, penaltyFunStr, igtHomeD
 		if( myPort ~= -1 && myPort )
 				fprintf(serialFile, 'Start: %d %d %d %d %d %.6f - %.6f\n', startTime(1), startTime(2), ...
 						startTime(3), startTime(4), startTime(5), startTime(6), startTimeT);
-		end
-
-
+        end
+        
+        glyphs = ['!', '@', '#', '$', '%', '^', '&', '*', '('];
 		%%%Actual experiment (minus the initial practice) starts here
 		while( trial < (numTrials + 1) ) % iteration of card selection by subject
 
@@ -351,6 +351,7 @@ function igt_open(group, sid, numTrials, savePath, mORf, penaltyFunStr, igtHomeD
 				if(myPort ~= -1)
 						stimBoxParam = ShowStimBox(wPtr, deckParam, imageDir);
 						[selectedDeck, respTime, autoSelect(trial)] = GetResp(decks, myPort);
+                        disp(respTime)
 				else
 						if(~isempty(pnet(modelCommID, 'read', 'noblock', 'view')))
 								pnet(modelCommID, 'read', 'noblock');
@@ -381,31 +382,13 @@ function igt_open(group, sid, numTrials, savePath, mORf, penaltyFunStr, igtHomeD
 				if( strcmpi(selectedDeck, '\') && myPort ~= -1 )
 						Calibrate(wPtr);
 						continue;
-				end
+                end
+                
+                
 
 				%Test for selections from any other number of decks (up to 9)
 				for i = 1:(deckSize)
-						switch i
-								case 1
-										keyGlyphTest = strcat(num2str(i), '!');
-								case 2
-										keyGlyphTest = strcat(num2str(i), '@');
-								case 3
-										keyGlyphTest = strcat(num2str(i), '#');
-								case 4
-										keyGlyphTest = strcat(num2str(i), '$');
-								case 5
-										keyGlyphTest = strcat(num2str(i), '%');
-								case 6
-										keyGlyphTest = strcat(num2str(i), '^');
-								case 7
-										keyGlyphTest = strcat(num2str(i), '&');
-								case 8
-										keyGlyphTest = strcat(num2str(i), '*');
-								case 9
-										keyGlyphTest = strcat(num2str(i), '(');
-						end
-
+                        keyGlyphTest = strcat(num2str(i), glyphs(i));
 						%update decks struct for card selected (& set selectedDeck
 						% variable
 						if( strcmpi(selectedDeck, char(i+96)) || ...
@@ -424,6 +407,9 @@ function igt_open(group, sid, numTrials, savePath, mORf, penaltyFunStr, igtHomeD
 						end
 				end
 				respTimes(trial) = respTime;
+                
+                %Not used anymore, but kept to avoid breaking code, may be
+                % removed in future releases (this will change the output)
 				respTimesGetSecs(trial) = respTime;
 
 				ShowMsg(wPtr, imageDir, current_reward, current_punish, selectedDeck, ...

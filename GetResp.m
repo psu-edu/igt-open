@@ -5,7 +5,8 @@ function [selectedDeck, respTime, randomSelect] = GetResp(decks, myPort, modelCo
     respTime = 0;
     startTime = [];
     tempDeck = [];
-    startRespTime = GetSecs();
+    %startRespTime = GetSecs();
+    glyphs = ['!', '@', '#', '$', '%', '^', '&', '*', '('];
     tic;
     
     if( myPort ~= -1 )
@@ -60,27 +61,10 @@ function [selectedDeck, respTime, randomSelect] = GetResp(decks, myPort, modelCo
             else
                 continue;
             end
+            
+            %Test for selections from any other number of decks (up to 9)
             for i = 1:(size(decks.index, 2))
-                switch i
-                    case 1
-                        keyGlyphTest = strcat(num2str(i), '!');
-                    case 2
-                        keyGlyphTest = strcat(num2str(i), '@');
-                    case 3
-                        keyGlyphTest = strcat(num2str(i), '#');
-                    case 4
-                        keyGlyphTest = strcat(num2str(i), '$');
-                    case 5
-                        keyGlyphTest = strcat(num2str(i), '%');
-                    case 6
-                        keyGlyphTest = strcat(num2str(i), '^');
-                    case 7
-                        keyGlyphTest = strcat(num2str(i), '&');
-                    case 8
-                        keyGlyphTest = strcat(num2str(i), '*');
-                    case 9
-                        keyGlyphTest = strcat(num2str(i), '(');
-                end
+                keyGlyphTest = strcat(num2str(i), glyphs(i));
                 if( strcmpi(tempDeck, num2str(i)) || ...
                      strcmpi(tempDeck, char(i+96)) || ...
                      strcmpi(tempDeck, keyGlyphTest) )
@@ -98,7 +82,7 @@ function [selectedDeck, respTime, randomSelect] = GetResp(decks, myPort, modelCo
         breakOutter = 0;
         while( respTime < 3.5 )
             [ keyIsDown, fP, fR, lP, lR ] = KbQueueCheck();
-            %respTime = toc
+            respTime = toc;
             if( isempty(KbName(fP)) || length(find(fP)) ~= 1)
                 continue;
             end
@@ -106,26 +90,7 @@ function [selectedDeck, respTime, randomSelect] = GetResp(decks, myPort, modelCo
             if( keyIsDown )
                 %Get key values for any other number of decks (up to 9)
                 for i = 1:(size(decks.index, 2))
-                    switch i
-                        case 1
-                            keyGlyphTest = strcat(num2str(i), '!');
-                        case 2
-                            keyGlyphTest = strcat(num2str(i), '@');
-                        case 3
-                            keyGlyphTest = strcat(num2str(i), '#');
-                        case 4
-                            keyGlyphTest = strcat(num2str(i), '$');
-                        case 5
-                            keyGlyphTest = strcat(num2str(i), '%');
-                        case 6
-                            keyGlyphTest = strcat(num2str(i), '^');
-                        case 7
-                            keyGlyphTest = strcat(num2str(i), '&');
-                        case 8
-                            keyGlyphTest = strcat(num2str(i), '*');
-                        case 9
-                            keyGlyphTest = strcat(num2str(i), '(');
-                    end
+                    keyGlyphTest = strcat(num2str(i), glyphs(i));
 
                     if( strcmpi(KbName(fP), num2str(i)) || ...
                          strcmpi(KbName(fP), char(i+96)) || ...
