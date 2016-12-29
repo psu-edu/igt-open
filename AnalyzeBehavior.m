@@ -17,7 +17,7 @@ function retVal = AnalyzeBehavior(wildCard, dirName, numBlocks)
             continue;
         end
         
-        if(strcmpi(files(i).name(1), 'm'))
+        if (strcmpi(files(i).name(1), 'm'))
             sex = 1;
         else
             sex = 2;
@@ -55,7 +55,8 @@ function retVal = AnalyzeBehavior(wildCard, dirName, numBlocks)
         firstDeck = 0;
         
         for j=1:numBlocks
-            if( numel(tempCountSkipArr) <= 80 )
+            
+            if (numel(tempCountSkipArr) <= 80)
                 continue;
             end
             
@@ -106,7 +107,8 @@ function retVal = AnalyzeBehavior(wildCard, dirName, numBlocks)
             %Also get counts of deck selections after receiving a loss or
             %gain
             for k=1:numel(tempSel)
-                if( k+1 <= numel(tempSel) )
+                
+                if (k+1 <= numel(tempSel))
                     currDeck = tempSel(k);
                     
                     %get participant's first deck selection
@@ -114,11 +116,11 @@ function retVal = AnalyzeBehavior(wildCard, dirName, numBlocks)
                         firstDeck = currDeck;
                     end
                     
-                    if( currDeck ~= tempSel(k+1))
+                    if (currDeck ~= tempSel(k+1))
                         aRateABCD = aRateABCD + 1;
                         
-                        if( tempTrialMon(k) > 0 )
-                            if( currDeck > 2 )
+                        if (tempTrialMon(k) > 0)
+                            if (currDeck > 2)
                                 switch tempSel(k+1)
                                     case 1
                                         aCountAfterWinGood = aCountAfterWinGood + 1;
@@ -142,7 +144,8 @@ function retVal = AnalyzeBehavior(wildCard, dirName, numBlocks)
                                 end
                             end
                         else
-                            if( currDeck > 2 )
+                            
+                            if (currDeck > 2)
                                 switch tempSel(k+1)
                                     case 1
                                         aCountAfterLossGood = aCountAfterLossGood + 1;
@@ -168,7 +171,8 @@ function retVal = AnalyzeBehavior(wildCard, dirName, numBlocks)
                         end
                         
                     else
-                        if( tempTrialMon(k) > 0 )
+                        
+                        if (tempTrialMon(k) > 0)
                             switch currDeck
                                 case 1
                                     aRepeatAfterWin = aRepeatAfterWin + 1;
@@ -195,12 +199,12 @@ function retVal = AnalyzeBehavior(wildCard, dirName, numBlocks)
                         end
                     end
                     
-                    if( currDeck <= 2 && tempSel(k+1) > 2 )
+                    if (currDeck <= 2 && tempSel(k+1) > 2)
                         aRateBadGood = aRateBadGood + 1;
-                    elseif( currDeck > 2 && tempSel(k+1) <= 2 )
+                    elseif (currDeck > 2 && tempSel(k+1) <= 2)
                         aRateGoodBad = aRateGoodBad + 1;
-                    elseif( currDeck > 2 && tempSel(k+1) > 2 || ...
-                            currDeck <= 2 && tempSel(k+1) <= 2 )
+                    elseif (currDeck > 2 && tempSel(k+1) > 2 || ...
+                            currDeck <= 2 && tempSel(k+1) <= 2)
                         aRateWithin = aRateWithin + 1;
                     end
                 end
@@ -276,8 +280,8 @@ function retVal = AnalyzeBehavior(wildCard, dirName, numBlocks)
             numel(tempSel(tempTrialMon > 0 & tempSel == 2))
             numel(tempSel(tempTrialMon <= 0 & tempSel == 2))
             
-            %retVal = {'sid', 'group', 'sex', 'block',  'A Response Time', 'B Response Time', ...
-        %'C Response Time', 'D Response Time', 'A', 'B', 'C', 'D'};
+            %retVal = {'sid', 'group', 'sex', 'block',  'A.Response.Time', 'B.Response.Time', ...
+            %'C.Response.Time', 'D.Response.Time', 'A', 'B', 'C', 'D'};
             
             retVal = [retVal; {str2double(files(i).name(5:end-4)) str2double(files(i).name(3)) ...
                 sex j d1RespMean d2RespMean d3RespMean d4RespMean goodRespMean badRespMean ...
@@ -298,6 +302,7 @@ function retVal = AnalyzeBehavior(wildCard, dirName, numBlocks)
         fclose(fileID);
     end
     csvwrite('BehTrialsSkipped.csv', skipMat);
+    csvwrite('BehAnalyzed.csv', retVal);
     %Put CSVWrite for behavioral data file here
 end
 

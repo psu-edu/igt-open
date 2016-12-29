@@ -2,10 +2,12 @@ function retVal =  AnalyzeIGT(dType, wildcard, dirName, numBlocks, dir2, wildcar
     switch lower(dType)
         %Give block-based descriptive stats for behavioral data
         case 'beh'
-            if( nargin < 4 )
+            
+            if (nargin < 4)
                numBlocks = 5;
             end
-             retVal = AnalyzeBehavior(wildcard, dirName, numBlocks);
+            
+            retVal = AnalyzeBehavior(wildcard, dirName, numBlocks);
              
         %Temporally aligns EDA data with Behavioral data, separates data
         %into 3 phases (anticipatory, deck, rew/loss), and uses the ledalab

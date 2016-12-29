@@ -1,13 +1,14 @@
-%Expectant Valence model from Stout & Busemeyer 2002
+%Previously Expectant Valence model from Stout & Busemeyer 2002
+% Now also includes Prospect Valence Model from Ahn et al., 2008
 %By Chris Dancy @ Bucknell University
-%For use with IGT-Open software
+%For use with IGT-Open software, but 
 % Input:
 %  utilFunStr is a string meant to represent the utility function that
 %   should be used by model (e for expectancy or p for prospect)
 %  params is a struct that contains all the parameters needed for the given
 %   utility function and updating function
 
-function evModel(decks, maxNCards, params, numTrials, outFileName, ...
+function mathModel(decks, maxNCards, params, numTrials, outFileName, ...
     outFileNameSubjSim, numRuns, utilFunStr, updateFunStr, choiceRuleFunStr)
 
  %Make sure we have the required params
@@ -98,7 +99,7 @@ function evModel(decks, maxNCards, params, numTrials, outFileName, ...
          deckExpSave(i,:) = deckExpSave(i,:) + deckExp;
          
          %calculate phi based on number of trials and user supplied (or
-         % default) c parameter which
+         % default) c parameter which (trial-dependent rule)
          if( strcmp(choiceRuleFunStr, 't-d') )
              params.phi = power((i/10), params.c);
          %trial independent choice rule (Ahn et al., 2008)
@@ -112,7 +113,7 @@ function evModel(decks, maxNCards, params, numTrials, outFileName, ...
              % manually set the probability to a very low value to decrease the
              % chances of selection (or multiple selections)
              if( nCardsSelected(j) == maxNCards )
-                deckProbs(j) = 0.000001;
+                deckProbs(j) = 0.00000001;
              else
                 deckProbs(j) = exp(deckExp(j) * params.phi);
              end
@@ -142,19 +143,19 @@ function evModel(decks, maxNCards, params, numTrials, outFileName, ...
          totalScoreSave(i) = totalScoreSave(i) + totalScore;
                  
          %calculate the deck utility (either expectancy or propsect (see
-         % Ahn et. al., 2008)
+         % Ahn et. al., 2008))
          if( strcmp(utilFunStr, 'e') )
             %Deck utility using expectancy function
             deckUtil  = (1 - params.uWeight) * decks.reward(dS, nCardsSelected(dS)) ...
                             - (params.uWeight) * decks.punish(dS, nCardsSelected(dS));
-         elseif( strcmp(utilFunStr, 'p') )
+         elseif (strcmp(utilFunStr, 'p'))
             netGain = (decks.reward(dS, nCardsSelected(dS)) - decks.punish(dS, nCardsSelected(dS)));
             %The prospect utility function is piecewise, where the
-            %function/equation is dependent upon whether we have a net gain
+            % function/equation is dependent upon whether we have a net gain
             % or net loss
             % pAlpha is the prospective utility function alpha (e.g., see
             % Ahn et. al, 2008)
-            if( netGain >= 0 )
+            if (netGain >= 0)
                 deckUtil = power(netGain, params.pAlpha);
             else
                 deckUtil = params.lossAversion * power(abs(netGain), params.pAlpha);
