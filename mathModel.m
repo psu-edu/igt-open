@@ -7,8 +7,11 @@
 %   should be used by model (e for expectancy or p for prospect)
 %  params is a struct that contains all the parameters needed for the given
 %   utility function and updating function
+% Output:
+%  blocks is a 2d array that gives the proportions of deck choices for each 
+%   block (1 row per block; 1 block for each 20 trials)
 
-function mathModel(decks, maxNCards, params, numTrials, outFileName, ...
+function blocks = mathModel(decks, maxNCards, params, numTrials, outFileName, ...
     outFileNameSubjSim, numRuns, utilFunStr, updateFunStr, choiceRuleFunStr)
 
  %Make sure we have the required params
@@ -86,6 +89,8 @@ function mathModel(decks, maxNCards, params, numTrials, outFileName, ...
      totalPunishment = 0;
      deckProbs = zeros(1, numDecks);
      nCardsSelected = zeros(1, numDecks);
+     blocks = zeros(numTrials/20, numDecks);
+     blocksRaw = zeros(numTrials/20, numDecks);
      
      outFileFullNameSubjSim = fullfile('sim', strcat(outFileNameSubjSim, num2str(k), '.txt'));
      %disp(outFileFullNameSubjSim);
@@ -100,7 +105,7 @@ function mathModel(decks, maxNCards, params, numTrials, outFileName, ...
          
          %calculate phi based on number of trials and user supplied (or
          % default) c parameter which (trial-dependent rule)
-         if( strcmp(choiceRuleFunStr, 't-d') )
+         if (strcmp(choiceRuleFunStr, 't-d'))
              params.phi = power((i/10), params.c);
          %trial independent choice rule (Ahn et al., 2008)
          elseif( strcmp(choiceRuleFunStr, 't-i') )
@@ -112,8 +117,8 @@ function mathModel(decks, maxNCards, params, numTrials, outFileName, ...
              %If we've selected the maximum number of cards from jth deck,
              % manually set the probability to a very low value to decrease the
              % chances of selection (or multiple selections)
-             if( nCardsSelected(j) == maxNCards )
-                deckProbs(j) = 0.00000001;
+             if (nCardsSelected(j) == maxNCards)
+                deckProbs(j) = 0.0000000001;
              else
                 deckProbs(j) = exp(deckExp(j) * params.phi);
              end
@@ -121,8 +126,8 @@ function mathModel(decks, maxNCards, params, numTrials, outFileName, ...
          %Normalize probabilities (i.e., define the denominator and use)
          deckProbs = deckProbs / sum(deckProbs);
 
-         %Find the deck selection (dS) based on the multinomial distribution defined
-         % by deck probabilities.
+         %Find the deck selection (dS) based on the multinomial 
+         % distribution defined by deck probabilities.
          while( dS == 0 || nCardsSelected(dS) == maxNCards )
              deckNums = mnrnd(1, deckProbs);
 
@@ -144,7 +149,7 @@ function mathModel(decks, maxNCards, params, numTrials, outFileName, ...
                  
          %calculate the deck utility (either expectancy or propsect (see
          % Ahn et. al., 2008))
-         if( strcmp(utilFunStr, 'e') )
+         if (strcmp(utilFunStr, 'e'))
             %Deck utility using expectancy function
             deckUtil  = (1 - params.uWeight) * decks.reward(dS, nCardsSelected(dS)) ...
                             - (params.uWeight) * decks.punish(dS, nCardsSelected(dS));
@@ -165,12 +170,12 @@ function mathModel(decks, maxNCards, params, numTrials, outFileName, ...
              return
          end
                         
-         if( strcmp(updateFunStr, 'delta') )
+         if (strcmp(updateFunStr, 'delta'))
              %Update expentancy values to make deck selection next trial
              % using delta-learning rule
              deckExp(dS) = deckExp(dS) + ...
                             params.alpha * (deckUtil - deckExp(dS));
-         elseif( strcmp(updateFunStr, 'decay') )
+         elseif (strcmp(updateFunStr, 'decay'))
              %Update expentancy values to make deck selection next trial
              % using decay-reinforcement rule
              deckExp(ds) = params.alpha * deckExp(ds) + deckUtil;
@@ -178,8 +183,9 @@ function mathModel(decks, maxNCards, params, numTrials, outFileName, ...
              disp('Invalid update (utility learning) function string, exiting...');
              return
          end
+         %dS
          %Update deck count for proportion calculation
-         deckPropSave(i, dS) = deckPropSave(i,dS) + 1;
+         deckPropSave(i,dS) = deckPropSave(i,dS) + 1;
          
          fprintf(outFileSubjSim, '%d\t%.6f\t%.6f\t%d\t%d\t%d\t%d\t%d\n', i, -1, -1, dS, ...
 									 currReward, totalReward, currPunish , totalPunishment);
@@ -192,6 +198,27 @@ function mathModel(decks, maxNCards, params, numTrials, outFileName, ...
  
  %write results to file
  for i = 1:numTrials
+     %Used for our output (blocks)
+     if (mod(i,20) == 0)
+         blockNum = i / 20;
+         block = zeros(1,numDecks);
+         blockRaw = zeros(1,numDecks);
+         for j = 1:numDecks
+            block(j) = sum(deckPropSave((i-19):i,j)) ...
+                       / sum(sum(deckPropSave((i-19):i,:)));
+            blockRaw(j) = sum(deckPropSave((i-19):i,j));
+         end
+
+         if (sum(block) > 1)
+             disp('PROBLEM')
+             break;
+         end
+         blocks(blockNum,:) = block;
+         blocksRaw(blockNum,:) = blockRaw;
+     end
+ end
+ 
+ for i = 1:numTrials
      fprintf(outFile, '%i,%4.3f', i, totalScoreSave(i));
      deckPropSave(i,:) = deckPropSave(i,:) / sum(deckPropSave(i,:));
      deckExpSave(i,:) = deckExpSave(i,:) / numRuns;
@@ -201,5 +228,7 @@ function mathModel(decks, maxNCards, params, numTrials, outFileName, ...
      end
      fprintf(outFile, '\r\n');
  end
+ 
  fclose(outFile);
 end
+
