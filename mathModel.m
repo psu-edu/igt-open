@@ -19,31 +19,31 @@ function blocks = mathModel(decks, maxNCards, params, numTrials, outFileName, ..
      switch i
          %Default for input
          case 0
-             [maxNCards, decks] = PenaltyDist();
+             %default trial dependent choice rule
+             choiceRuleFunStr = 't-d';           
          case 1
-             maxNCards = 40;
+             %default delta-learning update function
+             updateFunStr = 'delta';             
          case 2
+             %defaul expectancy utility function
+             utilFunStr = 'e';
+         case 3
+             numRuns = 100;
+         case 4
+             outFileNameSubjSim = 'subjSimModelOut';
+         case 5
+             outFileName = 'simModelOut.csv';
+         case 6
+             numTrials = 100;
+         case 7
              %default parameters for expectancy, delta/decay, & e functions
              params.c = 0.32;
              params.uWeight = 0.35;
              params.alpha = 0.34;
-         case 3
-             numTrials = 100;
-         case 4
-             outFileName = 'simModelOut.csv';
-         case 5
-             outFileNameSubjSim = 'subjSimModelOut';
-         case 6
-             numRuns = 100;
-         case 7
-             %defaul expectancy utility function
-             utilFunStr = 'e';
          case 8
-             %default delta-learning update function
-             updateFunStr = 'delta';
+             maxNCards = 40;
          case 9
-             %default trial dependent choice rule
-             choiceRuleFunStr = 't-d';
+             [maxNCards, decks] = PenaltyDist();
      end
  end
  
