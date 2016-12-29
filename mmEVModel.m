@@ -10,12 +10,15 @@
 %   FOR EVModel
 %    'c' - 'Sensitivity' parameter (the higher, the more deterministic)
 %    'weight' - 'Attention to loss' parameter
-%    'a' - updating or recency parameter
+%    'a' - updating or recency parameter (this is currently alpha in the
+%      actual mathModel file)
 %   FOR PVModel
 %    'c' - 'Sensitivity' parameter (the higher, the more deterministic)
 %    'lambda' - 'Loss aversion' parameter
-%    'alpha' - controls shape of utility function
-%    'a' - updating or recency parameter
+%    'alpha' - controls shape of utility function (this is currently pAlpha
+%      in the actual mathModel file)
+%    'a' - updating or recency parameter (this is currently alpha in the
+%      actual mathModel file)
 
 % This function is for use w/ the exptance valence model (and the params represent that).
 function dvMap = mmEVModel(obj,inputMap) 
@@ -27,33 +30,33 @@ function dvMap = mmEVModel(obj,inputMap)
     % IMPORTANT: The formal arguments here must match the IV names specified during job submission exactly, 
  
     iv1 = values(inputMap,cellstr('updateChoice'));
-    iv1num = str2num(iv1{1});
+    iv1Num = str2num(iv1{1});
          
     iv2 = values(inputMap,cellstr('c'));
-    iv2num = str2num(iv2{1});
+    iv2Num = str2num(iv2{1});
     
     iv3 = values(inputMap,cellstr('weight'));
-    iv3num = str2num(iv2{1});
+    iv3Num = str2num(iv3{1});
     
     iv4 = values(inputMap,cellstr('a'));
-    iv4num = str2num(iv2{1});
+    iv4Num = str2num(iv4{1});
  
     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
     % Step 2: Initialize DVs
     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-     
-    % Absence of any DVs will result in a failure, so you may want to initialize the values.
-    % Here I initialize the value of each DV to -10000, because for this model it's a clear indicator 
-    % that the DV has not been calculated yet 
-    summation = -10000;
-    div = -10000;
+    
+    numTrials = 100;
+    blocks = zeros(numTrials/20, numDecks);
+    params = struct();
+    params.c = iv2Num;
+    params.uWeight = iv3Num;
+    params.alpha = iv4Num;
  
     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
     % Step 3: Calculate DVs
     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
- 
-    summation = iv1num+iv2num;
-    div = iv1num/iv2num;
+    [maxNCards, decks] = PenaltyDist();
+    blocks = mathModel(decks, maxNCards, params, 100, 1000);
  
     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
     % Step 3: Store DVs in a container map
