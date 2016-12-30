@@ -1,7 +1,10 @@
 %Previously Expectant Valence model from Stout & Busemeyer 2002
 % Now also includes Prospect Valence Model from Ahn et al., 2008
 %By Chris Dancy @ Bucknell University
-%For use with IGT-Open software, but 
+%For use with IGT-Open software, but only strictly needs some of the
+% functions
+% This version is optimized for MindModeling (e.g., doesn't have file
+%  output functionality
 % Input:
 %  utilFunStr is a string meant to represent the utility function that
 %   should be used by model (e for expectancy or p for prospect)
@@ -11,39 +14,35 @@
 %  blocks is a 2d array that gives the proportions of deck choices for each 
 %   block (1 row per block; 1 block for each 20 trials)
 
-function blocks = mathModel(decks, maxNCards, params, numTrials, outFileName, ...
-    outFileNameSubjSim, numRuns, utilFunStr, updateFunStr, choiceRuleFunStr)
+function blocks = mathModel(decks, maxNCards, params, numTrials, numRuns,...
+                            utilFunStr, updateFunStr, choiceRuleFunStr)
 
  %Make sure we have the required params
- for i = (9-nargin):-1:0
+ for i = (7-nargin):-1:0
      switch i
          %Default for input
          case 0
-             [maxNCards, decks] = PenaltyDist();
+             %default trial dependent choice rule
+             choiceRuleFunStr = 't-d';           
          case 1
-             maxNCards = 40;
+             %default delta-learning update function
+             updateFunStr = 'delta';             
          case 2
+             %defaul expectancy utility function
+             utilFunStr = 'e';
+         case 3
+             numRuns = 100;
+         case 4
+             numTrials = 100;
+         case 5
              %default parameters for expectancy, delta/decay, & e functions
              params.c = 0.32;
              params.uWeight = 0.35;
              params.alpha = 0.34;
-         case 3
-             numTrials = 100;
-         case 4
-             outFileName = 'simModelOut.csv';
-         case 5
-             outFileNameSubjSim = 'subjSimModelOut';
          case 6
-             numRuns = 100;
+             maxNCards = 40;
          case 7
-             %defaul expectancy utility function
-             utilFunStr = 'e';
-         case 8
-             %default delta-learning update function
-             updateFunStr = 'delta';
-         case 9
-             %default trial dependent choice rule
-             choiceRuleFunStr = 't-d';
+             [maxNCards, decks] = PenaltyDist();
      end
  end
  
@@ -52,35 +51,23 @@ function blocks = mathModel(decks, maxNCards, params, numTrials, outFileName, ..
  if(~strcmp(utilFunStr, 'e') && ~strcmp(utilFunStr, 'p'))
      utilFunStr = 'e';
  end
-
- numDecks = size(decks.index, 2);
- outFile = fopen(outFileName, 'a+');
  
- %Print header for output file
- fprintf(outFile, strcat('---evModel Function output made on: ', ...
-                            datestr(now), '---\r\n')); 
-               
- fprintf(outFile, strcat('Trial,Average Total Score'));
- for i = 1:numDecks
-    fprintf(outFile, strcat( ',Deck ', num2str(i), ' Proportion', ...
-                             ',Avg Deck ', num2str(i), ' Expectancy'));
+  %If we have a nonsensical delta learning parameter, set the parameter to
+  % the default
+ if(~strcmp(updateFunStr, 'delta') && ~strcmp(updateFunStr, 'decay'))
+     utilFunStr = 'delta';
  end
  
- fprintf(outFile, '\r\n');
+  %If we have a nonsensical utilFunStr parameter, set the parameter to the
+ % default
+ if(~strcmp(choiceRuleFunStr, 't-d') && ~strcmp(choiceRuleFunStr, 't-i'))
+     utilFunStr = 't-d';
+ end
+
+ numDecks = size(decks.index, 2);
  deckExpSave = zeros(numTrials, numDecks);
  totalScoreSave = zeros(numTrials, 1);
  deckPropSave = zeros(numTrials, numDecks);
- 
- %Construct simulaterd subject file header string (which gives params used
- %for run)
- paramFieldNames = fieldnames(params);
- subjFileHeaderStr = strcat(paramFieldNames{1}, ':', num2str(params.(paramFieldNames{1})));
- for i=2:numel(paramFieldNames)
-     subjFileHeaderStr = strcat(subjFileHeaderStr, '\t', paramFieldNames{i}, ':', num2str(params.(paramFieldNames{i})));
- end
- 
- subjFileHeaderStr = strcat(subjFileHeaderStr, '\n');
- disp(subjFileHeaderStr);
  
  for k = 1:numRuns
      deckExp = zeros(1, numDecks);
@@ -90,12 +77,6 @@ function blocks = mathModel(decks, maxNCards, params, numTrials, outFileName, ..
      deckProbs = zeros(1, numDecks);
      nCardsSelected = zeros(1, numDecks);
      blocks = zeros(numTrials/20, numDecks);
-     blocksRaw = zeros(numTrials/20, numDecks);
-     
-     outFileFullNameSubjSim = fullfile('sim', strcat(outFileNameSubjSim, num2str(k), '.txt'));
-     %disp(outFileFullNameSubjSim);
-     outFileSubjSim = fopen(outFileFullNameSubjSim, 'w+');
-     fprintf(outFileSubjSim, subjFileHeaderStr);     
 
      for i = 1:numTrials
          dS = 0;
@@ -163,7 +144,7 @@ function blocks = mathModel(decks, maxNCards, params, numTrials, outFileName, ..
             if (netGain >= 0)
                 deckUtil = power(netGain, params.pAlpha);
             else
-                deckUtil = params.lossAversion * power(abs(netGain), params.pAlpha);
+                deckUtil = params.lambda * power(abs(netGain), params.pAlpha);
             end
          else
              disp('Invalid utility function string, exiting...');
@@ -178,23 +159,23 @@ function blocks = mathModel(decks, maxNCards, params, numTrials, outFileName, ..
          elseif (strcmp(updateFunStr, 'decay'))
              %Update expentancy values to make deck selection next trial
              % using decay-reinforcement rule
-             deckExp(ds) = params.alpha * deckExp(ds) + deckUtil;
+             for j=1:numDecks
+                 %Always decay the expectancy, but only add the utility if
+                 % we've actually selected that deck
+                 deckExp(j) = params.alpha * deckExp(j);
+                 if (j == ds)
+                    deckExp(j) = deckExp(j) + deckUtil;
+                 end
+             end
          else
              disp('Invalid update (utility learning) function string, exiting...');
              return
          end
-         %dS
          %Update deck count for proportion calculation
          deckPropSave(i,dS) = deckPropSave(i,dS) + 1;
-         
-         fprintf(outFileSubjSim, '%d\t%.6f\t%.6f\t%d\t%d\t%d\t%d\t%d\n', i, -1, -1, dS, ...
-									 currReward, totalReward, currPunish , totalPunishment);
      end
      
-     fclose(outFileSubjSim);
  end
-
- totalScoreSave = totalScoreSave / numRuns;
  
  %write results to file
  for i = 1:numTrials
@@ -202,34 +183,12 @@ function blocks = mathModel(decks, maxNCards, params, numTrials, outFileName, ..
      if (mod(i,20) == 0)
          blockNum = i / 20;
          block = zeros(1,numDecks);
-         blockRaw = zeros(1,numDecks);
          for j = 1:numDecks
             block(j) = sum(deckPropSave((i-19):i,j)) ...
                        / sum(sum(deckPropSave((i-19):i,:)));
-            blockRaw(j) = sum(deckPropSave((i-19):i,j));
-         end
-
-         if (sum(block) > 1)
-             disp('PROBLEM')
-             break;
          end
          blocks(blockNum,:) = block;
-         blocksRaw(blockNum,:) = blockRaw;
      end
-     blocksRaw
-     fprintf(outFile, '%i,%4.3f', i, totalScoreSave(i));
-     deckPropSave(i,:) = deckPropSave(i,:) / sum(deckPropSave(i,:));
-     deckExpSave(i,:) = deckExpSave(i,:) / numRuns;
-     for j = 1:numDecks
-             fprintf(outFile, ',%3.2f', deckPropSave(i,j));
-             fprintf(outFile, ',%3.2f', deckExpSave(i,j));
-     end
-     fprintf(outFile, '\r\n');
  end
- 
- arrayfun(writeOutputArrays, deckPropSave, deckExpSave, 'outFile', outFile);
- fclose(outFile);
 end
-
-function writeOutputArrays(a
 

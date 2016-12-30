@@ -144,7 +144,7 @@ function blocks = mathModel(decks, maxNCards, params, numTrials, numRuns,...
             if (netGain >= 0)
                 deckUtil = power(netGain, params.pAlpha);
             else
-                deckUtil = params.lossAversion * power(abs(netGain), params.pAlpha);
+                deckUtil = params.lambda * power(abs(netGain), params.pAlpha);
             end
          else
              disp('Invalid utility function string, exiting...');
@@ -159,7 +159,14 @@ function blocks = mathModel(decks, maxNCards, params, numTrials, numRuns,...
          elseif (strcmp(updateFunStr, 'decay'))
              %Update expentancy values to make deck selection next trial
              % using decay-reinforcement rule
-             deckExp(ds) = params.alpha * deckExp(ds) + deckUtil;
+             for j=1:numDecks
+                 %Always decay the expectancy, but only add the utility if
+                 % we've actually selected that deck
+                 deckExp(j) = params.alpha * deckExp(j);
+                 if (j == ds)
+                    deckExp(j) = deckExp(j) + deckUtil;
+                 end
+             end
          else
              disp('Invalid update (utility learning) function string, exiting...');
              return
