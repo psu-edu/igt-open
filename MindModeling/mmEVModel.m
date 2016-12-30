@@ -50,13 +50,13 @@ function dvMap = mmEVModel(obj,inputMap)
     end
          
     iv2 = values(inputMap,cellstr('c'));
-    iv2Num = str2num(iv2{1});
+    iv2Num = str2double(iv2{1});
     
     iv3 = values(inputMap,cellstr('weight'));
-    iv3Num = str2num(iv3{1});
+    iv3Num = str2double(iv3{1});
     
     iv4 = values(inputMap,cellstr('a'));
-    iv4Num = str2num(iv4{1});
+    iv4Num = str2double(iv4{1});
    
     params = struct();
     params.c = iv2Num;

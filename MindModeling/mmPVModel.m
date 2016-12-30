@@ -49,16 +49,16 @@ function dvMap = mmPVModel(obj,inputMap)
     end
          
     iv2 = values(inputMap,cellstr('c'));
-    iv2Num = str2num(iv2{1});
+    iv2Num = str2double(iv2{1});
     
     iv3 = values(inputMap,cellstr('lambda'));
-    iv3Num = str2num(iv3{1});
+    iv3Num = str2double(iv3{1});
     
     iv4 = values(inputMap,cellstr('alpha'));
-    iv4Num = str2num(iv4{1});
+    iv4Num = str2double(iv4{1});
     
     iv5 = values(inputMap,cellstr('a'));
-    iv5Num = str2num(iv5{1});
+    iv5Num = str2double(iv5{1});
    
     params = struct();
     params.c = iv2Num;
