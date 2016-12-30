@@ -32,6 +32,21 @@ function dvMap = mmPVModel(obj,inputMap)
     %This isn't actually used yet, need to update to use!
     iv1 = values(inputMap,cellstr('updateChoice'));
     iv1Num = str2num(iv1{1});
+    
+    switch iv1Num
+        case 1
+            updateFun = 'delta';
+            choiceFun = 't-d';
+        case 2
+            updateFun = 'delta';
+            choiceFun = 't-i';
+        case 3
+            updateFun = 'delta';
+            choiceFun = 't-d';
+        case 4
+            updateFun = 'decay';
+            choiceFun = 't-i';
+    end
          
     iv2 = values(inputMap,cellstr('c'));
     iv2Num = str2num(iv2{1});
@@ -61,7 +76,8 @@ function dvMap = mmPVModel(obj,inputMap)
     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
     [maxNCards, decks] = PenaltyDist();
     numTrials = 100;
-    blocks = mathModel(decks, maxNCards, params, numTrials, 1000);
+    blocks = mathModel(decks, maxNCards, params, numTrials, 1000, ...
+                       'p', updateFun, choiceFun);
  
     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
     % Step 3: Store DVs in a container map

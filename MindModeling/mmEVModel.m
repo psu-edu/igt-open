@@ -5,8 +5,9 @@
 %  inputMap - Contains IVs:
 %   'updateChoice' - should be numbers to represent different
 %    possible combinations of model choices:
-%     ((DELta Update equation OR DECay Update equation) AND 
-%      (trial-dependent choice rule OR trial-independent choice rule)
+%     ((DELta Update equation XOR DECay Update equation) AND 
+%      (trial-dependent choice rule XOR trial-independent choice rule)
+%     1 == DEL&t-d, 2 == DEL&t-i, 3 == DEC&t-d, 4 == DEC&t-i
 %   FOR EVModel
 %    'c' - 'Sensitivity' parameter (the higher, the more deterministic)
 %    'weight' - 'Attention to loss' parameter
@@ -32,6 +33,21 @@ function dvMap = mmEVModel(obj,inputMap)
     %This isn't actually used yet, need to update to use!
     iv1 = values(inputMap,cellstr('updateChoice'));
     iv1Num = str2num(iv1{1});
+    
+    switch iv1Num
+        case 1
+            updateFun = 'delta';
+            choiceFun = 't-d';
+        case 2
+            updateFun = 'delta';
+            choiceFun = 't-i';
+        case 3
+            updateFun = 'delta';
+            choiceFun = 't-d';
+        case 4
+            updateFun = 'decay';
+            choiceFun = 't-i';
+    end
          
     iv2 = values(inputMap,cellstr('c'));
     iv2Num = str2num(iv2{1});
@@ -57,7 +73,8 @@ function dvMap = mmEVModel(obj,inputMap)
     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
     [maxNCards, decks] = PenaltyDist();
     numTrials = 100;
-    blocks = mathModel(decks, maxNCards, params, numTrials, 1000);
+    blocks = mathModel(decks, maxNCards, params, numTrials, 1000, ...
+                       'e', updateFun, choiceFun);
  
     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
     % Step 3: Store DVs in a container map
