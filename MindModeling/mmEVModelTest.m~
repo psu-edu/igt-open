@@ -1,0 +1,14 @@
+function mmEVModelTest( input_args )
+%MMEVMODELTEST: Small function to test parameter space (albeit on limited
+%runs)
+% by Christopher L. Dancy, christopher.dancy@bucknell.edu, Bucknell
+%  University
+
+ % Loop for updateChoice
+ for i = 1:4
+     for j=
+ end
+
+
+end
+

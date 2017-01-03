@@ -57,6 +57,20 @@ function dvMap = mmEVModel(obj,inputMap)
     
     iv4 = values(inputMap,cellstr('a'));
     iv4Num = str2double(iv4{1});
+    
+    try
+        numTrials = values(inputMap, cellstr('nT'));
+        numTrials = str2double(numTrials{1});
+    catch
+        numTrials = 100;
+    end
+    
+    try
+        numRuns = values(inputMap, cellstr('nR'));
+        numRuns = str2double(numRuns{1});
+    catch
+        numRuns = 1000;
+    end
    
     params = struct();
     params.c = iv2Num;
@@ -72,8 +86,7 @@ function dvMap = mmEVModel(obj,inputMap)
     % Step 3: Calculate DVs
     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
     [maxNCards, decks] = PenaltyDist();
-    numTrials = 100;
-    blocks = mathModel(decks, maxNCards, params, numTrials, 1000, ...
+    blocks = mathModel(decks, maxNCards, params, numTrials, numRuns, ...
                        'e', updateFun, choiceFun);
  
     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
