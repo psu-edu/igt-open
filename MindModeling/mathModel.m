@@ -31,7 +31,7 @@ function blocks = mathModel(decks, maxNCards, params, numTrials, numRuns,...
              %defaul expectancy utility function
              utilFunStr = 'e';
          case 3
-             numRuns = 100;
+             numRuns = 2;
          case 4
              numTrials = 100;
          case 5
@@ -45,6 +45,8 @@ function blocks = mathModel(decks, maxNCards, params, numTrials, numRuns,...
              [maxNCards, decks] = PenaltyDist();
      end
  end
+ 
+ numProblems = 0;
  
  %If we have a nonsensical utilFunStr parameter, set the parameter to the
  % default
@@ -70,7 +72,7 @@ function blocks = mathModel(decks, maxNCards, params, numTrials, numRuns,...
  deckPropSave = zeros(numTrials, numDecks);
  
  for k = 1:numRuns
-     deckExp = zeros(1, numDecks);
+     deckExp = ones(1, numDecks);
      totalScore = 0;
      totalReward = 0;
      totalPunishment = 0;
@@ -91,7 +93,7 @@ function blocks = mathModel(decks, maxNCards, params, numTrials, numRuns,...
          %trial independent choice rule (Ahn et al., 2008)
          elseif( strcmp(choiceRuleFunStr, 't-i') )
              params.phi = power(3, params.c) - 1;
-             disp(strcat(num2str(i), ' , ', num2str(params.c), ' , ', num2str(params.phi)));
+             %disp(strcat(num2str(i), ' , ', num2str(params.c), ' , ', num2str(params.phi)));
          end
          
          for j = 1:numDecks
@@ -99,49 +101,37 @@ function blocks = mathModel(decks, maxNCards, params, numTrials, numRuns,...
              %If we've selected the maximum number of cards from jth deck,
              % manually set the probability to a very low value to decrease the
              % chances of selection (or multiple selections)
-             if (nCardsSelected(j) == maxNCards)
+             if (nCardsSelected(j) >= maxNCards)
                 deckProbs(j) = 0;
              else
                 deckProbs(j) = deckExp(j) * params.phi;
              end
          end
-         %Normalize probabilities (i.e., define the denominator and use)
-         % If we have an infinite value, we need to use some math &
-         %  heuristics to get probabilities (e.g., 1/inf ~ 0 or
-         %  e^700/(e^2+e+e^700) ~ 1)
-         if (any(isinf(exp(deckProbs))))
-             tempDeckProbs = deckProbs;
-             for j=1:numDecks
-                if (nCardsSelected(j) >= maxNCards)
-                    tempDeckProbs(j) = 0;
-                else
-                    numeratorProb = deckProbs(j);
-                    denominatorSum = 0;
-                    for l=1:numDecks
-                        if (nCardsSelected(l) < maxNCards)
-                            denominatorSum = denominatorSum ...
-                                         + exp(numeratorProb-deckProbs(l));
-                        end
-                    end
-                    tempDeckProbs(j) = 1 / denominatorSum
-                    deckProbs
-                end
-             end
-             deckProbs = tempDeckProbs;
+         
+         %Get all the probabilities that are 0 (logical vector)
+         deck0Prob = deckProbs == 0;
+         %Normalize probabilities
+         % To normalize, we use the following eqn
+         % deckProb = e^(deckProb-(highest deckProb))
+         %            / sum(e^(deckProbs-(highest deckProb)))
+         % If we have a probability vector that contains at least 1
+         % non-zero, we normalize the non-zero indices (& keep 0s the same)
+         if( any(~deck0Prob) )
+             deckProbs(~deck0Prob) = exp(deckProbs(~deck0Prob) ...
+                 - max(deckProbs(~deck0Prob))) ...
+                 / sum(exp(deckProbs(~deck0Prob) ...
+                 - max(deckProbs(~deck0Prob))));
          else
-             deckProbs = exp(deckProbs) / sum(exp(deckProbs));
+             deckProbs = exp(deckProbs ...
+                 - max(deckProbs)) ...
+                 / sum(exp(deckProbs ...
+                 - max(deckProbs)));
          end
-         %Find the deck selection (dS) based on the multinomial 
-         % distribution defined by deck probabilities.
-         %disp(dS);
-         %disp(nCardsSelected);
-         %dS == 0 || nCardsSelected(dS) == maxNCards
          while ((dS == 0) || (nCardsSelected(dS) >= maxNCards))
              deckNums = mnrnd(1, deckProbs);
         
              %Select the deck that was selected
              dS = find(deckNums == 1, 1);
-             disp(numel(nCardsSelected(dS)));
          end
          
          nCardsSelected(dS) = nCardsSelected(dS) + 1;
@@ -191,7 +181,7 @@ function blocks = mathModel(decks, maxNCards, params, numTrials, numRuns,...
                  %Always decay the expectancy, but only add the utility if
                  % we've actually selected that deck
                  deckExp(j) = params.alpha * deckExp(j);
-                 if (j == ds)
+                 if (j == dS)
                     deckExp(j) = deckExp(j) + deckUtil;
                  end
              end
