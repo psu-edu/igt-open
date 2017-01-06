@@ -46,8 +46,6 @@ function blocks = mathModel(decks, maxNCards, params, numTrials, numRuns,...
      end
  end
  
- numProblems = 0;
- 
  %If we have a nonsensical utilFunStr parameter, set the parameter to the
  % default
  if(~strcmp(utilFunStr, 'e') && ~strcmp(utilFunStr, 'p'))
@@ -67,24 +65,16 @@ function blocks = mathModel(decks, maxNCards, params, numTrials, numRuns,...
  end
 
  numDecks = size(decks.index, 2);
- deckExpSave = zeros(numTrials, numDecks);
- totalScoreSave = zeros(numTrials, 1);
  deckPropSave = zeros(numTrials, numDecks);
  
  for k = 1:numRuns
      deckExp = ones(1, numDecks);
-     totalScore = 0;
-     totalReward = 0;
-     totalPunishment = 0;
      deckProbs = zeros(1, numDecks);
      nCardsSelected = zeros(1, numDecks);
      blocks = zeros(numTrials/20, numDecks);
 
      for i = 1:numTrials
          dS = 0;
-         
-         %Save deck expancies for this trial run
-         deckExpSave(i,:) = deckExpSave(i,:) + deckExp;
          
          %calculate phi based on number of trials and user supplied (or
          % default) c parameter which (trial-dependent rule)
@@ -136,15 +126,6 @@ function blocks = mathModel(decks, maxNCards, params, numTrials, numRuns,...
          
          nCardsSelected(dS) = nCardsSelected(dS) + 1;
          
-         currReward = decks.reward(dS, nCardsSelected(dS));
-         totalReward = currReward + totalReward;
-         
-         currPunish = decks.punish(dS, nCardsSelected(dS));
-         totalPunishment = currPunish + totalPunishment;
-         
-         %Update total score and (selected deck) valence
-         totalScore = totalScore + currReward - currPunish;
-         totalScoreSave(i) = totalScoreSave(i) + totalScore;
                  
          %calculate the deck utility (either expectancy or propsect (see
          % Ahn et. al., 2008))
