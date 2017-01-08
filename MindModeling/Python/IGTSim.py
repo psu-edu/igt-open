@@ -64,10 +64,7 @@ class IGTSim(object):
 
                 util = self.math_model.get_util(rew, punish)
                 self.math_model.update_expectancy(deck_s, util, deck_exp)
-                deck_prop_save["b"+str(j//IGTSim.BLOCK_SIZE)+"-"+str(deck_s)] += 1
-
-        for key in deck_prop_save.keys():
-                deck_prop_save[key] = deck_prop_save[key] / float((num_runs * IGTSim.BLOCK_SIZE))
+                deck_prop_save["b"+str((j//IGTSim.BLOCK_SIZE)+1)+"-"+str(deck_s)] += 1
 
         return (deck_prop_save)
 
@@ -121,12 +118,16 @@ def run_ev(update_choice, c, a, weight):
 
     my_sim = IGTSim(Decks(), EVMathModel("MindModelingRun", c, a, update_fun, \
                                         choice_fun, weight))
+    num_runs = 1000
+    num_trials = 100
 
-    dvs = my_sim.run_sim(100, 1000)
+    dvs = my_sim.run_sim(num_trials, num_runs)
     fixed_dvs = {}
 
     # Convert our DVs to what MindModeling expects
     for key in dvs.keys():
+        #Normalize so we get a proportion for each deck w/ that block
+        dvs[key] = dvs[key] / float((num_runs * IGTSim.BLOCK_SIZE))
         if (str.find(key, "-0") != -1):
             fixed_dvs[str.replace(key, "-0", "A")] = dvs[key]
         elif (str.find(key, "-1") != -1):
@@ -136,9 +137,6 @@ def run_ev(update_choice, c, a, weight):
         elif (str.find(key, "-3") != -1):
             fixed_dvs[str.replace(key, "-3", "D")] = dvs[key]
 
-    # Now simply return the associative array. This will be collected by MindModeling and aggreagated into
-    # a single text file, where each line in the file is a tab-delimited set of columns containing:
-    # IVs, DVs, target information (if using an optimiation technique), and runtime info
     return (fixed_dvs)
 
 def frange(start, stop, step):
