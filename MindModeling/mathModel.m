@@ -31,7 +31,7 @@ function blocks = mathModel(decks, maxNCards, params, numTrials, numRuns,...
              %defaul expectancy utility function
              utilFunStr = 'e';
          case 3
-             numRuns = 2;
+             numRuns = 100;
          case 4
              numTrials = 100;
          case 5
@@ -91,9 +91,7 @@ function blocks = mathModel(decks, maxNCards, params, numTrials, numRuns,...
              %If we've selected the maximum number of cards from jth deck,
              % manually set the probability to a very low value to decrease the
              % chances of selection (or multiple selections)
-             if (nCardsSelected(j) >= maxNCards)
-                deckProbs(j) = 0;
-             else
+             if (nCardsSelected(j) < maxNCards)
                 deckProbs(j) = deckExp(j) * params.phi;
              end
          end

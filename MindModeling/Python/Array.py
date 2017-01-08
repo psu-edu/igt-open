@@ -10,14 +10,17 @@ import ctypes
 class Array:
 
     # Create an array with 'size' elements
-    def __init__( self, size ):
+    def __init__( self, size, zeros=False ):
         assert size > 0, "Array size must be > 0"
         self._size = size
         # Create the array structure using the ctypes module
         PyArrayType = ctypes.py_object * size
         self._elements = PyArrayType()
         # Initialize each element
-        self.clear( None )
+        if(zeros):
+            self.clear(0)
+        else:
+            self.clear( None )
 
     # Return the size of the array
     def __len__( self ):
@@ -70,13 +73,13 @@ Implementation of the Array2D ADT using an Array of Arrays
 """
 class Array2D:
     # Create a 2-D array of size num_rows X num_cols
-    def __init__( self, num_rows, num_cols ):
+    def __init__( self, num_rows, num_cols, zeros=False ):
         # Create a 1-D array to store an array reference for each row
-        self._the_rows = Array( num_rows )
+        self._the_rows = Array( num_rows, zeros )
 
         # Create the 1-D arrays for each rows of the 2-D array
         for i in range( num_rows ):
-            self._the_rows[ i ] = Array( num_cols )
+            self._the_rows[ i ] = Array( num_cols, zeros )
 
     # Return the number of rows in the 2-D array
     def num_rows( self ):
