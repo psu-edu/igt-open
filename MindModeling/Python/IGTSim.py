@@ -45,10 +45,7 @@ class IGTSim(object):
         num_blocks = num_trials//IGTSim.BLOCK_SIZE
         for i in range(num_blocks):
             for j in range(self.decks.get_num_decks()):
-                deck_prop_save["b"+str(i)+"-"+str(j)] = 0
-                deck_prop_save["b"+str(i)+"-"+str(j)] = 0
-                deck_prop_save["b"+str(i)+"-"+str(j)] = 0
-                deck_prop_save["b"+str(i)+"-"+str(j)] = 0
+                deck_prop_save["b"+str(i+1)+"-"+str(j)] = 0
 
         #deck_prop_save = Array2D((num_trials//IGTSim.BLOCK_SIZE), self.decks.get_num_decks(), True)
         for i in range(num_runs):
@@ -142,7 +139,7 @@ def run_ev(update_choice, c, a, weight):
     # Now simply return the associative array. This will be collected by MindModeling and aggreagated into
     # a single text file, where each line in the file is a tab-delimited set of columns containing:
     # IVs, DVs, target information (if using an optimiation technique), and runtime info
-    return fixed_dvs
+    return (fixed_dvs)
 
 def frange(start, stop, step):
     i = start
