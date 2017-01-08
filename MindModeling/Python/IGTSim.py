@@ -131,13 +131,13 @@ def run_ev(update_choice, c, a, weight):
     # Convert our DVs to what MindModeling expects
     for key in dvs.keys():
         if (str.find(key, "-0") != -1):
-            fixed_dvs[str.replace(key, "-0", "a")] = dvs[key]
+            fixed_dvs[str.replace(key, "-0", "A")] = dvs[key]
         elif (str.find(key, "-1") != -1):
-            fixed_dvs[str.replace(key, "-1", "b")] = dvs[key]
+            fixed_dvs[str.replace(key, "-1", "B")] = dvs[key]
         elif (str.find(key, "-2") != -1):
-            fixed_dvs[str.replace(key, "-2", "c")] = dvs[key]
+            fixed_dvs[str.replace(key, "-2", "C")] = dvs[key]
         elif (str.find(key, "-3") != -1):
-            fixed_dvs[str.replace(key, "-3", "d")] = dvs[key]
+            fixed_dvs[str.replace(key, "-3", "D")] = dvs[key]
 
     # Now simply return the associative array. This will be collected by MindModeling and aggreagated into
     # a single text file, where each line in the file is a tab-delimited set of columns containing:
@@ -149,5 +149,3 @@ def frange(start, stop, step):
     while i < stop:
         yield i
         i += step
-
-run_ev(0,0,0,0)
