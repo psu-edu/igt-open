@@ -8,6 +8,7 @@ Function to run Model in MindModeling simulation
 '''
 
 from DeckMathModel import *
+import time
 
 class IGTSim(object):
     ''' class used to run a IGT Simulation w/ a DeckMathModel type object
@@ -118,7 +119,72 @@ def run_ev(update_choice, c, a, weight):
 
     my_sim = IGTSim(Decks(), EVMathModel("MindModelingRun", c, a, update_fun, \
                                         choice_fun, weight))
-    num_runs = 1000
+    num_runs = 100
+    num_trials = 100
+
+    dvs = my_sim.run_sim(num_trials, num_runs)
+    fixed_dvs = {}
+
+    # Convert our DVs to what MindModeling expects
+    for key in dvs.keys():
+        #Normalize so we get a proportion for each deck w/ that block
+        dvs[key] = dvs[key] / float((num_runs * IGTSim.BLOCK_SIZE))
+        if (str.find(key, "-0") != -1):
+            fixed_dvs[str.replace(key, "-0", "A")] = dvs[key]
+        elif (str.find(key, "-1") != -1):
+            fixed_dvs[str.replace(key, "-1", "B")] = dvs[key]
+        elif (str.find(key, "-2") != -1):
+            fixed_dvs[str.replace(key, "-2", "C")] = dvs[key]
+        elif (str.find(key, "-3") != -1):
+            fixed_dvs[str.replace(key, "-3", "D")] = dvs[key]
+
+    return (fixed_dvs)
+
+def run_pv(update_choice, c, a, alpha, loss_aver):
+    '''Function to run in MindModeling environment
+
+    Arguments:
+        'updateChoice' - should be numbers to represent different
+            possible combinations of model choices:
+            ((DELta Update equation OR DECay Update equation) AND
+            (trial-dependent choice rule OR trial-independent choice rule)
+        c - 'Sensitivity' parameter (the higher, the more deterministic)
+        a - updating or recency parameter (this is currently alpha in the
+             actual mathModel file)
+        alpha - controls shape of utility function
+        loss_aver - loss aversion parameter
+    Output:
+        Dictionary of deck selection proportions for each block
+         each key is in the form "b(BLOCKNUMBER)-(DECKNUMBER)"
+         s.t., BLOCKNUMBER contained in {0,...,num_trials//BLOCK_SIZE} &
+         s.t., DECKNUMBER conatined in {0,...,decks.get_num_decks()}
+         for example - b0-0 is block 0, deck 0
+    '''
+
+    #Convert IVs to required types
+    update_choice = int(update_choice)
+    c = float(c)
+    a = float(a)
+    alpha = float(alpha)
+    loss_aver = float(loss_aver)
+
+    if (update_choice == 0):
+        update_fun = DeckMathModel._delta_update_fun
+        choice_fun = DeckMathModel._trial_dep
+    elif (update_choice == 1):
+        update_fun = DeckMathModel._delta_update_fun
+        choice_fun = DeckMathModel._trial_indep
+    elif (update_choice == 2):
+        update_fun = DeckMathModel._decay_update_fun
+        choice_fun = DeckMathModel._trial_dep
+    else:
+        update_fun = DeckMathModel._decay_update_fun
+        choice_fun = DeckMathModel._trial_indep
+
+
+    my_sim = IGTSim(Decks(), PVMathModel("MindModelingRun", c, a, update_fun, \
+                                        choice_fun, alpha, loss_aver))
+    num_runs = 100
     num_trials = 100
 
     dvs = my_sim.run_sim(num_trials, num_runs)
@@ -144,3 +210,21 @@ def frange(start, stop, step):
     while i < stop:
         yield i
         i += step
+def test_ev_fun():
+    for i in range(0, 4, 1):
+        for j in frange(-10, 10, 0.5):
+            for k in frange(0, 1, 0.05):
+                for l in frange(0, 1, 0.05):
+                        run_pv(i, j, k, l)
+
+def test_pv_fun():
+    for i in range(0, 4, 1):
+        for j in frange(-10, 10, 0.5):
+            for k in frange(0, 1, 0.1):
+                for l in frange(0, 1, 0.05):
+                    for m in frange(0, 10, 0.5):
+                        run_pv(i, j, k, l, m)
+
+#test_time = time.time()
+#test_fun()
+#print(str(time.time() - test_time))

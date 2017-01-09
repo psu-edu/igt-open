@@ -192,7 +192,7 @@ class PVMathModel(DeckMathModel):
 
     def __init__(self, id="GenericEVModel", c=0, a=0, update_fun=None, \
                 choice_fun=None, alpha=0, l=0):
-                super().__init__(c,a,update_fun,choice_fun)
+                super(PVMathModel, self).__init__(id,c,a,update_fun,choice_fun)
                 self.alpha = alpha
                 self.l = l
 
@@ -209,7 +209,7 @@ class PVMathModel(DeckMathModel):
         if (net_gain >= 0):
             return (math.pow(net_gain, self.alpha))
         else:
-            return (l * math.pow(abs(net_gain), self.alpha))
+            return (self.l * math.pow(abs(net_gain), self.alpha))
 
 
 class Decks(object):
