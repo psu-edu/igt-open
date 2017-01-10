@@ -119,7 +119,7 @@ def run_ev(update_choice, c, a, weight):
 
     my_sim = IGTSim(Decks(), EVMathModel("MindModelingRun", c, a, update_fun, \
                                         choice_fun, weight))
-    num_runs = 100
+    num_runs = 2
     num_trials = 100
 
     dvs = my_sim.run_sim(num_trials, num_runs)
@@ -210,12 +210,13 @@ def frange(start, stop, step):
     while i < stop:
         yield i
         i += step
+
 def test_ev_fun():
     for i in range(0, 4, 1):
         for j in frange(-10, 10, 0.5):
             for k in frange(0, 1, 0.05):
                 for l in frange(0, 1, 0.05):
-                        run_pv(i, j, k, l)
+                        run_ev(i, j, k, l)
 
 def test_pv_fun():
     for i in range(0, 4, 1):
@@ -226,5 +227,6 @@ def test_pv_fun():
                         run_pv(i, j, k, l, m)
 
 #test_time = time.time()
-#test_fun()
+#test_ev_fun()
 #print(str(time.time() - test_time))
+
