@@ -209,7 +209,8 @@ def frange(start, stop, step):
     i = start
     while i < stop:
         yield i
-        i += step
+        i += step0
+        
 def test_ev_fun():
     for i in range(0, 4, 1):
         for j in frange(-10, 10, 0.5):
