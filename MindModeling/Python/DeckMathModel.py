@@ -37,6 +37,7 @@ class DeckMathModel(object):
         self.id = id
         self.c = c
         self.a = a
+        self._rand_state = numpy.random.RandomState()
         self.update_fun = update_fun
         if (self.update_fun is None):
             self.update_fun = DeckMathModel._delta_update_fun
@@ -80,10 +81,16 @@ class DeckMathModel(object):
                 deck_probs[i] = 0
 
         while deck_select == -1 or n_cards_selected[deck_select] >= max_cards:
-            deck_select = list(numpy.random.multinomial(1, deck_probs))
+            deck_select = list(self._rand_state.multinomial(1, deck_probs))
             deck_select = deck_select.index(1)
         n_cards_selected[deck_select] += 1
         return (deck_select)
+
+    def get_rand_state(self):
+        return (self._rand_state)
+
+    def set_model_seed(self, seed):
+        self._rand_state.seed(seed)
 
     @abc.abstractmethod
     def get_util(self, rew, punish):
@@ -96,6 +103,7 @@ class DeckMathModel(object):
             integer that represents the new utility
         '''
         pass
+
 
     def update_expectancy(self, deck_s, deck_util, deck_exp):
         ''' Updates expectancy based on current internal state

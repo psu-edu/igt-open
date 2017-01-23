@@ -3,7 +3,8 @@ By Christopher L. Dancy,
     christopher.dancy@bucknell.edu,
     Assistant Professor @ Bucknell University
 
-Class to run python math models in parallel
+Class to run python math models in parallel (e.g., for use w/ a personal
+ multi-core machine)
 '''
 
 from DeckMathModel import *
@@ -11,6 +12,7 @@ import IGTSim
 from itertools import product
 from multiprocessing import Pool
 import time
+from UtilityFuncs import *
 
 class PSim(object):
     ''' class used to run a parallel IGT Simulations
@@ -23,8 +25,9 @@ class PSim(object):
         '''
         Arguments:
             proc_fun -- Processing function to be called in parallel
-            params -- A dictionary (key-value pairs) containing parameter names (key) and a list
-                of starting value, ending value, and step size (value)
+            params -- A dictionary (key-value pairs) containing parameter names (key)
+             and a string consisting of "starting value,ending value,step size"
+             (value)
         '''
         self._proc_func = proc_func
         self._params=params
@@ -53,7 +56,7 @@ class PSim(object):
 
         #Get Parameter=Value strings that we can use
         for key in self._params.keys():
-            param.extend([key+"="+x+"," for x in eval("range("+self._params[key]+")")])
+            param.extend([key+"="+x+"," for x in eval("frange("+self._params[key]+")")])
             params.append(param)
 
         #Run paralellized simulations using Pool & product from itertools
@@ -74,12 +77,16 @@ class PSim(object):
         #Run function
         results = proc_fun(**args)
         #Write results to file
-        out_file = open(params.replace("=","-").replace(",","_"), "w")
+        out_file = open(params.replace("=","-").replace(",","_") + ".txt", "w")
         for key in results.keys():
             out_file.write(key+","+str(results[key])+"\n")
 
 #Need to FINISH THIS, NEED TO ADD PARAMETER DICTIONARY AND TEST FUNCTION ITSELF
 # BEFORE RUNNING ON Big machine
+full_param_dict = {"update_choice":"0,4,1", "c":"-10,10.25,0.25", "a":"0,1.01,0.01",\
+                "weight":"0,1.01,0.01"}
+test_param_dict = {"update_choice":"0,4,1", "c":"-10,10,0.5", "a":"0,1,0.1",\
+                "weight":"0,1,0.1"}
 test_time = time.time()
-p_sim_obj = PSim(IGTSim.run_ev, )
+p_sim_obj = PSim(IGTSim.run_ev, test_param_dict)
 print(str(time.time() - test_time))

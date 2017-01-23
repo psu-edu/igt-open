@@ -8,7 +8,9 @@ Function to run Model in MindModeling simulation
 '''
 
 from DeckMathModel import *
+import numpy
 import time
+from UtilityFuncs import *
 
 class IGTSim(object):
     ''' class used to run a IGT Simulation w/ a DeckMathModel type object
@@ -50,10 +52,15 @@ class IGTSim(object):
 
         #deck_prop_save = Array2D((num_trials//IGTSim.BLOCK_SIZE), self.decks.get_num_decks(), True)
         for i in range(num_runs):
+            #Set a seed so we can get reproducible results
+            self.math_model.set_model_seed(i+1)
+
+            #initialize values
             total_score = 0;
             deck_exp = [1] * self.decks.get_num_decks()
             n_cards_selected = [0] * self.decks.get_num_decks()
 
+            #Simulate trials
             for j in range(num_trials):
                 deck_s = self.math_model.select_deck(self.decks.get_num_decks(), \
                                             n_cards_selected, \
@@ -77,6 +84,27 @@ class IGTSim(object):
 #
 # IMPORTANT: The formal arguments here must match the IV names specified during job submission exactly,
 # but order does not matter.
+def run_ev_all_uc(c, a, weight):
+    '''Function to run in MindModeling environment
+
+    Arguments:
+        'updateChoice' - should be numbers to represent different
+            possible combinations of model choices:
+            ((DELta Update equation OR DECay Update equation) AND
+            (trial-dependent choice rule OR trial-independent choice rule)
+        c - 'Sensitivity' parameter (the higher, the more deterministic)
+        a - updating or recency parameter (this is currently alpha in the
+             actual mathModel file)
+        weight - 'Attention to loss' parameter
+    Output:
+        Dictionary of deck selection proportions for each block
+         each key is in the form "b(BLOCKNUMBER)-(DECKNUMBER)"
+         s.t., BLOCKNUMBER contained in {0,...,num_trials//BLOCK_SIZE} &
+         s.t., DECKNUMBER conatined in {0,...,decks.get_num_decks()}
+         for example - b0-0 is block 0, deck 0
+    '''
+
+
 def run_ev(update_choice, c, a, weight):
     '''Function to run in MindModeling environment
 
@@ -117,9 +145,13 @@ def run_ev(update_choice, c, a, weight):
         choice_fun = DeckMathModel._trial_indep
 
 
+    print("Run w/ Params - " + str(update_choice) + ", " + str(c) + ", " \
+          + str(a) + ", " + str(weight))
+
+
     my_sim = IGTSim(Decks(), EVMathModel("MindModelingRun", c, a, update_fun, \
                                         choice_fun, weight))
-    num_runs = 100
+    num_runs = 2
     num_trials = 100
 
     dvs = my_sim.run_sim(num_trials, num_runs)
@@ -205,18 +237,12 @@ def run_pv(update_choice, c, a, alpha, loss_aver):
 
     return (fixed_dvs)
 
-def frange(start, stop, step):
-    i = start
-    while i < stop:
-        yield i
-        i += step0
-        
 def test_ev_fun():
     for i in range(0, 4, 1):
         for j in frange(-10, 10, 0.5):
             for k in frange(0, 1, 0.05):
                 for l in frange(0, 1, 0.05):
-                        run_pv(i, j, k, l)
+                    run_ev(i, j, k, l)
 
 def test_pv_fun():
     for i in range(0, 4, 1):
@@ -227,5 +253,5 @@ def test_pv_fun():
                         run_pv(i, j, k, l, m)
 
 #test_time = time.time()
-#test_fun()
+#test_ev_fun()
 #print(str(time.time() - test_time))
