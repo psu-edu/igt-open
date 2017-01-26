@@ -201,7 +201,7 @@ class EVMathModel(DeckMathModel):
         Output:
             integer that represents the new utility
         '''
-        return (sef.util_fun(rew,punish,image_val))
+        return (self.util_fun(rew,punish,image_val))
 
     def norm_util(self, rew, punish,image_val):
         '''Method to get utility based on the type of model (e.g., EV)
@@ -328,10 +328,12 @@ class ImageSet(object):
                 set_image_fun=None, target_sex="Male"):
         #Set the initial current image to be selected next
         self.curr_ind = starting_image_ind
-        self.image_set = Array2D(6, image_set_size)
+        self.image_set = Array2D(image_set_size, 6)
         #Our default image set if the IAPS neutral set
-        if (set_image_fun = None):
+        if (set_image_fun == None):
             self.set_image_fun = ImageSet._IAPS_Neutral_Image_Set_Male
+        else:
+            self.set_image_fun = set_image_fun
         self.set_image_fun(self.image_set, target_sex)
 
     def get_image_set(self):
@@ -349,7 +351,7 @@ class ImageSet(object):
                 i_s[c_i, 4], i_s[c_i, 5]])
 
     @staticmethod
-    def _IAPS_Negative_Image_Set(self, image_set, sex):
+    def _IAPS_Negative_Image_Set(image_set, sex):
         '''Image set values for 1050, 1202, 1220, 1304, 1525 (Male) &
             1050, 1120, 1201, 1202, 1525 (Female)
             Gives mean and std for each of arousal, valence, and dominance
@@ -422,12 +424,12 @@ class ImageSet(object):
             image_set[4,5] = 1.99
 
     @staticmethod
-    def _IAPS_Neutral_Image_Set(self, image_set, sex):
+    def _IAPS_Neutral_Image_Set(image_set, sex):
         '''Image set values for 1670, 7006, 7010, 7080, 7175 (Male) &
             1670, 7004, 7010, 7012, 7175 (Female)
         '''
         if (image_set.num_cols() != 6):
-            print("Only prepared for image_sets with 6 images at the moment....")
+            print(str(image_set.num_cols()) + " Only prepared for image_sets with 6 images at the moment....")
             return
 
         if (sex == "Male"):
@@ -494,12 +496,12 @@ class ImageSet(object):
             image_set[4,5] = 2.01
 
     @staticmethod
-    def _IAPS_Positive_Image_Set(self, image_set, sex):
+    def _IAPS_Positive_Image_Set(image_set, sex):
         '''Image set values for 4180, 4210, 4232, 4664, 8501 (Male) &
             4505, 4525, 4660, 8001, 8501 (Female)
         '''
         if (image_set.num_cols() != 6):
-            print("Only prepared for image_sets with 6 images at the moment....")
+            print(str(image_set.num_cols()) + " Only prepared for image_sets with 6 images at the moment....")
             return
 
         if (sex == "Male"):

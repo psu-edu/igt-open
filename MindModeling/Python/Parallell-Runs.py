@@ -11,6 +11,7 @@ from DeckMathModel import *
 import IGTSim
 from itertools import product
 from multiprocessing import Pool
+from multiprocessing.dummy import Pool as ThreadPool
 import time
 from UtilityFuncs import *
 
@@ -24,7 +25,7 @@ class PSim(object):
     def __init__(self, proc_func, params):
         '''
         Arguments:
-            proc_fun -- Processing function to be called in parallel
+            proc_func -- Processing function to be called in parallel
             params -- A dictionary (key-value pairs) containing parameter names (key)
              and a string consisting of "starting value,ending value,step size"
              (value)
@@ -32,7 +33,7 @@ class PSim(object):
         self._proc_func = proc_func
         self._params=params
 
-        assert (not (self.proc_fun is None or self._params is None)), \
+        assert (not (self._proc_func is None or self._params is None)), \
             "Issue creating your PSim object! Did you give a function and parameters?"
 
     def run_sims(self, num_trials, num_runs):
@@ -52,22 +53,30 @@ class PSim(object):
         '''
         #Dictionary that holds the simulation results
         sim_results_save = {}
-        params = []
+        params = [[self._proc_func]]
+        param = []
 
         #Get Parameter=Value strings that we can use
         for key in self._params.keys():
-            param.extend([key+"="+x+"," for x in eval("frange("+self._params[key]+")")])
+            param = [key+"="+str(x)+"," for x in eval("frange("+self._params[key]+")")]
             params.append(param)
 
+        params = list(product(*params))
+
         #Run paralellized simulations using Pool & product from itertools
-        sim_pool = Pool()
-        sim_pool.map(self.run_sim_function, self.proc_fun, product(*params))
-
-
+        sim_pool = ThreadPool(4)
+        sim_pool.map(self.run_sim_function, product(*params))
 
         return (sim_results_save)
 
-    def run_sim_function(self, proc_fun, params):
+    def run_sim_function(self, params):
+
+        print(params)
+
+        #first param in list should be our function
+        proc_fun = params[0]
+
+        params = ''.join(proc_fun[1:])
 
         #Last character should be unwanted comma
         params = params[0:-1]
@@ -85,8 +94,9 @@ class PSim(object):
 # BEFORE RUNNING ON Big machine
 full_param_dict = {"update_choice":"0,4,1", "c":"-10,10.25,0.25", "a":"0,1.01,0.01",\
                 "weight":"0,1.01,0.01"}
-test_param_dict = {"update_choice":"0,4,1", "c":"-10,10,0.5", "a":"0,1,0.1",\
-                "weight":"0,1,0.1"}
+test_param_dict = {"update_choice":"0,4,1", "c":"-10,10,0.5", "a":"0,1,0.5",\
+                "weight":"0,1,0.5"}
 test_time = time.time()
 p_sim_obj = PSim(IGTSim.run_ev, test_param_dict)
+print(p_sim_obj.run_sims(2,100))
 print(str(time.time() - test_time))
