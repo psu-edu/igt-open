@@ -64,7 +64,7 @@ class PSim(object):
         params = list(product(*params))
 
         #Run paralellized simulations using Pool & product from itertools
-        sim_pool = ThreadPool(4)
+        sim_pool = ThreadPool(1)
         sim_pool.map(self.run_sim_function, product(*params))
 
         return (sim_results_save)
@@ -94,7 +94,7 @@ class PSim(object):
 # BEFORE RUNNING ON Big machine
 full_param_dict = {"update_choice":"0,4,1", "c":"-10,10.25,0.25", "a":"0,1.01,0.01",\
                 "weight":"0,1.01,0.01"}
-test_param_dict = {"update_choice":"0,4,1", "c":"-10,10,0.5", "a":"0,1,0.5",\
+test_param_dict = {"update_choice":"0,4,1", "c":"-10,10,2", "a":"0,1,0.5",\
                 "weight":"0,1,0.5"}
 test_time = time.time()
 p_sim_obj = PSim(IGTSim.run_ev, test_param_dict)
