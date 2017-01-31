@@ -241,7 +241,7 @@ function dPLength_Callback(hObject, eventdata, handles)
 % Hints: get(hObject,'String') returns contents of dPLength as text
 %        str2double(get(hObject,'String')) returns contents of dPLength as a double
  
- handles.breaksLength(1) = str2num(get(hObject, 'String'));
+ handles.breaksLength(1) = str2double(get(hObject, 'String'));
  guidata(hObject, handles);
 
 
@@ -267,7 +267,7 @@ function rlPLength_Callback(hObject, eventdata, handles)
 % Hints: get(hObject,'String') returns contents of rlPLength as text
 %        str2double(get(hObject,'String')) returns contents of rlPLength as a double
  
- handles.breaksLength(2) = str2num(get(hObject, 'String'));
+ handles.breaksLength(2) = str2double(get(hObject, 'String'));
  guidata(hObject, handles);
 
 
@@ -293,7 +293,7 @@ function tBLength_Callback(hObject, eventdata, handles)
 % Hints: get(hObject,'String') returns contents of tBLength as text
 %        str2double(get(hObject,'String')) returns contents of tBLength as a double
  
- handles.breaksLength(3) = str2num(get(hObject, 'String'));
+ handles.breaksLength(3) = str2double(get(hObject, 'String'));
  guidata(hObject, handles);
 
 
@@ -319,7 +319,7 @@ function sPLength_Callback(hObject, eventdata, handles)
 % Hints: get(hObject,'String') returns contents of sPLength as text
 %        str2double(get(hObject,'String')) returns contents of sPLength as a double
  
- handles.breaksLength(4) = str2num(get(hObject, 'String'));
+ handles.breaksLength(4) = str2double(get(hObject, 'String'));
  guidata(hObject, handles);
 
 

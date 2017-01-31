@@ -13,6 +13,6 @@ function WaitForStart(wPtr)
     Screen('TextSize', wPtr, 26);
     Screen('DrawText', wPtr, 'Now that you have practiced, press any key to begin', textW - offsetW, textH , black, gray);
     Screen(wPtr, 'Flip');
-    KbWait();
+    KbWait(3);
 end
 
