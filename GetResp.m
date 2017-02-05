@@ -10,8 +10,8 @@ function [selectedDeck, respTime, randomSelect] = GetResp(decks, myPort, modelCo
     tic;
     
     if( myPort ~= -1 )
-        KbQueueCreate();
-        KbQueueStart();
+        KbQueueCreate(3);
+        KbQueueStart(3);
     end
     if( myPort == -1 )
 
@@ -81,7 +81,7 @@ function [selectedDeck, respTime, randomSelect] = GetResp(decks, myPort, modelCo
     else
         breakOutter = 0;
         while( respTime < 3.5 )
-            [ keyIsDown, fP, fR, lP, lR ] = KbQueueCheck();
+            [ keyIsDown, fP, fR, lP, lR ] = KbQueueCheck(3);
             respTime = toc;
             if( isempty(KbName(fP)) || length(find(fP)) ~= 1)
                 continue;
@@ -121,8 +121,8 @@ function [selectedDeck, respTime, randomSelect] = GetResp(decks, myPort, modelCo
         end
     end
     if( myPort ~= -1 )
-        KbQueueStop();
-        KbQueueFlush();
+        KbQueueStop(3);
+        KbQueueFlush(3);
     end
     
     if( isempty(selectedDeck) )

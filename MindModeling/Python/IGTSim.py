@@ -8,7 +8,9 @@ Function to run Model in MindModeling simulation
 '''
 
 from DeckMathModel import *
+import numpy
 import time
+from UtilityFuncs import *
 
 class IGTSim(object):
     ''' class used to run a IGT Simulation w/ a DeckMathModel type object
@@ -17,7 +19,7 @@ class IGTSim(object):
     #Number of trials in each block
     BLOCK_SIZE = 20
 
-    def __init__(self, decks, math_model):
+    def __init__(self, decks, math_model, image_set=None):
         '''
         Arguments:
             decks -- object that contains reward and punishment
@@ -26,6 +28,7 @@ class IGTSim(object):
         '''
         self.decks = decks
         self.math_model = math_model
+        self.image_set = image_set
 
     def run_sim(self, num_trials, num_runs):
         ''' runs a simulation w/ numTrials, numRuns times
@@ -50,10 +53,20 @@ class IGTSim(object):
 
         #deck_prop_save = Array2D((num_trials//IGTSim.BLOCK_SIZE), self.decks.get_num_decks(), True)
         for i in range(num_runs):
+            #Set a seed so we can get reproducible results
+            self.math_model.set_model_seed(i+1)
+
+            if (not self.image_set is None):
+                #initial image selection from set
+                initial_index = self.math_model.get_rand_state().randint(0, self.image_set.get_image_set().num_cols())
+                self.image_set.curr_ind = initial_index
+
+            #initialize values
             total_score = 0;
             deck_exp = [1] * self.decks.get_num_decks()
             n_cards_selected = [0] * self.decks.get_num_decks()
 
+            #Simulate trials
             for j in range(num_trials):
                 deck_s = self.math_model.select_deck(self.decks.get_num_decks(), \
                                             n_cards_selected, \
@@ -63,7 +76,12 @@ class IGTSim(object):
                 rew = self.decks.reward[deck_s,(n_cards_selected[deck_s]-1)]
                 punish = self.decks.punish[deck_s,(n_cards_selected[deck_s]-1)]
 
-                util = self.math_model.get_util(rew, punish)
+                if (not self.image_set is None):
+                    image_val = self.image_set.select_deck()
+                else:
+                    image_val = None
+
+                util = self.math_model.get_util(rew, punish, image_val)
                 self.math_model.update_expectancy(deck_s, util, deck_exp)
                 deck_prop_save["b"+str((j//IGTSim.BLOCK_SIZE)+1)+"-"+str(deck_s)] += 1
 
@@ -77,6 +95,7 @@ class IGTSim(object):
 #
 # IMPORTANT: The formal arguments here must match the IV names specified during job submission exactly,
 # but order does not matter.
+
 def run_ev(update_choice, c, a, weight):
     '''Function to run in MindModeling environment
 
@@ -120,6 +139,94 @@ def run_ev(update_choice, c, a, weight):
     my_sim = IGTSim(Decks(), EVMathModel("MindModelingRun", c, a, update_fun, \
                                         choice_fun, weight))
     num_runs = 2
+<<<<<<< HEAD
+=======
+    num_trials = 100
+
+    dvs = my_sim.run_sim(num_trials, num_runs)
+    fixed_dvs = {}
+
+    # Convert our DVs to what MindModeling expects
+    for key in dvs.keys():
+        #Normalize so we get a proportion for each deck w/ that block
+        dvs[key] = dvs[key] / float((num_runs * IGTSim.BLOCK_SIZE))
+        if (str.find(key, "-0") != -1):
+            fixed_dvs[str.replace(key, "-0", "A")] = dvs[key]
+        elif (str.find(key, "-1") != -1):
+            fixed_dvs[str.replace(key, "-1", "B")] = dvs[key]
+        elif (str.find(key, "-2") != -1):
+            fixed_dvs[str.replace(key, "-2", "C")] = dvs[key]
+        elif (str.find(key, "-3") != -1):
+            fixed_dvs[str.replace(key, "-3", "D")] = dvs[key]
+
+    return (fixed_dvs)
+
+def run_ev_affect(update_choice, c, a, weight, affect_weight="0", group="2",\
+                    sex="1"):
+    '''Function to run in MindModeling environment
+
+    Arguments:
+        'updateChoice' - should be numbers to represent different
+            possible combinations of model choices:
+            ((DELta Update equation OR DECay Update equation) AND
+            (trial-dependent choice rule OR trial-independent choice rule)
+        c - 'Sensitivity' parameter (the higher, the more deterministic)
+        a - updating or recency parameter (this is currently alpha in the
+             actual mathModel file)
+        weight - 'Attention to loss' parameter
+        affect_weight - Weight of affective value (images in our case)
+    Output:
+        Dictionary of deck selection proportions for each block
+         each key is in the form "b(BLOCKNUMBER)-(DECKNUMBER)"
+         s.t., BLOCKNUMBER contained in {0,...,num_trials//BLOCK_SIZE} &
+         s.t., DECKNUMBER conatined in {0,...,decks.get_num_decks()}
+         for example - b0-0 is block 0, deck 0
+    '''
+
+    #Set ImageSet Function based on group
+    if (group == "1"):
+        image_set_fun = ImageSet._IAPS_Negative_Image_Set
+    elif (group == "3"):
+        image_set_fun = ImageSet._IAPS_Positive_Image_Set
+    else:
+        image_set_fun = ImageSet._IAPS_Neutral_Image_Set
+
+    #Set sex based on argument
+    if (sex == "1"):
+        sex = "Male"
+    else:
+        sex == "Female"
+
+    #Convert IVs to required types
+    update_choice = int(update_choice)
+    c = float(c)
+    a = float(a)
+    weight = float(weight)
+    affect_weight=float(affect_weight)
+
+    if (update_choice == 0):
+        update_fun = DeckMathModel._delta_update_fun
+        choice_fun = DeckMathModel._trial_dep
+    elif (update_choice == 1):
+        update_fun = DeckMathModel._delta_update_fun
+        choice_fun = DeckMathModel._trial_indep
+    elif (update_choice == 2):
+        update_fun = DeckMathModel._decay_update_fun
+        choice_fun = DeckMathModel._trial_dep
+    else:
+        update_fun = DeckMathModel._decay_update_fun
+        choice_fun = DeckMathModel._trial_indep
+
+
+    #print("Run w/ Params - " + str(update_choice) + ", " + str(c) + ", " \
+    #      + str(a) + ", " + str(weight))
+
+
+    my_sim = IGTSim(Decks(), EVMathModel("MindModelingRun", c, a, update_fun, \
+                                        choice_fun, weight, \
+                                        ImageSet(0, 5, image_set_fun, sex)))
+    num_runs = 100
+>>>>>>> dev
     num_trials = 100
 
     dvs = my_sim.run_sim(num_trials, num_runs)
@@ -205,18 +312,115 @@ def run_pv(update_choice, c, a, alpha, loss_aver):
 
     return (fixed_dvs)
 
+<<<<<<< HEAD
 def frange(start, stop, step):
     i = start
     while i < stop:
         yield i
         i += step
+=======
+def run_pv_affect(update_choice, c, a, alpha, loss_aver, affect_weight=0, \
+                    group="2", sex="1"):
+    '''Function to run in MindModeling environment
+
+    Arguments:
+        'updateChoice' - should be numbers to represent different
+            possible combinations of model choices:
+            ((DELta Update equation OR DECay Update equation) AND
+            (trial-dependent choice rule OR trial-independent choice rule)
+        c - 'Sensitivity' parameter (the higher, the more deterministic)
+        a - updating or recency parameter (this is currently alpha in the
+             actual mathModel file)
+        alpha - controls shape of utility function
+        loss_aver - loss aversion parameter
+        affect_weight - Weight of affective value (images in our case)
+    Output:
+        Dictionary of deck selection proportions for each block
+         each key is in the form "b(BLOCKNUMBER)-(DECKNUMBER)"
+         s.t., BLOCKNUMBER contained in {0,...,num_trials//BLOCK_SIZE} &
+         s.t., DECKNUMBER conatined in {0,...,decks.get_num_decks()}
+         for example - b0-0 is block 0, deck 0
+    '''
+
+    #Set ImageSet Function based on group
+    if (group == "1"):
+        image_set_fun = ImageSet._IAPS_Negative_Image_Set
+    elif (group == "3"):
+        image_set_fun = ImageSet._IAPS_Positive_Image_Set
+    else:
+        image_set_fun = ImageSet._IAPS_Neutral_Image_Set
+
+    #Set sex based on argument
+    if (sex == "1"):
+        sex = "Male"
+    else:
+        sex == "Female"
+
+    #Convert IVs to required types
+    update_choice = int(update_choice)
+    c = float(c)
+    a = float(a)
+    alpha = float(alpha)
+    loss_aver = float(loss_aver)
+    affect_weight=float(affect_weight)
+
+    if (update_choice == 0):
+        update_fun = DeckMathModel._delta_update_fun
+        choice_fun = DeckMathModel._trial_dep
+    elif (update_choice == 1):
+        update_fun = DeckMathModel._delta_update_fun
+        choice_fun = DeckMathModel._trial_indep
+    elif (update_choice == 2):
+        update_fun = DeckMathModel._decay_update_fun
+        choice_fun = DeckMathModel._trial_dep
+    else:
+        update_fun = DeckMathModel._decay_update_fun
+        choice_fun = DeckMathModel._trial_indep
+
+
+    my_sim = IGTSim(Decks(), PVMathModel("MindModelingRun", c, a, update_fun, \
+                                        choice_fun, alpha, loss_aver, \
+                                        ImageSet(0, 5, image_set_fun, sex)))
+    num_runs = 100
+    num_trials = 100
+
+    dvs = my_sim.run_sim(num_trials, num_runs)
+    fixed_dvs = {}
+
+    # Convert our DVs to what MindModeling expects
+    for key in dvs.keys():
+        #Normalize so we get a proportion for each deck w/ that block
+        dvs[key] = dvs[key] / float((num_runs * IGTSim.BLOCK_SIZE))
+        if (str.find(key, "-0") != -1):
+            fixed_dvs[str.replace(key, "-0", "A")] = dvs[key]
+        elif (str.find(key, "-1") != -1):
+            fixed_dvs[str.replace(key, "-1", "B")] = dvs[key]
+        elif (str.find(key, "-2") != -1):
+            fixed_dvs[str.replace(key, "-2", "C")] = dvs[key]
+        elif (str.find(key, "-3") != -1):
+            fixed_dvs[str.replace(key, "-3", "D")] = dvs[key]
+
+    return (fixed_dvs)
+>>>>>>> dev
 
 def test_ev_fun():
     for i in range(0, 4, 1):
         for j in frange(-10, 10, 0.5):
             for k in frange(0, 1, 0.05):
                 for l in frange(0, 1, 0.05):
+<<<<<<< HEAD
                         run_ev(i, j, k, l)
+=======
+                    run_ev(i, j, k, l)
+
+def test_ev_affect_fun():
+    for i in range(0, 4, 1):
+        for j in frange(-10, 10, 0.5):
+            for k in frange(0, 1, 0.25):
+                for l in frange(0, 1, 0.25):
+                    for a in frange(-10,10,0.5):
+                        run_ev_affect(i, j, k, l, a)
+>>>>>>> dev
 
 def test_pv_fun():
     for i in range(0, 4, 1):
@@ -226,7 +430,21 @@ def test_pv_fun():
                     for m in frange(0, 10, 0.5):
                         run_pv(i, j, k, l, m)
 
+def test_pv_affect_fun():
+    for i in range(0, 4, 1):
+        for j in frange(-10, 10, 0.5):
+            for k in frange(0, 1, 0.2):
+                for l in frange(0, 1, 0.1):
+                    for m in frange(0, 10, 0.5):
+                        for a in frange(-10,10,0.5):
+                            run_pv_affect(i, j, k, l, m, a)
+
 #test_time = time.time()
+<<<<<<< HEAD
 #test_ev_fun()
+=======
+#test_ev_affect_fun()
+#run_ev(0,-10,0,0)
+>>>>>>> dev
 #print(str(time.time() - test_time))
 

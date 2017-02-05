@@ -118,7 +118,7 @@ function igt_open(group, sid, numTrials, savePath, mORf, penaltyFunStr, igtHomeD
 						case 8
 								imageDir = 'images';
 						case 9
-								breaksLength = [0,0,0];
+								breaksLength = [0,3.5,0,0];
 				end
 		end
 

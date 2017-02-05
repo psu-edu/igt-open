@@ -182,7 +182,7 @@ function [wonTex lostTex] = ShowMsg(wPtr, imageDir, reward, punish, deck, ...
 
         [flip1B sOT tE] = Screen('Flip', wPtr, [], 1);
         %Used for timing testing
-        flip1E = tE - flip1B;
+        %flip1E = tE - flip1B;
     else
         %Write to eye-tracker so we know this data should be associated
         %with the Show Message Deck Function (before stim pres) 252
@@ -194,7 +194,7 @@ function [wonTex lostTex] = ShowMsg(wPtr, imageDir, reward, punish, deck, ...
         %startStimTime = GetSecs();
         Screen('FillRect', wPtr, [gray gray gray], stimBoxParam');
         [flip1B sOT tE] = Screen('Flip', wPtr, [], 1);
-        flip1E = tE - flip1B;
+        %flip1E = tE - flip1B;
         
     end
 
@@ -220,8 +220,8 @@ function [wonTex lostTex] = ShowMsg(wPtr, imageDir, reward, punish, deck, ...
         %flip2B = GetSecs();
         [flip2B sOT t2E] = Screen('Flip', wPtr, tE+sPLength-slack, 1);
         %Used for timing testing
-        flip2E = t2E - flip2B;
-        flipTE = GetSecs() - tE;
+        %flip2E = t2E - flip2B;
+        %flipTE = GetSecs() - tE;
 
     elseif(exist('modelCommID', 'var') && ~isempty(modelCommID) && modelCommID ~= -1 )
         TimeMsg(modelCommID);
@@ -295,6 +295,7 @@ function [wonTex lostTex] = ShowMsg(wPtr, imageDir, reward, punish, deck, ...
     end
     
     if( ~exist('modelCommID', 'var') || modelCommID == -1 )
+        WaitSecs(rlPLength);
     elseif(exist('modelCommID', 'var') && ~isempty(modelCommID) && modelCommID ~= -1 )
         TimeMsg(modelCommID);
         modelMsg = pnet(modelCommID, 'read', 'noblock');
@@ -320,9 +321,10 @@ function [wonTex lostTex] = ShowMsg(wPtr, imageDir, reward, punish, deck, ...
         disp('Bowl');
     end
     
-    timeTestFile = fopen('timeTest.txt', 'a');
-    fprintf(timeTestFile, '%f\t%f\t%f\n', flip1E, flip2E, flipTE);
-    fclose(timeTestFile);
+    %%used to test timing, not needed normally
+    %timeTestFile = fopen('timeTest.txt', 'a');
+    %fprintf(timeTestFile, '%f\t%f\t%f\n', flip1E, flip2E, flipTE);
+    %fclose(timeTestFile);
     
     if( exist('stimTex', 'var') )
         Screen('Close', stimTex);
