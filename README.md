@@ -1,7 +1,9 @@
 IGT Open
 ==================
-This code was written by Christopher L. Dancy while he was at Penn State,
+Some of this code was written by Christopher L. Dancy while he was at Penn State,
    University Park working on his PhD in IST (CogSci/AI focus).
+
+A good deal of this code has been modified by Dancy since he's been at Bucknell
    
 ## It is still being maintained and updated with improvements by:
  Christopher L. Dancy 
@@ -10,6 +12,7 @@ This code was written by Christopher L. Dancy while he was at Penn State,
  Department of Computer Science
  Bucknell University
 
+*Note for the simulation code, navigate to the MindModeling folder
 
 This code is the implementation of IGT from Bechara et al(2000) paper:
  "Characterization of the decision-making deficit of patients with ventromedial prefrontal cortex lesions"
