@@ -351,7 +351,6 @@ function igt_open(group, sid, numTrials, savePath, mORf, penaltyFunStr, igtHomeD
 				if(myPort ~= -1)
 						stimBoxParam = ShowStimBox(wPtr, deckParam, imageDir);
 						[selectedDeck, respTime, autoSelect(trial)] = GetResp(decks, myPort);
-                        disp(respTime)
 				else
 						if(~isempty(pnet(modelCommID, 'read', 'noblock', 'view')))
 								pnet(modelCommID, 'read', 'noblock');

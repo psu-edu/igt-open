@@ -7,7 +7,7 @@ function [selectedDeck, respTime, randomSelect] = GetResp(decks, myPort, modelCo
     tempDeck = [];
     %startRespTime = GetSecs();
     glyphs = ['!', '@', '#', '$', '%', '^', '&', '*', '('];
-    tic;
+    startResp = tic;
     
     if( myPort ~= -1 )
         %(Need to change this to 3 when testing on my (CLD) normal laptop)
@@ -84,7 +84,7 @@ function [selectedDeck, respTime, randomSelect] = GetResp(decks, myPort, modelCo
         while( respTime < 3.5 )
             %(Need to change KbQueueCheck to 3 when testing on my (CLD) normal laptop)
             [ keyIsDown, fP, fR, lP, lR ] = KbQueueCheck();
-            respTime = toc;
+            respTime = toc(startResp);
             if( isempty(KbName(fP)) || length(find(fP)) ~= 1)
                 continue;
             end

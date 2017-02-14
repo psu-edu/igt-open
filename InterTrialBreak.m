@@ -16,17 +16,15 @@ function InterTrialBreak(wPtr, breakLength, stimBoxParam, serialFile, myPort, ma
     Screen('Flip', wPtr, [], 1);
     Screen('Preference', 'TextAlphaBlending', 0);
     
-    startBreakTime = GetSecs();
+    startBreakTime = tic;
+    disp(breakLength)
 
-    while (GetSecs() - startBreakTime) < breakLength
+    while toc(startBreakTime) < breakLength
+        disp(toc(startBreakTime))
         if( myPort ~= -1 )
             if( myPort )
                 InterTrialDataCollect(serialFile, myPort, maxComponents, eyeStartTime);
-            else
-                break;
             end
-        else
-            break;
         end
     end
 end

@@ -200,7 +200,7 @@ function [wonTex lostTex] = ShowMsg(wPtr, imageDir, reward, punish, deck, ...
 
     %%Wait the user specified stimulus presentation length if the
     %%experiment isn't a model simulation
-    if( 1)%(~exist('modelCommID', 'var') || modelCommID == -1) && exist('sPLength', 'var') )
+    if(1)%(~exist('modelCommID', 'var') || modelCommID == -1) && exist('sPLength', 'var') )
         %toc
         %WaitSecs();
         %toc
