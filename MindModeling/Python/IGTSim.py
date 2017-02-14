@@ -139,8 +139,7 @@ def run_ev(update_choice, c, a, weight):
     my_sim = IGTSim(Decks(), EVMathModel("MindModelingRun", c, a, update_fun, \
                                         choice_fun, weight))
     num_runs = 2
-<<<<<<< HEAD
-=======
+
     num_trials = 100
 
     dvs = my_sim.run_sim(num_trials, num_runs)
@@ -223,10 +222,9 @@ def run_ev_affect(update_choice, c, a, weight, affect_weight="0", group="2",\
 
 
     my_sim = IGTSim(Decks(), EVMathModel("MindModelingRun", c, a, update_fun, \
-                                        choice_fun, weight, \
-                                        ImageSet(0, 5, image_set_fun, sex)))
+                                        choice_fun, weight, affect_weight) \
+                                        ImageSet(0, 5, image_set_fun, sex))
     num_runs = 100
->>>>>>> dev
     num_trials = 100
 
     dvs = my_sim.run_sim(num_trials, num_runs)
@@ -312,13 +310,6 @@ def run_pv(update_choice, c, a, alpha, loss_aver):
 
     return (fixed_dvs)
 
-<<<<<<< HEAD
-def frange(start, stop, step):
-    i = start
-    while i < stop:
-        yield i
-        i += step
-=======
 def run_pv_affect(update_choice, c, a, alpha, loss_aver, affect_weight=0, \
                     group="2", sex="1"):
     '''Function to run in MindModeling environment
@@ -379,8 +370,8 @@ def run_pv_affect(update_choice, c, a, alpha, loss_aver, affect_weight=0, \
 
 
     my_sim = IGTSim(Decks(), PVMathModel("MindModelingRun", c, a, update_fun, \
-                                        choice_fun, alpha, loss_aver, \
-                                        ImageSet(0, 5, image_set_fun, sex)))
+                                        choice_fun, alpha, loss_aver, affect_weight) \
+                                        ImageSet(0, 5, image_set_fun, sex))
     num_runs = 100
     num_trials = 100
 
@@ -401,16 +392,19 @@ def run_pv_affect(update_choice, c, a, alpha, loss_aver, affect_weight=0, \
             fixed_dvs[str.replace(key, "-3", "D")] = dvs[key]
 
     return (fixed_dvs)
->>>>>>> dev
+
+
+def frange(start, stop, step):
+    i = start
+    while i < stop:
+        yield i
+        i += step
 
 def test_ev_fun():
     for i in range(0, 4, 1):
         for j in frange(-10, 10, 0.5):
             for k in frange(0, 1, 0.05):
                 for l in frange(0, 1, 0.05):
-<<<<<<< HEAD
-                        run_ev(i, j, k, l)
-=======
                     run_ev(i, j, k, l)
 
 def test_ev_affect_fun():
@@ -420,7 +414,6 @@ def test_ev_affect_fun():
                 for l in frange(0, 1, 0.25):
                     for a in frange(-10,10,0.5):
                         run_ev_affect(i, j, k, l, a)
->>>>>>> dev
 
 def test_pv_fun():
     for i in range(0, 4, 1):
@@ -440,11 +433,7 @@ def test_pv_affect_fun():
                             run_pv_affect(i, j, k, l, m, a)
 
 #test_time = time.time()
-<<<<<<< HEAD
-#test_ev_fun()
-=======
 #test_ev_affect_fun()
 #run_ev(0,-10,0,0)
->>>>>>> dev
 #print(str(time.time() - test_time))
 

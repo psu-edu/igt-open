@@ -10,6 +10,7 @@ function TakeABreak(wPtr, serialFile, myPort, maxComponents, eyeStartTime)
 
     WaitSecs(0.5);
     Screen(wPtr, 'Flip');
+    %(Need to change this to 3 when testing on my (CLD) normal laptop)
 	KbQueueCreate();
     KbQueueStart();
 	KbQueueFlush();
@@ -22,7 +23,7 @@ function TakeABreak(wPtr, serialFile, myPort, maxComponents, eyeStartTime)
         elseif( isDown && strcmpi(KbName(fP), 'space') ), break;
         end 
     end
-	KbQueueStop();
-	KbQueueFlush();    
+	KbQueueStop(3);
+	KbQueueFlush(3);    
 end
 

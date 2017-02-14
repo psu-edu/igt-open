@@ -17,6 +17,7 @@ function Finished(wPtr, myPort, modelCommID)
         Screen('DrawText', wPtr, 'Game has been Finished! Please notify experimenter.', textW - offsetW, textH + 80, black, gray);
         rect = [(screenSize.width / 2) (screenSize.height / 2) (screenSize.width / 2 + 20) (screenSize.height / 2 + 20)];
         Screen(wPtr, 'Flip');
+        %(Need to change this to 3 when testing on my (CLD) normal laptop)
         KbWait();
         Screen(wPtr, 'Flip');        
     end
