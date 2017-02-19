@@ -1,5 +1,5 @@
 '''
-By Christopher L. Dancy,
+By Christopher L. Dancy][
     christopher.dancy@bucknell.edu,
     Assistant Professor @ Bucknell University
 
@@ -15,7 +15,6 @@ import abc
 import numpy
 import math
 import random
-from Array import *
 
 class DeckMathModel(object):
     ''' Parent class to build a Model that simulates deck selection from a gambling task
@@ -328,7 +327,7 @@ class ImageSet(object):
                 set_image_fun=None, target_sex="Male"):
         #Set the initial current image to be selected next
         self.curr_ind = starting_image_ind
-        self.image_set = Array2D(image_set_size, 6)
+        self.image_set = [[0] * 6 for x in range(image_set_size)]
         #Our default image set if the IAPS neutral set
         if (set_image_fun == None):
             self.set_image_fun = ImageSet._IAPS_Neutral_Image_Set_Male
@@ -346,10 +345,10 @@ class ImageSet(object):
         i_s = self.image_set
         c_i = self.curr_ind
         #increment our current index
-        self.curr_ind = (self.curr_ind + 1) % self.image_set.num_rows()
+        self.curr_ind = (self.curr_ind + 1) % len(self.image_set)
 
-        return ([i_s[c_i, 0], i_s[c_i, 1], i_s[c_i, 2], i_s[c_i, 3], \
-                i_s[c_i, 4], i_s[c_i, 5]])
+        return ([i_s[c_i][0], i_s[c_i][1], i_s[c_i][2], i_s[c_i][3], \
+                i_s[c_i][4], i_s[c_i][5]])
 
     @staticmethod
     def _IAPS_Negative_Image_Set(image_set, sex):
@@ -357,72 +356,72 @@ class ImageSet(object):
             1050, 1120, 1201, 1202, 1525 (Female)
             Gives mean and std for each of arousal, valence, and dominance
         '''
-        if (image_set.num_rows() != 5):
+        if (len(image_set) != 5):
             print("Only prepared for image_sets with 6 images at the moment....")
             return
 
         if (sex == "Male"):
-            image_set[0,0] = 3.9
-            image_set[0,1] = 2.28
-            image_set[0,2] = 6.84
-            image_set[0,3] = 1.55
-            image_set[0,4] = 3.14
-            image_set[0,5] = 1.78
-            image_set[1,0] = 4.03
-            image_set[1,1] = 1.81
-            image_set[1,2] = 6.2
-            image_set[1,3] = 1.45
-            image_set[1,4] = 4.8
-            image_set[1,5] = 2.32
-            image_set[2,0] = 3.88
-            image_set[2,1] = 1.76
-            image_set[2,2] = 5.4
-            image_set[2,3] = 2.5
-            image_set[2,4] = 5.02
-            image_set[2,5] = 2.6
-            image_set[3,0] = 3.89
-            image_set[3,1] = 1.6
-            image_set[3,2] = 6.39
-            image_set[3,3] = 1.9
-            image_set[3,4] = 3.18
-            image_set[3,5] = 1.47
-            image_set[4,0] = 3.55
-            image_set[4,1] = 1.59
-            image_set[4,2] = 6.14
-            image_set[4,3] = 2.31
-            image_set[4,4] = 3.37
-            image_set[4,5] = 2.24
+            image_set[0][0] = 3.9
+            image_set[0][1] = 2.28
+            image_set[0][2] = 6.84
+            image_set[0][3] = 1.55
+            image_set[0][4] = 3.14
+            image_set[0][5] = 1.78
+            image_set[1][0] = 4.03
+            image_set[1][1] = 1.81
+            image_set[1][2] = 6.2
+            image_set[1][3] = 1.45
+            image_set[1][4] = 4.8
+            image_set[1][5] = 2.32
+            image_set[2][0] = 3.88
+            image_set[2][1] = 1.76
+            image_set[2][2] = 5.4
+            image_set[2][3] = 2.5
+            image_set[2][4] = 5.02
+            image_set[2][5] = 2.6
+            image_set[3][0] = 3.89
+            image_set[3][1] = 1.6
+            image_set[3][2] = 6.39
+            image_set[3][3] = 1.9
+            image_set[3][4] = 3.18
+            image_set[3][5] = 1.47
+            image_set[4][0] = 3.55
+            image_set[4][1] = 1.59
+            image_set[4][2] = 6.14
+            image_set[4][3] = 2.31
+            image_set[4][4] = 3.37
+            image_set[4][5] = 2.24
         else:
-            image_set[0,0] = 3.02
-            image_set[0,1] = 1.93
-            image_set[0,2] = 6.9
-            image_set[0,3] = 1.82
-            image_set[0,4] = 3.02
-            image_set[0,5] = 2.08
-            image_set[1,0] = 3.03
-            image_set[1,1] = 1.74
-            image_set[1,2] = 7.2
-            image_set[1,3] = 1.86
-            image_set[1,4] = 3.22
-            image_set[1,5] = 2.42
-            image_set[2,0] = 2.93
-            image_set[2,1] = 1.81
-            image_set[2,2] = 6.87
-            image_set[2,3] = 2.09
-            image_set[2,4] = 3.82
-            image_set[2,5] = 2.26
-            image_set[3,0] = 2.98
-            image_set[3,1] = 1.65
-            image_set[3,2] = 5.8
-            image_set[3,3] = 2.47
-            image_set[3,4] = 3.92
-            image_set[3,5] = 2.34
-            image_set[4,0] = 2.67
-            image_set[4,1] = 1.74
-            image_set[4,2] = 6.886
-            image_set[4,3] = 2.16
-            image_set[4,4] = 2.55
-            image_set[4,5] = 1.99
+            image_set[0][0] = 3.02
+            image_set[0][1] = 1.93
+            image_set[0][2] = 6.9
+            image_set[0][3] = 1.82
+            image_set[0][4] = 3.02
+            image_set[0][5] = 2.08
+            image_set[1][0] = 3.03
+            image_set[1][1] = 1.74
+            image_set[1][2] = 7.2
+            image_set[1][3] = 1.86
+            image_set[1][4] = 3.22
+            image_set[1][5] = 2.42
+            image_set[2][0] = 2.93
+            image_set[2][1] = 1.81
+            image_set[2][2] = 6.87
+            image_set[2][3] = 2.09
+            image_set[2][4] = 3.82
+            image_set[2][5] = 2.26
+            image_set[3][0] = 2.98
+            image_set[3][1] = 1.65
+            image_set[3][2] = 5.8
+            image_set[3][3] = 2.47
+            image_set[3][4] = 3.92
+            image_set[3][5] = 2.34
+            image_set[4][0] = 2.67
+            image_set[4][1] = 1.74
+            image_set[4][2] = 6.886
+            image_set[4][3] = 2.16
+            image_set[4][4] = 2.55
+            image_set[4][5] = 1.99
 
     @staticmethod
     def _IAPS_Neutral_Image_Set(image_set, sex):
@@ -434,147 +433,147 @@ class ImageSet(object):
             return
 
         if (sex == "Male"):
-            image_set[0,0] = 6.51
-            image_set[0,1] = 1.76
-            image_set[0,2] = 2.95
-            image_set[0,3] = 1.67
-            image_set[0,4] = 5.9
-            image_set[0,5] = 1.87
-            image_set[1,0] = 4.65
-            image_set[1,1] = 1.10
-            image_set[1,2] = 2.08
-            image_set[1,3] = 1.58
-            image_set[1,4] = 5.83
-            image_set[1,5] = 2.03
-            image_set[2,0] = 4.95
-            image_set[2,1] = 1.43
-            image_set[2,2] = 1.55
-            image_set[2,3] = 1.36
-            image_set[2,4] = 7.25
-            image_set[2,5] = 2.31
-            image_set[3,0] = 5.43
-            image_set[3,1] = 1.26
-            image_set[3,2] = 1.98
-            image_set[3,3] = 1.63
-            image_set[3,4] = 7.47
-            image_set[3,5] = 2.10
-            image_set[4,0] = 4.78
-            image_set[4,1] = 1.18
-            image_set[4,2] = 1.55
-            image_set[4,3] = 0.96
-            image_set[4,4] = 6.51
-            image_set[4,5] = 2.08
+            image_set[0][0] = 6.51
+            image_set[0][1] = 1.76
+            image_set[0][2] = 2.95
+            image_set[0][3] = 1.67
+            image_set[0][4] = 5.9
+            image_set[0][5] = 1.87
+            image_set[1][0] = 4.65
+            image_set[1][1] = 1.10
+            image_set[1][2] = 2.08
+            image_set[1][3] = 1.58
+            image_set[1][4] = 5.83
+            image_set[1][5] = 2.03
+            image_set[2][0] = 4.95
+            image_set[2][1] = 1.43
+            image_set[2][2] = 1.55
+            image_set[2][3] = 1.36
+            image_set[2][4] = 7.25
+            image_set[2][5] = 2.31
+            image_set[3][0] = 5.43
+            image_set[3][1] = 1.26
+            image_set[3][2] = 1.98
+            image_set[3][3] = 1.63
+            image_set[3][4] = 7.47
+            image_set[3][5] = 2.10
+            image_set[4][0] = 4.78
+            image_set[4][1] = 1.18
+            image_set[4][2] = 1.55
+            image_set[4][3] = 0.96
+            image_set[4][4] = 6.51
+            image_set[4][5] = 2.08
         else:
-            image_set[0,0] = 5.88
-            image_set[0,1] = 1.84
-            image_set[0,2] = 3.52
-            image_set[0,3] = 2.05
-            image_set[0,4] = 5.40
-            image_set[0,5] = 1.74
-            image_set[1,0] = 5.14
-            image_set[1,1] = 0.59
-            image_set[1,2] = 1.94
-            image_set[1,3] = 1.60
-            image_set[1,4] = 6.65
-            image_set[1,5] = 2.10
-            image_set[2,0] = 4.92
-            image_set[2,1] = 0.48
-            image_set[2,2] = 1.97
-            image_set[2,3] = 1.58
-            image_set[2,4] = 6.13
-            image_set[2,5] = 2.29
-            image_set[3,0] = 4.97
-            image_set[3,1] = 0.87
-            image_set[3,2] = 2.88
-            image_set[3,3] = 1.90
-            image_set[3,4] = 6.17
-            image_set[3,5] = 1.68
-            image_set[4,0] = 4.95
-            image_set[4,1] = 0.80
-            image_set[4,2] = 1.87
-            image_set[4,3] = 1.48
-            image_set[4,4] = 6.44
-            image_set[4,5] = 2.01
+            image_set[0][0] = 5.88
+            image_set[0][1] = 1.84
+            image_set[0][2] = 3.52
+            image_set[0][3] = 2.05
+            image_set[0][4] = 5.40
+            image_set[0][5] = 1.74
+            image_set[1][0] = 5.14
+            image_set[1][1] = 0.59
+            image_set[1][2] = 1.94
+            image_set[1][3] = 1.60
+            image_set[1][4] = 6.65
+            image_set[1][5] = 2.10
+            image_set[2][0] = 4.92
+            image_set[2][1] = 0.48
+            image_set[2][2] = 1.97
+            image_set[2][3] = 1.58
+            image_set[2][4] = 6.13
+            image_set[2][5] = 2.29
+            image_set[3][0] = 4.97
+            image_set[3][1] = 0.87
+            image_set[3][2] = 2.88
+            image_set[3][3] = 1.90
+            image_set[3][4] = 6.17
+            image_set[3][5] = 1.68
+            image_set[4][0] = 4.95
+            image_set[4][1] = 0.80
+            image_set[4][2] = 1.87
+            image_set[4][3] = 1.48
+            image_set[4][4] = 6.44
+            image_set[4][5] = 2.01
 
     @staticmethod
     def _IAPS_Positive_Image_Set(image_set, sex):
         '''Image set values for 4180, 4210, 4232, 4664, 8501 (Male) &
             4505, 4525, 4660, 8001, 8501 (Female)
         '''
-        if (image_set.num_cols() != 6):
-            print(str(image_set.num_cols()) + " Only prepared for image_sets with 6 images at the moment....")
+        if (len(image_set[0]) != 6):
+            print(str(len(image_set[0])) + " Only prepared for image_sets with 6 images at the moment....")
             return
 
         if (sex == "Male"):
-            image_set[0,0] = 8.21
-            image_set[0,1] = 1.34
-            image_set[0,2] = 7.43
-            image_set[0,3] = 1.97
-            image_set[0,4] = 6.41
-            image_set[0,5] = 2.54
-            image_set[1,0] = 8.25
-            image_set[1,1] = 1.30
-            image_set[1,2] = 7.80
-            image_set[1,3] = 1.90
-            image_set[1,4] = 6.97
-            image_set[1,5] = 2.42
-            image_set[2,0] = 7.88
-            image_set[2,1] = 1.10
-            image_set[2,2] = 7.52
-            image_set[2,3] = 1.51
-            image_set[2,4] = 6.81
-            image_set[2,5] = 2.02
-            image_set[3,0] = 7.99
-            image_set[3,1] = 1.25
-            image_set[3,2] = 7.72
-            image_set[3,3] = 1.45
-            image_set[3,4] = 6.54
-            image_set[3,5] = 1.93
-            image_set[4,0] = 8.14
-            image_set[4,1] = 1.24
-            image_set[4,2] = 6.86
-            image_set[4,3] = 2.00
-            image_set[4,4] = 5.61
-            image_set[4,5] = 2.67
+            image_set[0][0] = 8.21
+            image_set[0][1] = 1.34
+            image_set[0][2] = 7.43
+            image_set[0][3] = 1.97
+            image_set[0][4] = 6.41
+            image_set[0][5] = 2.54
+            image_set[1][0] = 8.25
+            image_set[1][1] = 1.30
+            image_set[1][2] = 7.80
+            image_set[1][3] = 1.90
+            image_set[1][4] = 6.97
+            image_set[1][5] = 2.42
+            image_set[2][0] = 7.88
+            image_set[2][1] = 1.10
+            image_set[2][2] = 7.52
+            image_set[2][3] = 1.51
+            image_set[2][4] = 6.81
+            image_set[2][5] = 2.02
+            image_set[3][0] = 7.99
+            image_set[3][1] = 1.25
+            image_set[3][2] = 7.72
+            image_set[3][3] = 1.45
+            image_set[3][4] = 6.54
+            image_set[3][5] = 1.93
+            image_set[4][0] = 8.14
+            image_set[4][1] = 1.24
+            image_set[4][2] = 6.86
+            image_set[4][3] = 2.00
+            image_set[4][4] = 5.61
+            image_set[4][5] = 2.67
         else:
-            image_set[0,0] = 7.20
-            image_set[0,1] = 1.16
-            image_set[0,2] = 6.46
-            image_set[0,3] = 1.77
-            image_set[0,4] = 5.85
-            image_set[0,5] = 2.00
-            image_set[1,0] = 7.67
-            image_set[1,1] = 1.24
-            image_set[1,2] = 6.70
-            image_set[1,3] = 1.69
-            image_set[1,4] = 5.49
-            image_set[1,5] = 1.63
-            image_set[2,0] = 7.22
-            image_set[2,1] = 1.40
-            image_set[2,2] = 6.31
-            image_set[2,3] = 1.95
-            image_set[2,4] = 5.39
-            image_set[2,5] = 1.66
-            image_set[3,0] = 7.46
-            image_set[3,1] = 1.28
-            image_set[3,2] = 6.62
-            image_set[3,3] = 1.83
-            image_set[3,4] = 5.80
-            image_set[3,5] = 1.92
-            image_set[4,0] = 7.67
-            image_set[4,1] = 1.97
-            image_set[4,2] = 6.02
-            image_set[4,3] = 2.50
-            image_set[4,4] = 6.49
-            image_set[4,5] = 2.31
+            image_set[0][0] = 7.20
+            image_set[0][1] = 1.16
+            image_set[0][2] = 6.46
+            image_set[0][3] = 1.77
+            image_set[0][4] = 5.85
+            image_set[0][5] = 2.00
+            image_set[1][0] = 7.67
+            image_set[1][1] = 1.24
+            image_set[1][2] = 6.70
+            image_set[1][3] = 1.69
+            image_set[1][4] = 5.49
+            image_set[1][5] = 1.63
+            image_set[2][0] = 7.22
+            image_set[2][1] = 1.40
+            image_set[2][2] = 6.31
+            image_set[2][3] = 1.95
+            image_set[2][4] = 5.39
+            image_set[2][5] = 1.66
+            image_set[3][0] = 7.46
+            image_set[3][1] = 1.28
+            image_set[3][2] = 6.62
+            image_set[3][3] = 1.83
+            image_set[3][4] = 5.80
+            image_set[3][5] = 1.92
+            image_set[4][0] = 7.67
+            image_set[4][1] = 1.97
+            image_set[4][2] = 6.02
+            image_set[4][3] = 2.50
+            image_set[4][4] = 6.49
+            image_set[4][5] = 2.31
 
 class Decks(object):
     '''Creates objects that provide deck information for simulation of model
     '''
     def __init__(self, num_decks=4, deck_size=40, set_reward_fun=None, \
                 set_punish_fun=None):
-        self.reward = Array2D(num_decks, deck_size, True)
-        self.punish = Array2D(num_decks, deck_size, True)
+        self.reward = [[0] * deck_size for x in range(num_decks)]
+        self.punish = [[0] * deck_size for x in range(num_decks)]
         self.num_decks = num_decks
         self.deck_size = deck_size
         self.set_reward_fun = set_reward_fun
@@ -603,14 +602,14 @@ class Decks(object):
         ''' sets the deck to the reward distribution from Bechara et al (2000)
 
         Arguments
-            decks   --  2D array that represents the distribution of rewards for
+            decks   --  2D list that represents the distribution of rewards for
                         decks
         '''
-        for j in range(decks.num_cols()):
-            decks[0,j] = 100
-            decks[1,j] = 100
-            decks[2,j] = 50
-            decks[3,j] = 50
+        for j in range(len(decks[0])):
+            decks[0][j] = 100
+            decks[1][j] = 100
+            decks[2][j] = 50
+            decks[3][j] = 50
 
 
     @staticmethod
@@ -618,59 +617,60 @@ class Decks(object):
         ''' sets the deck to the punishment distribution from Bechara et al (2000)
 
         Arguments
-            decks   --  2D array that represents the distribution of punishments
+            decks   --  2D list that represents the distribution of punishments
                         for decks
         '''
-        decks[0,2] = 150
-        decks[0,4] = 300
-        decks[0,6] = 200
-        decks[0,8] = 250
-        decks[0,9] = 350
-        decks[0,11] = 350
-        decks[0,13] = 250
-        decks[0,14] = 200
-        decks[0,16] = 300
-        decks[0,17] = 150
-        decks[0,21] = 300
-        decks[0,23] = 350
-        decks[0,25] = 200
-        decks[0,26] = 250
-        decks[0,27] = 150
-        decks[0,30] = 350
-        decks[0,31] = 200
-        decks[0,32] = 250
-        decks[0,36] = 150
-        decks[0,37] = 300
+        print(len(decks))
+        decks[0][2] = 150
+        decks[0][4] = 300
+        decks[0][6] = 200
+        decks[0][8] = 250
+        decks[0][9] = 350
+        decks[0][11] = 350
+        decks[0][13] = 250
+        decks[0][14] = 200
+        decks[0][16] = 300
+        decks[0][17] = 150
+        decks[0][21] = 300
+        decks[0][23] = 350
+        decks[0][25] = 200
+        decks[0][26] = 250
+        decks[0][27] = 150
+        decks[0][30] = 350
+        decks[0][31] = 200
+        decks[0][32] = 250
+        decks[0][36] = 150
+        decks[0][37] = 300
 
-        decks[1,8] = 1250
-        decks[1,13] = 1250
-        decks[1,20] = 1250
-        decks[1,31] = 1250
+        decks[1][8] = 1250
+        decks[1][13] = 1250
+        decks[1][20] = 1250
+        decks[1][31] = 1250
 
-        decks[2,2] = 50
-        decks[2,4] = 50;
-        decks[2,6] = 50;
-        decks[2,8] = 50;
-        decks[2,9] = 50;
-        decks[2,11] = 25;
-        decks[2,12] = 75;
-        decks[2,16] = 25;
-        decks[2,17] = 75;
-        decks[2,19] = 50;
-        decks[2,23] = 50;
-        decks[2,24] = 25;
-        decks[2,25] = 50;
-        decks[2,28] = 75;
-        decks[2,29] = 50;
-        decks[2,33] = 25;
-        decks[2,34] = 25;
-        decks[2,36] = 75;
-        decks[2,38] = 50;
-        decks[2,39] = 75;
+        decks[2][2] = 50
+        decks[2][4] = 50;
+        decks[2][6] = 50;
+        decks[2][8] = 50;
+        decks[2][9] = 50;
+        decks[2][11] = 25;
+        decks[2][12] = 75;
+        decks[2][16] = 25;
+        decks[2][17] = 75;
+        decks[2][19] = 50;
+        decks[2][23] = 50;
+        decks[2][24] = 25;
+        decks[2][25] = 50;
+        decks[2][28] = 75;
+        decks[2][29] = 50;
+        decks[2][33] = 25;
+        decks[2][34] = 25;
+        decks[2][36] = 75;
+        decks[2][38] = 50;
+        decks[2][39] = 75;
 
-        decks[3,9] = 250;
-        decks[3,19] = 250;
-        decks[3,28] = 250;
-        decks[3,34] = 250;
+        decks[3][9] = 250;
+        decks[3][19] = 250;
+        decks[3][28] = 250;
+        decks[3][34] = 250;
 
 

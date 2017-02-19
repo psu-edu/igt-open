@@ -58,7 +58,7 @@ class IGTSim(object):
 
             if (not self.image_set is None):
                 #initial image selection from set
-                initial_index = self.math_model.get_rand_state().randint(0, self.image_set.get_image_set().num_rows())
+                initial_index = self.math_model.get_rand_state().randint(0, len(self.image_set.get_image_set()))
                 self.image_set.curr_ind = initial_index
 
             #initialize values
@@ -73,8 +73,8 @@ class IGTSim(object):
                                             self.decks.get_deck_size(), \
                                             j, deck_exp)
 
-                rew = self.decks.reward[deck_s,(n_cards_selected[deck_s]-1)]
-                punish = self.decks.punish[deck_s,(n_cards_selected[deck_s]-1)]
+                rew = self.decks.reward[deck_s][(n_cards_selected[deck_s]-1)]
+                punish = self.decks.punish[deck_s][(n_cards_selected[deck_s]-1)]
 
                 if (not self.image_set is None):
                     image_val = self.image_set.select_image()
@@ -267,9 +267,9 @@ def run_ev_affect_all(c, a, weight, affect_weight="0"):
          for example - b0-0 is block 0, deck 0
     '''
 
-    for i in range(4):
-        for j in range(3):
-            for k in range(2):
+    for i in range(1):
+        for j in range(1):
+            for k in range(1):
                 #Set ImageSet Function based on group
                 if (j == 0):
                     image_set_fun = ImageSet._IAPS_Negative_Image_Set
@@ -287,8 +287,7 @@ def run_ev_affect_all(c, a, weight, affect_weight="0"):
                 #Convert IVs to required types
                 c = float(c)
                 a = float(a)
-                alpha = float(alpha)
-                loss_aver = float(loss_aver)
+                weight = float(weight)
                 affect_weight=float(affect_weight)
 
                 if (i == 0):
@@ -615,7 +614,8 @@ def test_pv_affect_fun():
                             run_pv_affect(i, j, k, l, m, a)
 
 test_time = time.time()
-test_pv_affect_fun()
-run_ev(0,-10,0,0)
+run_ev_affect_all(1.5,.55,.25,-2.5)
+#test_pv_affect_fun()
+#run_ev(0,-10,0,0)
 print(str(time.time() - test_time))
 
