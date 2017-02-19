@@ -356,7 +356,7 @@ class ImageSet(object):
             1050, 1120, 1201, 1202, 1525 (Female)
             Gives mean and std for each of arousal, valence, and dominance
         '''
-        if (len(image_set) != 5):
+        if (len(image_set[0]) != 6):
             print("Only prepared for image_sets with 6 images at the moment....")
             return
 
@@ -428,8 +428,8 @@ class ImageSet(object):
         '''Image set values for 1670, 7006, 7010, 7080, 7175 (Male) &
             1670, 7004, 7010, 7012, 7175 (Female)
         '''
-        if (image_set.num_cols() != 6):
-            print(str(image_set.num_cols()) + " Only prepared for image_sets with 6 images at the moment....")
+        if (len(image_set[0]) != 6):
+            print("Only prepared for image_sets with 6 images at the moment....")
             return
 
         if (sex == "Male"):
@@ -501,7 +501,7 @@ class ImageSet(object):
             4505, 4525, 4660, 8001, 8501 (Female)
         '''
         if (len(image_set[0]) != 6):
-            print(str(len(image_set[0])) + " Only prepared for image_sets with 6 images at the moment....")
+            print("Only prepared for image_sets with 6 images at the moment....")
             return
 
         if (sex == "Male"):
@@ -620,7 +620,6 @@ class Decks(object):
             decks   --  2D list that represents the distribution of punishments
                         for decks
         '''
-        print(len(decks))
         decks[0][2] = 150
         decks[0][4] = 300
         decks[0][6] = 200

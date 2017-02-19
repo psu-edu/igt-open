@@ -138,7 +138,7 @@ def run_ev(update_choice, c, a, weight):
 
     my_sim = IGTSim(Decks(), EVMathModel("MindModelingRun", c, a, update_fun, \
                                         choice_fun, weight))
-    num_runs = 2
+    num_runs = 100
 
     num_trials = 100
 
@@ -224,7 +224,7 @@ def run_ev_affect(update_choice, c, a, weight, affect_weight="0", group="2",\
     my_sim = IGTSim(Decks(), EVMathModel("MindModelingRun", c, a, update_fun, \
                                         choice_fun, weight, affect_weight), \
                                         ImageSet(0, 5, image_set_fun, sex))
-    num_runs = 2
+    num_runs = 100
     num_trials = 100
 
     dvs = my_sim.run_sim(num_trials, num_runs)
@@ -266,10 +266,10 @@ def run_ev_affect_all(c, a, weight, affect_weight="0"):
          s.t., DECKNUMBER conatined in {0,...,decks.get_num_decks()}
          for example - b0-0 is block 0, deck 0
     '''
-
-    for i in range(1):
-        for j in range(1):
-            for k in range(1):
+    fixed_dvs = {}
+    for i in range(4):
+        for j in range(3):
+            for k in range(2):
                 #Set ImageSet Function based on group
                 if (j == 0):
                     image_set_fun = ImageSet._IAPS_Negative_Image_Set
@@ -311,7 +311,6 @@ def run_ev_affect_all(c, a, weight, affect_weight="0"):
                 num_trials = 100
 
                 dvs = my_sim.run_sim(num_trials, num_runs)
-                fixed_dvs = {}
 
                 # Convert our DVs to what MindModeling expects
                 for key in dvs.keys():
@@ -330,7 +329,6 @@ def run_ev_affect_all(c, a, weight, affect_weight="0"):
                     elif (str.find(key, "-3") != -1):
                         fixed_dvs["UC" + str(i+1) + "_G" + str(j+1) + "_S" + str(k+1) \
                          + "_" + str.replace(key, "-3", "D")] = dvs[key]
-
     return (fixed_dvs)
 
 def run_pv_affect_all(c, a, alpha, loss_aver, affect_weight=0):
@@ -356,6 +354,7 @@ def run_pv_affect_all(c, a, alpha, loss_aver, affect_weight=0):
          for example - b0-0 is block 0, deck 0
     '''
 
+    fixed_dvs = {}
     for i in range(4):
         for j in range(3):
             for k in range(2):
@@ -401,7 +400,6 @@ def run_pv_affect_all(c, a, alpha, loss_aver, affect_weight=0):
                 num_trials = 100
 
                 dvs = my_sim.run_sim(num_trials, num_runs)
-                fixed_dvs = {}
 
                 # Convert our DVs to what MindModeling expects
                 for key in dvs.keys():
@@ -613,9 +611,9 @@ def test_pv_affect_fun():
                         for a in frange(-10,10,1):
                             run_pv_affect(i, j, k, l, m, a)
 
-test_time = time.time()
-run_ev_affect_all(1.5,.55,.25,-2.5)
+#test_time = time.time()
+#run_ev_affect_all(1.5,.55,.25,-2.5)
 #test_pv_affect_fun()
 #run_ev(0,-10,0,0)
-print(str(time.time() - test_time))
+#print(str(time.time() - test_time))
 
