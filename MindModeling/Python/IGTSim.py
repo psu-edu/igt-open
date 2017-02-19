@@ -245,7 +245,7 @@ def run_ev_affect(update_choice, c, a, weight, affect_weight="0", group="2",\
 
     return (fixed_dvs)
 
-def run_ev_affect_all(update_choice, c, a, weight, affect_weight="0"):
+def run_ev_affect_all(c, a, weight, affect_weight="0"):
     '''Function to run in MindModeling environment
 
     Arguments:
@@ -253,6 +253,7 @@ def run_ev_affect_all(update_choice, c, a, weight, affect_weight="0"):
             possible combinations of model choices:
             ((DELta Update equation OR DECay Update equation) AND
             (trial-dependent choice rule OR trial-independent choice rule)
+            THIS IS NOW DEPRECATED (Code uses loop)
         c - 'Sensitivity' parameter (the higher, the more deterministic)
         a - updating or recency parameter (this is currently alpha in the
              actual mathModel file)
@@ -284,7 +285,6 @@ def run_ev_affect_all(update_choice, c, a, weight, affect_weight="0"):
                     sex == "Female"
 
                 #Convert IVs to required types
-                update_choice = int(update_choice)
                 c = float(c)
                 a = float(a)
                 alpha = float(alpha)
@@ -334,7 +334,7 @@ def run_ev_affect_all(update_choice, c, a, weight, affect_weight="0"):
 
     return (fixed_dvs)
 
-def run_pv_affect_all(update_choice, c, a, alpha, loss_aver, affect_weight=0):
+def run_pv_affect_all(c, a, alpha, loss_aver, affect_weight=0):
     '''Function to run in MindModeling environment
 
     Arguments:
@@ -342,6 +342,7 @@ def run_pv_affect_all(update_choice, c, a, alpha, loss_aver, affect_weight=0):
             possible combinations of model choices:
             ((DELta Update equation OR DECay Update equation) AND
             (trial-dependent choice rule OR trial-independent choice rule)
+            THIS IS NOW DEPRECATED (Code uses loop)
         c - 'Sensitivity' parameter (the higher, the more deterministic)
         a - updating or recency parameter (this is currently alpha in the
              actual mathModel file)
@@ -374,7 +375,6 @@ def run_pv_affect_all(update_choice, c, a, alpha, loss_aver, affect_weight=0):
                     sex == "Female"
 
                 #Convert IVs to required types
-                update_choice = int(update_choice)
                 c = float(c)
                 a = float(a)
                 alpha = float(alpha)
