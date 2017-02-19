@@ -232,9 +232,9 @@ class EVMathModel(DeckMathModel):
 
         if (not image_val is None):
             #Get values from normal distribution based on mean and std
-            val = self._rand_state.normal(image_val[0], image_vale[1])
-            aro = self._rand_state.normal(image_val[2], image_vale[3])
-            dom = self._rand_state.normal(image_val[4], image_vale[5])
+            val = self._rand_state.normal(image_val[0], image_val[1])
+            aro = self._rand_state.normal(image_val[2], image_val[3])
+            dom = self._rand_state.normal(image_val[4], image_val[5])
             #affect_weight * (arousal * (valence+dominance - 10) / 90)
             affect_rew = self.affect_weight * aro * (val + dom - 10) / 90
             #affect_weight * (arousal * (10 - valence - dominance) / 90)
@@ -302,9 +302,9 @@ class PVMathModel(DeckMathModel):
         net_gain = rew - punish
         if (not image_val is None):
             #Get values from normal distribution based on mean and std
-            val = self._rand_state.normal(image_val[0], image_vale[1])
-            aro = self._rand_state.normal(image_val[2], image_vale[3])
-            dom = self._rand_state.normal(image_val[4], image_vale[5])
+            val = self._rand_state.normal(image_val[0], image_val[1])
+            aro = self._rand_state.normal(image_val[2], image_val[3])
+            dom = self._rand_state.normal(image_val[4], image_val[5])
             #affect_weight * (arousal * (valence+dominance - 10) / 90)
             affect_rew = self.affect_weight * aro * (val + dom - 10) / 90
             #affect_weight * (arousal * (10 - valence - dominance) / 90)
@@ -346,7 +346,8 @@ class ImageSet(object):
         i_s = self.image_set
         c_i = self.curr_ind
         #increment our current index
-        self.curr_ind = (self.curr_ind + 1) % self.image_set.num_cols()
+        self.curr_ind = (self.curr_ind + 1) % self.image_set.num_rows()
+
         return ([i_s[c_i, 0], i_s[c_i, 1], i_s[c_i, 2], i_s[c_i, 3], \
                 i_s[c_i, 4], i_s[c_i, 5]])
 

@@ -18,7 +18,7 @@ function Finished(wPtr, myPort, modelCommID)
         rect = [(screenSize.width / 2) (screenSize.height / 2) (screenSize.width / 2 + 20) (screenSize.height / 2 + 20)];
         Screen(wPtr, 'Flip');
         %(Need to change this to 3 when testing on my (CLD) normal laptop)
-        KbWait();
+        KbWait(3);
         Screen(wPtr, 'Flip');        
     end
 end

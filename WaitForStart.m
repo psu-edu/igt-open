@@ -14,6 +14,6 @@ function WaitForStart(wPtr)
     Screen('DrawText', wPtr, 'Now that you have practiced, press any key to begin', textW - offsetW, textH , black, gray);
     Screen(wPtr, 'Flip');
     %(Need to change this to 3 when testing on my (CLD) normal laptop)
-    KbWait();
+    KbWait(3);
 end
 

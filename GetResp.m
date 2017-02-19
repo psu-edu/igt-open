@@ -11,8 +11,8 @@ function [selectedDeck, respTime, randomSelect] = GetResp(decks, myPort, modelCo
     
     if( myPort ~= -1 )
         %(Need to change this to 3 when testing on my (CLD) normal laptop)
-        KbQueueCreate();
-        KbQueueStart();
+        KbQueueCreate(3);
+        KbQueueStart(3);
     end
     if( myPort == -1 )
 
@@ -83,7 +83,7 @@ function [selectedDeck, respTime, randomSelect] = GetResp(decks, myPort, modelCo
         breakOutter = 0;
         while( respTime < 3.5 )
             %(Need to change KbQueueCheck to 3 when testing on my (CLD) normal laptop)
-            [ keyIsDown, fP, fR, lP, lR ] = KbQueueCheck();
+            [ keyIsDown, fP, fR, lP, lR ] = KbQueueCheck(3);
             respTime = toc(startResp);
             if( isempty(KbName(fP)) || length(find(fP)) ~= 1)
                 continue;
@@ -124,8 +124,8 @@ function [selectedDeck, respTime, randomSelect] = GetResp(decks, myPort, modelCo
     end
     if( myPort ~= -1 )
         %(Need to change this to 3 when testing on my (CLD) normal laptop)
-        KbQueueStop();
-        KbQueueFlush();
+        KbQueueStop(3);
+        KbQueueFlush(3);
     end
     
     if( isempty(selectedDeck) )
