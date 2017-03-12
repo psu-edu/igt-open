@@ -486,7 +486,6 @@ def run_pv(update_choice, c, a, alpha, loss_aver):
             fixed_dvs[str.replace(key, "-3", "D")] = dvs[key]
 
 
-
     return (fixed_dvs)
 
 def run_pv_affect(update_choice, c, a, alpha, loss_aver, affect_weight=0, \
