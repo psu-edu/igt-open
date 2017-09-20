@@ -610,9 +610,9 @@ def test_pv_affect_fun():
                         for a in frange(-10,10,1):
                             run_pv_affect(i, j, k, l, m, a)
 
-#test_time = time.time()
+test_time = time.time()
 #run_ev_affect_all(1.5,.55,.25,-2.5)
-#test_pv_affect_fun()
+test_pv_affect_fun()
 #run_ev(0,-10,0,0)
-#print(str(time.time() - test_time))
+print(str(time.time() - test_time))
 
