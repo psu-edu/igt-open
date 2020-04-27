@@ -263,7 +263,7 @@ def run_ev_affect(update_choice, c, a, weight, affect_weight="0", group="2",\
 	if (sex == "1"):
 		sex = "Male"
 	else:
-		sex == "Female"
+		sex = "Female"
 
 	#Convert IVs to required types
 	update_choice = int(update_choice)
@@ -351,7 +351,7 @@ def run_ev_affect_all(c, a, weight, affect_weight="0"):
 				if (k == 0):
 					sex = "Male"
 				else:
-					sex == "Female"
+					sex = "Female"
 
 				#Convert IVs to required types
 				c = float(c)
@@ -439,7 +439,7 @@ def run_pv_affect_all(c, a, alpha, loss_aver, affect_weight=0):
 				if (k == 0):
 					sex = "Male"
 				else:
-					sex == "Female"
+					sex = "Female"
 
 				#Convert IVs to required types
 				c = float(c)
@@ -663,7 +663,7 @@ def run_pv_affect(update_choice, c, a, alpha, loss_aver, affect_weight=0, \
 	if (sex == "1"):
 		sex = "Male"
 	else:
-		sex == "Female"
+		sex = "Female"
 
 	#Convert IVs to required types
 	update_choice = int(update_choice)
@@ -754,4 +754,3 @@ test_time = time.time()
 test_pv_affect_fun()
 #run_ev(0,-10,0,0)
 print(str(time.time() - test_time))
-
