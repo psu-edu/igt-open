@@ -383,7 +383,7 @@ def run_ev_affect_all(c, a, weight, affect_weight="0"):
 
 				# Convert our DVs to what MindModeling expects
 				for key in dvs.keys():
-					dvs = my_sim.run_sim(num_trials, num_runs)
+					#dvs = my_sim.run_sim(num_trials, num_runs)
 					#Normalize so we get a proportion for each deck w/ that block
 					dvs[key] = dvs[key] / float((num_runs * IGTSim.BLOCK_SIZE))
 					if (str.find(key, "-0") != -1):
@@ -472,7 +472,7 @@ def run_pv_affect_all(c, a, alpha, loss_aver, affect_weight=0):
 
 				# Convert our DVs to what MindModeling expects
 				for key in dvs.keys():
-					dvs = my_sim.run_sim(num_trials, num_runs)
+					#dvs = my_sim.run_sim(num_trials, num_runs)
 					#Normalize so we get a proportion for each deck w/ that block
 					dvs[key] = dvs[key] / float((num_runs * IGTSim.BLOCK_SIZE))
 					if (str.find(key, "-0") != -1):
@@ -542,7 +542,7 @@ def run_pv_all(update_choice, c, a, alpha, loss_aver):
 
 	# Convert our DVs to what MindModeling expects
 	for key in dvs.keys():
-		dvs = my_sim.run_sim(num_trials, num_runs)
+		#dvs = my_sim.run_sim(num_trials, num_runs)
 		#Normalize so we get a proportion for each deck w/ that block
 		dvs[key] = dvs[key] / float((num_runs * IGTSim.BLOCK_SIZE))
 		if (str.find(key, "-0") != -1):
@@ -615,7 +615,7 @@ def run_pv(update_choice, c, a, alpha, loss_aver):
 	# Convert our DVs to what MindModeling expects
 	for key in dvs.keys():
 		#Normalize so we get a proportion for each deck w/ that block
-		dvs[key] = dvs[key] / float((num_runs * IGTSim.BLOCK_SIZE))
+		#dvs[key] = dvs[key] / float((num_runs * IGTSim.BLOCK_SIZE))
 		if (str.find(key, "-0") != -1):
 			fixed_dvs[str.replace(key, "-0", "A")] = dvs[key]
 		elif (str.find(key, "-1") != -1):
@@ -668,8 +668,6 @@ def run_pv_affect(update_choice, c, a, alpha, loss_aver, affect_weight=0, \
 	#Convert IVs to required types
 	update_choice = int(update_choice)
 	c = float(c)s to Parallell-Runs.py
-* dd56b86 New version of parallel script
-* 5c33e57 Towards getting
 	affect_weight=float(affect_weight)
 
 	if (update_choice == 0):
@@ -751,6 +749,6 @@ def test_pv_affect_fun():
 
 test_time = time.time()
 #run_ev_affect_all(1.5,.55,.25,-2.5)
-test_pv_affect_fun()
+#test_pv_affect_fun()
 #run_ev(0,-10,0,0)
-print(str(time.time() - test_time))
+#print(str(time.time() - test_time))
