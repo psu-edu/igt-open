@@ -667,7 +667,7 @@ def run_pv_affect(update_choice, c, a, alpha, loss_aver, affect_weight=0, \
 
 	#Convert IVs to required types
 	update_choice = int(update_choice)
-	c = float(c)s to Parallell-Runs.py
+	c = float(c)
 	affect_weight=float(affect_weight)
 
 	if (update_choice == 0):
@@ -687,7 +687,7 @@ def run_pv_affect(update_choice, c, a, alpha, loss_aver, affect_weight=0, \
 	my_sim = IGTSim(Decks(), PVMathModel("MindModelingRun", c, a, update_fun, \
 										choice_fun, alpha, loss_aver, affect_weight), \
 										ImageSet(0, 5, image_set_fun, sex))
-	num_runs = 2
+	num_runs = 100
 	num_trials = 100
 
 	dvs = my_sim.run_sim(num_trials, num_runs)
