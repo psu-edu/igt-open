@@ -3,14 +3,13 @@ IGT Open
 Some of this code was written by Christopher L. Dancy while he was at Penn State,
    University Park working on his PhD in IST (CogSci/AI focus).
 
-A good deal of this code has been modified by Dancy since he's been at Bucknell
+A good deal of this code has been modified by Dancy when he was at Bucknell. Now at Penn State, Dr. Dancy will make modifications as needed/suggested by folks who might use it.
    
-## It is still being maintained and updated with improvements by:
+## It is still being maintained by:
  Christopher L. Dancy 
- cld028@bucknell.edu
- Assistant Professor
- Department of Computer Science
- Bucknell University
+ cdancy@psu.edu
+ Associate Professor of Industrial & Manufacturing Engineering, of Computer Science & Engineering, and of African-American Studies
+ Penn State, University Park
 
 *Note for the simulation code, navigate to the MindModeling folder
 
